@@ -49,7 +49,7 @@ cd frontend
 npm install
 npm run dev
 ```
-Open `http://localhost:3000`. Use **Options → Data source** in the header to switch between **Saved Ballard demo** and **Live search (Claude + Tavily)**. In live mode, pick any of the 26 Seattle neighborhoods from the dropdown or type a street address (it is geocoded and placed with the City's GIS layers). The saved demo is Ballard only. Needs Node 18.18+ (this repo was built with Node 22 LTS).
+Open `http://localhost:3000`. The app always starts on live data (Ballard's live brief; if the backend is slow or offline the saved demo is shown as a placeholder and the live brief loads in the browser). **Options → Data source** can still switch to the **Saved Ballard demo**. Pick any of the 26 Seattle neighborhoods from the dropdown or type a street address (it is geocoded and placed with the City's GIS layers). The saved demo is Ballard only. Needs Node 18.18+ (this repo was built with Node 22 LTS).
 
 **Backend (FastAPI + official data + Tavily + Claude):**
 ```bash

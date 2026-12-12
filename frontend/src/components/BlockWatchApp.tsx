@@ -52,14 +52,20 @@ function buildInitialDraft(card: CivicCard, address: string, language: Language)
   };
 }
 
-export function BlockWatchApp({ initialBrief }: { initialBrief: BlockWatchBrief }) {
+export function BlockWatchApp({
+  initialBrief,
+  loadLiveOnMount = false,
+}: {
+  initialBrief: BlockWatchBrief;
+  loadLiveOnMount?: boolean;
+}) {
   const reduceMotion = useReducedMotion();
   const [brief, setBrief] = useState<BlockWatchBrief>(initialBrief);
   const [addressInput, setAddressInput] = useState(
     initialBrief.address || "2205 NW Market St, Seattle, WA 98107"
   );
   const [language, setLanguage] = useState<Language>("en");
-  const [mode, setMode] = useState<"cached" | "live">(initialBrief.mode ?? "cached");
+  const [mode, setMode] = useState<"cached" | "live">(initialBrief.mode ?? "live");
   const [isLoadingBrief, setIsLoadingBrief] = useState(false);
   const [briefError, setBriefError] = useState("");
   const [neighborhoodOptions, setNeighborhoodOptions] = useState<NeighborhoodOption[]>([]);
@@ -229,6 +235,15 @@ export function BlockWatchApp({ initialBrief }: { initialBrief: BlockWatchBrief 
       setIsLoadingBrief(false);
     }
   };
+
+  // The server couldn't get the live brief in time: fetch it now (the demo is only a placeholder).
+  const liveLoadStarted = useRef(false);
+  useEffect(() => {
+    if (!loadLiveOnMount || liveLoadStarted.current) return;
+    liveLoadStarted.current = true;
+    handleDecodeAddress("Ballard", "live", "ballard");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loadLiveOnMount]);
 
   const handlePickNeighborhood = (id: string) => {
     setSelectedNeighborhood(id);
