@@ -121,7 +121,7 @@ export function BriefCard({
   };
 
   const handleCopySummary = async () => {
-    const summary = `${title} (${card.project_number})\n${whatsHappening}\n\n${whyItMatters}`;
+    const summary = `${title}${card.project_number ? ` (${card.project_number})` : ""}\n${whatsHappening}\n\n${whyItMatters}`;
     try {
       await navigator.clipboard.writeText(summary);
       setCopiedSummary(true);
@@ -147,9 +147,11 @@ export function BriefCard({
           <span className="text-[12.5px] font-medium text-[#3F3E3B] bg-[#F2F1EC] px-2.5 py-1 rounded-[5px]">
             {category}
           </span>
-          <span className="font-mono text-[12px] text-[#5E5C56]">
-            #{card.project_number}
-          </span>
+          {card.project_number && (
+            <span className="font-mono text-[12px] text-[#5E5C56]">
+              #{card.project_number}
+            </span>
+          )}
         </div>
 
         <div

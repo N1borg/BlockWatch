@@ -3,7 +3,7 @@
     python -m backend.ingest                 # SDCI permits + SDCI bulletin + council agendas
     python -m backend.ingest --only sdci     # just SDCI
     python -m backend.ingest --gis           # also re-download the City GIS layers
-    python -m backend.ingest --warm ballard  # also pre-generate the Claude brief (~35 s each) so /api/brief is instant
+    python -m backend.ingest --warm all      # or: --warm ballard fremont; pre-generate the Claude brief (~35 s each) so /api/brief is instant
 
 Schedule (the SDCI bulletin is published ~Mon/Thu; Open Data updates daily):
     0 7,15 * * *  cd /path/to/repo && .venv/bin/python -m backend.ingest
@@ -54,6 +54,9 @@ async def warm(neighborhood_ids) -> dict:
     """Generate and cache the live brief for each neighborhood (served for CACHE_TTL_SECONDS)."""
     from backend.models import BriefRequest
     from backend.routes.api import _live_brief
+    from backend.services import neighborhoods
+    if "all" in neighborhood_ids:
+        neighborhood_ids = [n["id"] for n in neighborhoods.list_public()]
     out = {}
     for nid in neighborhood_ids:
         t0 = time.perf_counter()
@@ -70,7 +73,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="*", choices=list(JOBS))
     ap.add_argument("--gis", action="store_true", help="re-download City GIS layers first")
-    ap.add_argument("--warm", nargs="*", metavar="NEIGHBORHOOD", help="pre-generate Claude briefs (e.g. ballard)")
+    ap.add_argument("--warm", nargs="*", metavar="NEIGHBORHOOD", help="pre-generate Claude briefs: ids, or 'all' (~35 s each)")
     args = ap.parse_args()
     if args.gis:
         asyncio.run(refresh_gis())

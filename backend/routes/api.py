@@ -1,4 +1,5 @@
 """HTTP routes. Every route degrades to the cached/template path instead of failing the demo."""
+import asyncio
 import logging
 from datetime import datetime, timezone
 
@@ -37,16 +38,35 @@ async def locate(address: str):
 
 
 def _brief_key(loc, req: BriefRequest, language: str) -> str:
+    language = "en" if language in ("en", "es") else language  # Spanish is inline (card.es): same brief
     return f"v4|{loc.neighborhood_id}|{','.join(sorted(i.lower() for i in req.interests))}|{language}"
 
 
+_inflight = {}  # brief key -> Future; concurrent requests for one neighborhood share one Claude call
+
+
 async def _live_brief(req: BriefRequest) -> Brief:
-    loc = geo.resolve(req.address, req.neighborhood)
-    lang = req.language.lower()
+    loc = geo.resolve(req.address, req.neighborhood, strict=True)
+    key = _brief_key(loc, req, req.language.lower())
     if not req.refresh:
-        cached = store.get("brief", _brief_key(loc, req, lang))
+        cached = store.get("brief", key)
         if cached:
             return Brief(**cached)
+    if key in _inflight:
+        return await asyncio.shield(_inflight[key])
+    task = asyncio.ensure_future(_generate_brief(loc, req))
+    _inflight[key] = task
+    try:
+        return await asyncio.shield(task)  # a client timeout doesn't cancel the work; the result gets cached
+    finally:
+        if task.done():
+            _inflight.pop(key, None)
+        else:
+            task.add_done_callback(lambda _t: _inflight.pop(key, None))
+
+
+async def _generate_brief(loc, req: BriefRequest) -> Brief:
+    lang = req.language.lower()
 
     results = await search.search_neighborhood(loc, use_cache=not req.refresh)
     if not results:
@@ -60,7 +80,7 @@ async def _live_brief(req: BriefRequest) -> Brief:
 
 
 def _with_meta(b: Brief, req: BriefRequest, mode: str) -> BriefResponse:
-    loc = geo.resolve(req.address, req.neighborhood)
+    loc = geo.resolve(req.address, req.neighborhood) if mode == "live" else geo.resolve(None, "ballard")
     return BriefResponse(
         **b.model_dump(), address=req.address or loc.neighborhood, district=f"District {loc.district}" if loc.district else None,
         council_member=loc.council_member, council_email=loc.council_email, mode=mode,
@@ -73,14 +93,18 @@ async def brief(req: BriefRequest):
     # Frontend sends use_cache=false to mean "live data, not the saved demo"; a fresh cached live brief
     # (CACHE_TTL_SECONDS) still counts as live. Send refresh=true to force a new Claude call (~35 s).
     if config.USE_CACHED_DEMO:
-        return _with_meta(fallback.demo_brief(), req, "cached")
+        return _with_meta(fallback.demo_brief(), req, "cached")  # saved demo is Ballard's; labelled as such
     try:
         return _with_meta(await _live_brief(req), req, "live")
+    except geo.UnknownLocation as exc:
+        raise HTTPException(422, str(exc))
     except Exception as exc:
-        log.exception("live brief failed, serving cached demo: %s", exc)
-        if config.DEMO_FIXTURE.exists():
+        loc = geo.resolve(req.address, req.neighborhood)
+        log.exception("live brief failed for %s: %s", loc.neighborhood_id, exc)
+        if loc.neighborhood_id == "ballard" and config.DEMO_FIXTURE.exists():
             return _with_meta(fallback.demo_brief(), req, "cached")
-        raise HTTPException(502, f"Brief unavailable: {exc}")
+        # never show Ballard's saved cards under another neighborhood's name
+        raise HTTPException(503, f"Couldn't build the {loc.neighborhood} brief right now. Try again in a minute.")
 
 
 

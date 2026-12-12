@@ -110,3 +110,26 @@ def test_every_profile_has_required_fields():
         for k in ("id", "name", "district", "zips", "streets", "design_review_board"):
             assert n.get(k), (n["id"], k)
         assert isinstance(n.get("sub_neighborhoods"), list), n["id"]
+
+
+def test_resolve_any_neighborhood_and_unknown(monkeypatch):
+    monkeypatch.setattr(geo, "geocode", lambda a: (47.65805, -122.34935) if "Leary" in a else None)  # Fremont, D6 side
+    assert geo.resolve(None, "columbia-city").district == "2"
+    assert geo.resolve(None, "Rainier Valley").neighborhood_id == "columbia-city"
+    loc = geo.resolve("4001 Leary Way NW")
+    assert loc.neighborhood_id == "fremont" and loc.district == "6"           # GIS district of the address itself
+    for bad in [(None, "atlantis"), ("Portland, OR", None)]:
+        try:
+            geo.resolve(*bad, strict=True)
+            assert False, bad
+        except geo.UnknownLocation:
+            pass
+    assert geo.resolve(None, "atlantis").neighborhood_id == "ballard"         # non-strict callers keep the default
+
+
+def test_brief_cache_shared_by_en_and_es():
+    from backend.models import BriefRequest
+    from backend.routes.api import _brief_key
+    loc = geo.resolve(None, "fremont")
+    req = BriefRequest(neighborhood="fremont")
+    assert _brief_key(loc, req, "es") == _brief_key(loc, req, "en") != _brief_key(loc, req, "vi")

@@ -131,5 +131,5 @@ Required keys (never rename):
 - `data/ballard_tavily_raw.json` is Danny's prompt-test fixture (plain Tavily format); the backend's full pipeline dump is `data/ballard_pipeline_raw.json`.
 - **Data fixes:** District 2 = Eddie Lin (verified); district assignments of 5 neighborhoods corrected from the official GIS layer (Crown Hill D5, Green Lake D6, Eastlake D3, Magnolia D6, Georgetown/SoDo D1).
 - **Open item for Person D:** `data/ballard_demo.json` uses three non-official project numbers (`ST-BLE-DEIS-2026`, `SDOT-BGT-ML-60`, `SDCI-904-MARKET`); the sources guide says never to invent them. Replace with the official numbers or `""`.
-- **Open item for Creator:** with `project_number: ""` the card shows a bare `#`; hide the badge when it is empty.
+- **Frontend (done 2026-12-12, on request):** neighborhood dropdown fed by `/api/neighborhoods` (new Next route, falls back to `backend/services/neighborhoods.json`); `/api/brief` forwards `neighborhood`, waits up to 90 s (`BACKEND_TIMEOUT_MS`) with a loading hint, and shows errors and empty states; the Ballard demo is never relabelled as another neighborhood; the `#` badge is hidden when `project_number` is empty; the draft proxy waits 30 s.
 - **Open item:** Legistar Web API returns 403 without a token; request one from the City Clerk and set `LEGISTAR_TOKEN`.

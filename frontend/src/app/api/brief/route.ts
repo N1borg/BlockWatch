@@ -2,10 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import type { BlockWatchBrief } from "@/types/brief";
-import {
-  resolveDistrictMeta,
-  runLiveTavilyAndClaudeBrief,
-} from "@/lib/liveClients";
+import { runLiveTavilyAndClaudeBrief } from "@/lib/liveClients";
 
 async function loadBallardDemo(): Promise<BlockWatchBrief> {
   const fixturePath = path.resolve(process.cwd(), "..", "data", "ballard_demo.json");
@@ -14,66 +11,77 @@ async function loadBallardDemo(): Promise<BlockWatchBrief> {
   return { ...parsed, mode: "cached" };
 }
 
-function adaptAddressMeta(base: BlockWatchBrief, address: string): BlockWatchBrief {
-  const meta = resolveDistrictMeta(address);
-  return {
-    ...base,
-    neighborhood: meta.neighborhood,
-    address: address.trim() || base.address,
-    district: meta.district,
-    council_member: meta.council_member,
-    council_email: meta.council_email,
-  };
+function isBallard(address: string, neighborhood?: string): boolean {
+  if (neighborhood) return neighborhood === "ballard";
+  return /ballard|98107|98117|nw market/i.test(address);
 }
 
+// A live brief can take ~40 s the first time a neighborhood is checked (official data + search + Claude);
+// after that the backend serves it from cache in well under a second.
+const BACKEND_TIMEOUT_MS = Number(process.env.BACKEND_TIMEOUT_MS || 90000);
+
 export async function POST(req: NextRequest) {
-  let address = "2205 NW Market St, Seattle, WA 98107";
+  let address = "";
+  let neighborhood: string | undefined;
   let requestedMode: "cached" | "live" | undefined;
 
   try {
-    const body = (await req.json()) as { address?: string; mode?: "cached" | "live" };
+    const body = (await req.json()) as { address?: string; neighborhood?: string; mode?: "cached" | "live" };
     if (body.address) address = body.address;
+    if (body.neighborhood) neighborhood = body.neighborhood;
     requestedMode = body.mode;
   } catch {
     // Allow empty POST body to fall back cleanly to Ballard demo
   }
+  if (!address && !neighborhood) address = "2205 NW Market St, Seattle, WA 98107";
 
   const defaultLive = (process.env.USE_CACHED_DEMO ?? "true").toLowerCase() === "false";
   const shouldTryLive = requestedMode ? requestedMode === "live" : defaultLive;
   const backendUrl = process.env.BACKEND_URL || "http://localhost:8000";
 
   if (shouldTryLive) {
-    // 1. Primary path: FastAPI backend (Tavily + Claude SDK)
+    // 1. Primary path: FastAPI backend (official data + Tavily + Claude), any Seattle neighborhood
+    let backendReachable = false;
     try {
       const res = await fetch(`${backendUrl}/api/brief`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ address, use_cache: false }),
-        signal: AbortSignal.timeout(15000),
+        body: JSON.stringify({ address: address || undefined, neighborhood, use_cache: false }),
+        signal: AbortSignal.timeout(BACKEND_TIMEOUT_MS),
       });
+      backendReachable = true;
       if (res.ok) {
-        const liveData = (await res.json()) as BlockWatchBrief;
-        if (liveData?.cards?.length) {
-          return NextResponse.json(liveData);
-        }
+        return NextResponse.json((await res.json()) as BlockWatchBrief); // zero cards is a valid answer
+      }
+      const err = (await res.json().catch(() => ({}))) as { detail?: string };
+      if (res.status === 422 || !isBallard(address, neighborhood)) {
+        return NextResponse.json({ error: err.detail || "Couldn't load updates for that area." }, { status: res.status });
       }
     } catch {
-      // FastAPI not running; try direct Tavily + Claude if keys are present in Next.js env
+      // FastAPI not running (or timed out); try direct Tavily + Claude if keys are present in Next.js env
     }
 
-    // 2. Direct Next.js fallback if TAVILY_API_KEY + ANTHROPIC_API_KEY are set
-    try {
-      const directLive = await runLiveTavilyAndClaudeBrief(address);
-      if (directLive) {
-        return NextResponse.json(directLive);
+    // 2. Direct Next.js fallback (address-based) only when the backend is down
+    if (!backendReachable) {
+      try {
+        const directLive = await runLiveTavilyAndClaudeBrief(address || neighborhood || "");
+        if (directLive) {
+          return NextResponse.json(directLive);
+        }
+      } catch {
+        // Fall through
       }
-    } catch {
-      // Fall back to deterministic cached fixture
+      if (!isBallard(address, neighborhood)) {
+        return NextResponse.json(
+          { error: "Live updates are unavailable right now (backend offline or busy). Try again in a minute." },
+          { status: 503 }
+        );
+      }
     }
   }
 
-  const demo = await loadBallardDemo();
-  return NextResponse.json(adaptAddressMeta(demo, address));
+  // Saved demo: Ballard only, never relabelled as another neighborhood
+  return NextResponse.json(await loadBallardDemo());
 }
 
 export async function GET() {

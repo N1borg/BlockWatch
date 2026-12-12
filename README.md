@@ -49,7 +49,7 @@ cd frontend
 npm install
 npm run dev
 ```
-Open `http://localhost:3000`. Use **Options → Data source** in the header to switch between **Saved Ballard demo** and **Live search (Claude + Tavily)**.
+Open `http://localhost:3000`. Use **Options → Data source** in the header to switch between **Saved Ballard demo** and **Live search (Claude + Tavily)**. In live mode, pick any of the 26 Seattle neighborhoods from the dropdown or type a street address (it is geocoded and placed with the City's GIS layers). The saved demo is Ballard only. Needs Node 18.18+ (this repo was built with Node 22 LTS).
 
 **Backend (FastAPI + official data + Tavily + Claude):**
 ```bash
@@ -59,7 +59,7 @@ uv run uvicorn main:app --reload --port 8000
 # or from the repo root with pip:  pip install -r backend/requirements.txt && uvicorn backend.main:app --reload
 ```
 Refresh official data (SDCI permits + bulletin, council agendas): `python -m backend.ingest` (schedule it, e.g. `0 7,15 * * *`).
-Before the demo, pre-generate the live Claude brief: `python -m backend.ingest --warm ballard` (~35 s once, then ~0.1 s per request).
+Before the demo, pre-generate the live Claude briefs: `python -m backend.ingest --warm all` (~40 s per neighborhood, ~15 min for all 26; then ~0.1 s per request for 6 h). A neighborhood that isn't pre-generated still works: it takes ~40 s, the UI shows a "can take up to a minute" hint, and the frontend waits up to 90 s (`BACKEND_TIMEOUT_MS`).
 Offline tests: `PYTHONPATH=. pytest -q backend/tests`.
 
 ## Team

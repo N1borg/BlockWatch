@@ -111,7 +111,7 @@ export async function POST(req: NextRequest) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(12000),
+        signal: AbortSignal.timeout(Number(process.env.BACKEND_DRAFT_TIMEOUT_MS || 30000)),
       });
       if (res.ok) {
         return NextResponse.json(await res.json());

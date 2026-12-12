@@ -14,8 +14,8 @@ Goal: pick a neighborhood and get 3-6 grounded cards (deadline, official project
 ## P0: before the demo
 1. **Live Claude run: done 2026-12-12.** Ballard gives 4 grounded cards (Ballard Link DEIS due 2027-02-09; rezone 3044422-LU; 3044533-LU; Shilshole shoreline 3044424-LU), each with Spanish and a glossary. The brief takes ~35 s at `medium` (31 s at `low`); the draft takes ~4 s. Review the cards with Danny against `data/ballard_pipeline_raw.json`.
 2. **Fix the fixture's invented project numbers** (Person D): `ST-BLE-DEIS-2026`, `SDOT-BGT-ML-60`, `SDCI-904-MARKET` → official numbers or `""`. Frontend: hide the `#` badge when `project_number` is empty.
-3. **Frontend neighborhood dropdown** (Person A): `GET /api/neighborhoods`, send `{neighborhood: id}`. Optional interest chips mapped to `interests`.
-4. **Pre-warm before stage:** `python -m backend.ingest --warm ballard` (then `/api/brief` takes ~0.1 s). An uncached brief (~40 s) exceeds the frontend's 15 s timeout, which then falls back to the demo. Creator: consider a 60 s timeout with a loading state for neighborhoods that aren't warmed.
+3. **Neighborhood dropdown: done.** All 26 neighborhoods plus geocoded addresses. Next: optional interest chips mapped to `interests`.
+4. **Pre-warm before stage:** `python -m backend.ingest --warm all` (~15 min); then every neighborhood answers in ~0.1 s. Cold neighborhoods work too (~40 s, 90 s timeout, loading hint). Re-warm if the demo is more than 6 h after warming (`CACHE_TTL_SECONDS`).
 5. **Run `python -m backend.ingest` before the demo** and schedule it (cron, twice daily).
 
 ## P1

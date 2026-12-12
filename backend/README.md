@@ -3,7 +3,8 @@
 FastAPI service that turns a Seattle neighborhood into the frozen `ai/schemas/card.json` brief, following the team's sources guide (Tier 1 structured feeds → Tier 2 official sites via Tavily → Tier 3 local news).
 
 ```
-neighborhood (GET /api/neighborhoods picker; or inferred from an address)
+neighborhood (GET /api/neighborhoods picker), or a street address → Census geocoder → City GIS (neighborhood + own district);
+   unknown place → 422 (never silently Ballard)
    │  profile: sub-neighborhoods, streets, landmarks, zips, atlas areas, council-district shares
    ├─► Tier 1 official records (backend/cache/store, refreshed by ingest; on demand if >12h old)
    │     • Seattle Open Data land-use permits (ht3q-kdvx)          → placed by coordinates (City GIS)
@@ -48,7 +49,7 @@ python -m backend.ingest            # SDCI permits + bulletin + council agendas
 python -m backend.ingest --gis      # also re-download City GIS layers
 # cron: 0 7,15 * * *  cd /path/to/repo && .venv/bin/python -m backend.ingest
 ```
-**Before a demo:** `python -m backend.ingest --warm ballard` pre-generates the Claude brief (~35 s for 4 bilingual cards). `/api/brief` then answers in ~0.1 s for `CACHE_TTL_SECONDS` (6 h). `use_cache:false` (what the frontend sends) means "live, not the demo file" and still uses a fresh cached live brief; send `refresh:true` to force a new Claude call.
+**Before a demo:** `python -m backend.ingest --warm all` (or `--warm ballard fremont`) pre-generates the Claude briefs (~40 s each). Concurrent requests for the same neighborhood share one Claude call, and a client timeout doesn't cancel it: the result is still cached. If a live brief fails, only Ballard falls back to the saved demo; other neighborhoods get a 503 with a retry message. `/api/brief` then answers in ~0.1 s for `CACHE_TTL_SECONDS` (6 h). `use_cache:false` (what the frontend sends) means "live, not the demo file" and still uses a fresh cached live brief; send `refresh:true` to force a new Claude call.
 
 The bulletin only keeps its latest edition online, so run ingest at least twice a week; notices accumulate in `backend/cache/store/sdci_notices.json`.
 

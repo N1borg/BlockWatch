@@ -11,6 +11,11 @@ export const UI_COPY: Record<
     checkBtn: string;
     checkingBtn: string;
     quickPickLabel: string;
+    neighborhoodPickLabel: string;
+    neighborhoodPickPlaceholder: string;
+    checkingHint: string;
+    noUpdatesFor: (neighborhood: string) => string;
+    briefErrorFallback: string;
     menuBtn: string;
     textSizeLabel: string;
     textStandard: string;
@@ -72,6 +77,11 @@ export const UI_COPY: Record<
     checkBtn: "Check address",
     checkingBtn: "Checking...",
     quickPickLabel: "Popular areas:",
+    neighborhoodPickLabel: "Or choose your neighborhood",
+    neighborhoodPickPlaceholder: "Choose a neighborhood…",
+    checkingHint: "Checking official city records and news. The first look at a neighborhood can take up to a minute.",
+    noUpdatesFor: (n) => `No open city actions found for ${n} right now. Check back after the next city notice.`,
+    briefErrorFallback: "We couldn't load updates right now. Please try again in a minute.",
     menuBtn: "Options",
     textSizeLabel: "Text size",
     textStandard: "Standard",
@@ -133,6 +143,11 @@ export const UI_COPY: Record<
     checkBtn: "Ver avisos",
     checkingBtn: "Buscando...",
     quickPickLabel: "Zonas rápidas:",
+    neighborhoodPickLabel: "O elige tu vecindario",
+    neighborhoodPickPlaceholder: "Elige un vecindario…",
+    checkingHint: "Revisando registros oficiales de la ciudad y noticias. La primera consulta de un vecindario puede tardar hasta un minuto.",
+    noUpdatesFor: (n) => `No encontramos acciones abiertas de la ciudad para ${n} por ahora. Vuelve después del próximo aviso.`,
+    briefErrorFallback: "No pudimos cargar los avisos. Inténtalo de nuevo en un minuto.",
     menuBtn: "Opciones",
     textSizeLabel: "Tamaño de texto",
     textStandard: "Normal",

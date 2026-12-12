@@ -23,10 +23,16 @@ import { BriefCard } from "@/components/BriefCard";
 import { ActionDrawer, type DrawerMode } from "@/components/ActionDrawer";
 
 const NEIGHBORHOOD_PRESETS = [
-  { label: "Ballard", address: "2205 NW Market St, Ballard" },
-  { label: "Capitol Hill", address: "1420 E Pine St, Capitol Hill" },
-  { label: "U District", address: "4512 Brooklyn Ave NE, U District" },
+  { label: "Ballard", id: "ballard" },
+  { label: "Capitol Hill", id: "capitol-hill" },
+  { label: "West Seattle", id: "west-seattle" },
 ];
+
+type NeighborhoodOption = { id: string; name: string };
+
+function projectRef(card: CivicCard, word: string): string {
+  return card.project_number ? `${word} #${card.project_number}: ` : "";
+}
 
 function buildInitialDraft(card: CivicCard, address: string, language: Language): DraftedComment {
   const email = card.council_email || "dan.strauss@seattle.gov";
@@ -35,14 +41,14 @@ function buildInitialDraft(card: CivicCard, address: string, language: Language)
     const titleEs = card.es?.title || card.title;
     return {
       to: email,
-      subject: `Comentario público — Proyecto #${card.project_number} (${titleEs})`,
-      body: `Estimado/a representante (${card.council_member}):\n\nLe escribo como residente cerca de ${blockLine} respecto al Proyecto #${card.project_number}: ${titleEs} (plazo: ${card.deadline}).\n\nComparto mi preocupación sobre la seguridad peatonal, el acceso al transporte público y la mitigación de impactos en nuestra cuadra.\n\nGracias por considerar la voz de los vecinos.\n\nAtentamente,\nResidente cerca de ${blockLine}`,
+      subject: `Comentario público — ${card.project_number ? `Proyecto #${card.project_number} ` : ""}(${titleEs})`,
+      body: `Estimado/a representante (${card.council_member}):\n\nLe escribo como residente cerca de ${blockLine} respecto a ${projectRef(card, "Proyecto")}${titleEs}${card.deadline ? ` (plazo: ${card.deadline})` : ""}.\n\nComparto mi preocupación sobre la seguridad peatonal, el acceso al transporte público y la mitigación de impactos en nuestra cuadra.\n\nGracias por considerar la voz de los vecinos.\n\nAtentamente,\nResidente cerca de ${blockLine}`,
     };
   }
   return {
     to: email,
-    subject: `Public Comment — Project #${card.project_number} (${card.title})`,
-    body: `Dear ${card.council_member},\n\nI am writing as a resident near ${blockLine} regarding Project #${card.project_number}: ${card.title} (timeline: ${card.deadline}).\n\nI am asking the city to prioritize safe pedestrian crossings, clear sidewalk access, and neighborhood mitigation as plans move forward.\n\nThank you for entering this comment into the public record.\n\nSincerely,\nResident near ${blockLine}`,
+    subject: `Public Comment — ${card.project_number ? `Project #${card.project_number} ` : ""}(${card.title})`,
+    body: `Dear ${card.council_member},\n\nI am writing as a resident near ${blockLine} regarding ${projectRef(card, "Project")}${card.title}${card.deadline ? ` (timeline: ${card.deadline})` : ""}.\n\nI am asking the city to prioritize safe pedestrian crossings, clear sidewalk access, and neighborhood mitigation as plans move forward.\n\nThank you for entering this comment into the public record.\n\nSincerely,\nResident near ${blockLine}`,
   };
 }
 
@@ -55,6 +61,16 @@ export function BlockWatchApp({ initialBrief }: { initialBrief: BlockWatchBrief 
   const [language, setLanguage] = useState<Language>("en");
   const [mode, setMode] = useState<"cached" | "live">(initialBrief.mode ?? "cached");
   const [isLoadingBrief, setIsLoadingBrief] = useState(false);
+  const [briefError, setBriefError] = useState("");
+  const [neighborhoodOptions, setNeighborhoodOptions] = useState<NeighborhoodOption[]>([]);
+  const [selectedNeighborhood, setSelectedNeighborhood] = useState("");
+
+  useEffect(() => {
+    fetch("/api/neighborhoods")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list: NeighborhoodOption[]) => setNeighborhoodOptions(Array.isArray(list) ? list : []))
+      .catch(() => setNeighborhoodOptions([]));
+  }, []);
 
   // Accessibility & hidden menu preferences
   const [optionsOpen, setOptionsOpen] = useState(false);
@@ -167,20 +183,38 @@ export function BlockWatchApp({ initialBrief }: { initialBrief: BlockWatchBrief 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeCard?.id, drawerMode, stance, tone, language]);
 
-  const handleDecodeAddress = async (targetAddress?: string, overrideMode?: "cached" | "live") => {
+  const handleDecodeAddress = async (
+    targetAddress?: string,
+    overrideMode?: "cached" | "live",
+    neighborhoodId?: string
+  ) => {
     const query = (targetAddress ?? addressInput).trim();
-    if (!query) return;
-    if (targetAddress) setAddressInput(targetAddress);
+    // A typed address wins; the dropdown/presets send a neighborhood id.
+    const neighborhood = neighborhoodId ?? "";
+    if (!neighborhoodId) setSelectedNeighborhood("");
+    if (!query && !neighborhood) return;
+    if (targetAddress !== undefined) setAddressInput(targetAddress);
 
     const effectiveMode = overrideMode ?? mode;
     setIsLoadingBrief(true);
+    setBriefError("");
     try {
       const res = await fetch("/api/brief", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ address: query, mode: effectiveMode }),
+        body: JSON.stringify({
+          address: neighborhood ? undefined : query,
+          neighborhood: neighborhood || undefined,
+          mode: effectiveMode,
+        }),
       });
-      if (res.ok) {
+      if (!res.ok) {
+        const err = (await res.json().catch(() => ({}))) as { error?: string };
+        setBriefError(err.error || t.briefErrorFallback);
+        setAnnouncement(err.error || t.briefErrorFallback);
+        return;
+      }
+      {
         const nextBrief = (await res.json()) as BlockWatchBrief;
         setBrief(nextBrief);
         setSelectedCategory("ALL");
@@ -189,9 +223,18 @@ export function BlockWatchApp({ initialBrief }: { initialBrief: BlockWatchBrief 
         }
         setAnnouncement(t.showingUpdatesFor(nextBrief.cards.length, nextBrief.neighborhood));
       }
+    } catch {
+      setBriefError(t.briefErrorFallback);
     } finally {
       setIsLoadingBrief(false);
     }
+  };
+
+  const handlePickNeighborhood = (id: string) => {
+    setSelectedNeighborhood(id);
+    if (!id) return;
+    const name = neighborhoodOptions.find((n) => n.id === id)?.name ?? id;
+    handleDecodeAddress(name, undefined, id);
   };
 
   return (
@@ -458,13 +501,52 @@ export function BlockWatchApp({ initialBrief }: { initialBrief: BlockWatchBrief 
                 <button
                   key={preset.label}
                   type="button"
-                  onClick={() => handleDecodeAddress(preset.address)}
+                  onClick={() => {
+                    setSelectedNeighborhood(preset.id);
+                    handleDecodeAddress(preset.label, undefined, preset.id);
+                  }}
                   className="min-h-[34px] text-[13px] font-medium text-[#2C2B29] bg-[#F3F2EE] hover:bg-[#E7E5DE] px-3 py-1 rounded-[6px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2558B8]"
                 >
                   {preset.label}
                 </button>
               ))}
             </div>
+
+            {neighborhoodOptions.length > 0 && (
+              <div className="pt-1">
+                <label
+                  htmlFor="neighborhood-select"
+                  className="block text-[13.5px] font-medium text-[#2C2B29] mb-1.5"
+                >
+                  {t.neighborhoodPickLabel}
+                </label>
+                <select
+                  id="neighborhood-select"
+                  value={selectedNeighborhood}
+                  disabled={isLoadingBrief}
+                  onChange={(e) => handlePickNeighborhood(e.target.value)}
+                  className="w-full min-h-[44px] px-3 rounded-[8px] border border-[#DFDDD6] bg-[#F9F9F7] text-[15px] text-[#141413] focus:bg-white focus:outline-none focus:border-[#2558B8] disabled:opacity-60"
+                >
+                  <option value="">{t.neighborhoodPickPlaceholder}</option>
+                  {neighborhoodOptions.map((n) => (
+                    <option key={n.id} value={n.id}>
+                      {n.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {isLoadingBrief && (
+              <p className="text-[13.5px] text-[#4E4D49]" role="status">
+                {t.checkingHint}
+              </p>
+            )}
+            {briefError && !isLoadingBrief && (
+              <p className="text-[13.5px] font-medium text-[#9A3412]" role="alert">
+                {briefError}
+              </p>
+            )}
           </form>
         </section>
 
@@ -516,6 +598,11 @@ export function BlockWatchApp({ initialBrief }: { initialBrief: BlockWatchBrief 
 
           {/* Single-Column Card List */}
           <div className="space-y-4">
+            {filteredCards.length === 0 && !isLoadingBrief && (
+              <p className="rounded-[10px] border border-[#DFDDD6] bg-white p-5 text-[15px] text-[#4E4D49]">
+                {t.noUpdatesFor(brief.neighborhood)}
+              </p>
+            )}
             {filteredCards.map((card, index) => (
               <motion.div
                 key={card.id}

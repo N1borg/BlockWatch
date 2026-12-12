@@ -129,7 +129,7 @@ export function ActionDrawer({
             </h2>
             {card && (
               <p className="text-[13px] text-[#575652] mt-0.5 line-clamp-1">
-                #{card.project_number} · {activeTitle}
+                {card.project_number ? `#${card.project_number} · ` : ""}{activeTitle}
               </p>
             )}
           </div>
