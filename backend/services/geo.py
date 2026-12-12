@@ -21,6 +21,7 @@ class Location:
     council_email: str
     council_salutation: str
     profile: Dict = field(repr=False, default_factory=dict)
+    district_shares: Dict = field(default_factory=dict)
 
     def dict(self):
         d = asdict(self)
@@ -28,7 +29,8 @@ class Location:
         return d
 
 
-def _council(district: Optional[str]):
+def council_for(district: Optional[str]):
+    """(display string, email, salutation) for a council district number."""
     d = _COUNCIL.get(district or "")
     if not d:
         return AT_LARGE, "council@seattle.gov", "Members of the Seattle City Council"
@@ -41,7 +43,7 @@ def resolve(address: Optional[str] = None, neighborhood: Optional[str] = None) -
     if not prof and address:
         prof = neighborhoods.match_address(address)
     prof = prof or neighborhoods.get(DEFAULT_ID)
-    member, email, salutation = _council(prof["district"])
+    member, email, salutation = council_for(prof["district"])
     return Location(address=address or prof["name"], neighborhood=prof["name"], neighborhood_id=prof["id"],
                     district=prof["district"], council_member=member, council_email=email,
-                    council_salutation=salutation, profile=prof)
+                    council_salutation=salutation, profile=prof, district_shares=prof.get("district_shares", {}))

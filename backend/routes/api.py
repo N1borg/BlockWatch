@@ -36,22 +36,26 @@ async def locate(address: str):
     return geo.resolve(address).dict()
 
 
+def _brief_key(loc, req: BriefRequest, language: str) -> str:
+    return f"v4|{loc.neighborhood_id}|{','.join(sorted(i.lower() for i in req.interests))}|{language}"
+
+
 async def _live_brief(req: BriefRequest) -> Brief:
     loc = geo.resolve(req.address, req.neighborhood)
-    key = f"v2|{loc.neighborhood_id}|{req.language}"
+    lang = req.language.lower()
     if not req.refresh:
-        cached = store.get("brief", key)
+        cached = store.get("brief", _brief_key(loc, req, lang))
         if cached:
             return Brief(**cached)
 
     results = await search.search_neighborhood(loc, use_cache=not req.refresh)
     if not results:
-        raise RuntimeError("Tavily returned no results")
-    brief = await claude.build_cards(loc, results, language="en")
-    store.put("brief", f"v2|{loc.neighborhood_id}|en", brief.model_dump())
-    if req.language != "en":
-        brief = await claude.translate_brief(brief, req.language)
-        store.put("brief", key, brief.model_dump())
+        raise RuntimeError("no official records or search results")
+    brief = await claude.build_cards(loc, results, interests=req.interests)  # English + inline Spanish (card.es)
+    store.put("brief", _brief_key(loc, req, "en"), brief.model_dump())
+    if lang not in ("en", "es"):
+        brief = await claude.translate_brief(brief, lang)
+        store.put("brief", _brief_key(loc, req, lang), brief.model_dump())
     return brief
 
 
@@ -69,13 +73,13 @@ async def brief(req: BriefRequest):
     if req.use_cache is False:
         req.refresh = True
     if config.USE_CACHED_DEMO:
-        return _with_meta(fallback.demo_brief(req.language), req, "cached")
+        return _with_meta(fallback.demo_brief(), req, "cached")
     try:
         return _with_meta(await _live_brief(req), req, "live")
     except Exception as exc:
         log.exception("live brief failed, serving cached demo: %s", exc)
         if config.DEMO_FIXTURE.exists():
-            return _with_meta(fallback.demo_brief(req.language), req, "cached")
+            return _with_meta(fallback.demo_brief(), req, "cached")
         raise HTTPException(502, f"Brief unavailable: {exc}")
 
 
@@ -96,7 +100,7 @@ def _to_response(d: Draft) -> DraftResponse:
 async def draft_comment(req: DraftRequest):
     loc = geo.resolve(req.address or req.neighborhood or "", req.neighborhood)
     if config.USE_CACHED_DEMO:
-        return _to_response(fallback.template_draft(req.card, loc, req.sender_name, req.language))
+        return _to_response(fallback.template_draft(req.card, loc, req.sender_name, req.language, req.stance))
     stance = _STANCES.get(req.stance, req.stance)
     if req.tone:
         stance += f"; tone: {_TONES.get(req.tone, req.tone)}"
@@ -104,7 +108,7 @@ async def draft_comment(req: DraftRequest):
         return _to_response(await claude.draft_comment(req.card, loc, req.sender_name, stance, req.language))
     except Exception as exc:
         log.warning("Claude draft failed, using template: %s", exc)
-        return _to_response(fallback.template_draft(req.card, loc, req.sender_name, req.language))
+        return _to_response(fallback.template_draft(req.card, loc, req.sender_name, req.language, req.stance))
 
 
 @router.post("/translate", response_model=Brief)

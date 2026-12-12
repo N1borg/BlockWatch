@@ -1,107 +1,68 @@
 # BlockWatch
 
-> **City Hall, decoded for your address.** Enter a Seattle address and get the handful of things City Hall is doing on your block, with what's happening, why it matters, the deadline, and one click to send a comment to the right council member. Powered by **Claude** and **Tavily**.
+> **City Hall, decoded for your address.** A hyperlocal, accessible Seattle civic brief and public-comment workspace powered by **Claude** + **Tavily**.
 
-Built at the **Claude Community Hackathon, Seattle** (December 2026).
+Built at the **Claude Community Hackathon, Seattle** (December 2026) — **Track 1: City Hall Decoded**.
 
 ---
 
-## The hackathon
+## Why BlockWatch
 
-**Theme:** *Any local problem, as long as it uses Claude and Tavily.*
+Local government decisions—light rail station hearings, 8-story building permits, protected bike trail designs, and workforce housing approvals—directly reshape residents' blocks, yet details live across SDCI portals, SDOT project pages, Sound Transit DEIS notices, and neighborhood blogs. BlockWatch makes those updates readable and actionable for **anyone**, regardless of age, language, or familiarity with city jargon.
 
-| Track | Focus |
-|---|---|
-| 1. **City Hall Decoded** | Helping residents deal with local government |
-| 2. **Main Street** | Helping local businesses thrive and compete locally |
-| 3. **Ready for Anything** | Up-to-date, city-wide info on weather, disasters and emergencies |
+## Key Features
 
-**Our track: 1. City Hall Decoded**
+1. **Calm, single-column civic brief** — Plain-language cards showing *What is happening*, *Why it matters to your block*, project numbers, and human-friendly deadlines.
+2. **Inline plain-language glossary** — Underlined civic acronyms (`DEIS`, `SDCI`, `Master Use Permit`, `SDOT`, `MFTE`) expand right inside the card when clicked.
+3. **Slide-over public comment drawer** — One-click **Draft public comment** opens an accessible dialog pre-addressed to the right agency or Seattle City Council member (covering all 7 Seattle districts), with stance controls, collapsible tone options, copy, and `mailto:` export.
+4. **Accessible by default** — Full **English / Español** switching, keyboard-friendly menus and `Escape`-dismissible dialogs, `44px+` touch targets, WCAG AA+ contrast, and an **Options** menu with **Large text** and **High-contrast borders** toggles.
+5. **Hidden complexity via menus** — Secondary card actions (**Official sources**, **Explain city terms**, **Copy summary**) sit inside a clean **More** menu; presenter/backend switching (**Saved Ballard demo** vs. **Live search · Claude + Tavily**) sits inside the header **Options** menu.
 
-> The project started as *Main Street Radar* (track 2). The team switched to BlockWatch; see `INSTRUCTION.md` for the build plan.
+---
 
-## The problem
+## What's already built in this repo
 
-Land-use permits, design review meetings, street projects and council votes are all public, but they are spread across SDCI notices, SDOT project pages, Legistar and local news. They are written in jargon, and their comment windows close before most neighbors hear about them. Residents who don't read English well are shut out almost entirely.
+- `frontend/` — **Next.js 15 + React 19 + Tailwind v4** app (`BlockWatchApp.tsx`, `BriefCard.tsx`, `ActionDrawer.tsx`, `i18n.ts`, `liveClients.ts`) with `/api/brief` and `/api/draft` routes supporting both FastAPI and direct Tavily + Claude API fallbacks.
+- `backend/` — **FastAPI** service (details: [backend/README.md](backend/README.md)):
+  - **Tier 1 official data** (`services/sdci.py`, `services/council.py`, `ingest.py`): Seattle Open Data land-use permits, the SDCI Land Use Information Bulletin PDF (comment/appeal deadlines), council agendas (Legistar API when a token is set). Normalized to one record schema and stored in `backend/cache/store/`; refreshed by `python -m backend.ingest` (cron) or on demand.
+  - **Official City GIS** (`backend/gis/`, `services/gis.py`): 2024 council district polygons + Neighborhood Map Atlas; every project is placed by its coordinates, so each card is addressed to the council member of the project's own district.
+  - **26 neighborhood profiles** (`services/neighborhoods.json`, `GET /api/neighborhoods`): sub-neighborhoods, streets, landmarks, zips, atlas areas, district shares.
+  - **Tier 2/3 Tavily search** (`services/search.py`): SDOT, Sound Transit/King County, Parks/OPCD/Neighborhoods, council, local news; then locality, freshness and listing-page filters, plus Tavily extract for PDFs.
+  - **Claude** (`services/claude.py`, `claude-opus-5-5`, structured output): cards in the frozen contract with inline Spanish (`es`) and glossary, 8th-grade wording, interest filters; drafting under 160 words; grounding checks (sources, deadlines, project numbers, council member never generated).
+  - Verified council roster (2026-12-12, seattle.gov/council/members): Rob Saka, Eddie Lin, Joy Hollingsworth, Maritza Rivera, Nilu Jenks, Dan Strauss, Robert Kettle; at-large Alexis Mercedes Rinck, Dionne Foster.
+- `ai/` — Frozen JSON Schema (`ai/schemas/card.json`) and Claude system prompts.
+- `data/ballard_demo.json` — Up-to-date December 2026 Ballard fixture (Ballard Link DEIS opened Dec 11, 2026; `2401 NW Market St` `#3039108-LU`; Burke-Gilman Missing Link 60% design; `904 NW Market St` MFTE housing).
+- `docs/demo-script.md` — Timed 90-second stage script.
 
-## The solution
-
-*"Maria lives in Ballard."* She enters her address and gets **4 cards**. Each one has:
-
-- **What's happening**: plain language, facts only
-- **Why it matters**: the concrete effect on her block
-- **Deadline**: the next comment deadline, meeting or vote
-- **How to act**: one action, plus **Draft comment**, which writes an email to her council member that cites the project number
-- **Sources**: every card links to the city and news pages it came from
-
-Everything, the drafted comment included, can switch to **Spanish**.
-
-## How it works
-
-```
-Address
-   │  geo.resolve: neighborhood + council district (offline lookup)
-   ▼
-Tavily: 5 parallel searches
-   (SDCI permits · design review · SDOT projects · council · local news)
-   ▼
-Claude (claude-opus-5-5, structured JSON output)
-   relevance filter → plain-language cards → grounding check
-   (only real source URLs, ISO dates, looked-up council member)
-   ▼
-FastAPI backend (/api/brief, /api/draft-comment, /api/translate, /api/glossary)
-   ▼
-Next.js frontend: cards, comment drafting, EN/ES toggle, sources
-```
-
-The frontend's own API routes fall back in this order: **FastAPI backend → direct Tavily + Claude → cached Ballard fixture**, so the demo never depends on the network.
-
-## Repo layout
-
-| Path | Owner | What |
-|---|---|---|
-| `frontend/` | A | Next.js 15 + Tailwind UI (`src/components`, `src/app/api/{brief,draft}`) |
-| `backend/` | B | FastAPI: Tavily search, Claude layer, cache, fallbacks ([backend/README.md](backend/README.md)) |
-| `ai/schemas/card.json` | all | **Frozen** data contract |
-| `ai/prompts/*.md` | C | Claude prompts (cards, comment, translate, glossary) |
-| `data/ballard_demo.json` | D | Cached demo fixture (currently a placeholder; see below) |
-| `docs/next-steps.md` | all | Roadmap / next development steps |
+---
 
 ## Getting started
 
 ```bash
-cp .env.example .env                 # add TAVILY_API_KEY and ANTHROPIC_API_KEY
-
-# Backend (Python 3.9+)
-python -m venv .venv && .venv/bin/pip install -r backend/requirements.txt
-.venv/bin/uvicorn backend.main:app --reload        # http://localhost:8000/docs
-
-# Frontend (Node 20+)
-cd frontend && npm install && npm run dev          # http://localhost:3000
+cp .env.example .env
+# Add TAVILY_API_KEY and ANTHROPIC_API_KEY
 ```
 
-- `USE_CACHED_DEMO=true` serves the Ballard fixture with no network calls, in both backend and frontend.
-- To try the live path: set `USE_CACHED_DEMO=false`, run the backend, and set `BACKEND_URL` for the frontend (default `http://localhost:8000`).
-- To regenerate the demo fixture from live data: `.venv/bin/python -m backend.scripts.build_demo_fixture "<Ballard address>"`
+**Frontend:**
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Open `http://localhost:3000`. Use **Options → Data source** in the header to switch between **Saved Ballard demo** and **Live search (Claude + Tavily)**.
 
-## Demo script (under 2 min)
-
-1. *"Maria lives in Ballard."* Enter a NW Market St address. Four cards appear.
-2. Highlight **"Proposed 6-story building on NW Market St, comment period ends Dec 19"**.
-3. Click **Draft comment**. The email is addressed to the District 6 council member and cites the project number.
-4. Switch to **Español**. The brief and the comment are now in Spanish.
-5. Open the sources panel: SDCI / SDOT / council / news links.
-
-## Tech stack
-
-- **Backend:** Python, FastAPI, `anthropic` SDK (structured outputs, adaptive thinking, server-side refusal fallbacks), `tavily-python` (async search + extract)
-- **Frontend:** Next.js 15, React 19, Tailwind 4, Motion
-- **Models:** `claude-opus-5-5` by default (`CLAUDE_MODEL` overrides)
-
-## Status
-
-See the Definition of Done in [INSTRUCTION.md](INSTRUCTION.md#8-definition-of-done-demo-checklist) and the roadmap in [docs/next-steps.md](docs/next-steps.md).
+**Backend (FastAPI + official data + Tavily + Claude):**
+```bash
+cd backend
+uv sync
+uv run uvicorn main:app --reload --port 8000
+# or from the repo root with pip:  pip install -r backend/requirements.txt && uvicorn backend.main:app --reload
+```
+Refresh official data (SDCI permits + bulletin, council agendas): `python -m backend.ingest` (schedule it, e.g. `0 7,15 * * *`).
+Offline tests: `PYTHONPATH=. pytest -q backend/tests`.
 
 ## Team
-
-Built by a team of 4–5 at the Claude Community Hackathon, Seattle.
+- **Creator** — Frontend & UX
+- **Alexey** — Backend (Tavily & Seattle District Mapping)
+- **Danny** — AI Layer (Claude API & Prompts)
+- **Sahil** — Demo, Data Verification & Integration

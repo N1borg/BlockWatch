@@ -1,163 +1,132 @@
-# INSTRUCTION.md — BlockWatch Team Build Plan
+# INSTRUCTION.md — BlockWatch 1-Hour Sprint & Sync Rules
 
 > **Project:** BlockWatch — City Hall, decoded for your address.
-> **Format:** 3-hour hackathon, 4-person team, single GitHub repo.
-> **Golden rule:** Freeze the data contract first, then build in parallel. Nobody blocks anybody.
+> **Remaining Time:** 60 minutes, 4-person team, single GitHub repo (`main`).
+> **Tech Stack:** Next.js 15 (`frontend/`) + FastAPI (`backend/`) + **Tavily** + **Claude API** (`anthropic`).
+> **Team:** **Creator (You)** on Frontend · **Alexey** on Backend · **Danny** on AI Layer · **Sahil** on Demo & Integration.
 
 ---
 
-## 1. Repo Structure
+## 1. What's Already Built & Live on `main`
+
+The Creator has already built, verified, and pushed the simplified MVP foundation:
 
 ```
-blockwatch/
+Hackathon-Claude-Seattle/
 ├── README.md
-├── INSTRUCTION.md        # this file
-├── .env.example
-├── frontend/             # Next.js app (Person A)
-│   ├── app/
-│   ├── components/
-│   └── lib/
-├── backend/              # API + search pipeline (Person B)
-│   ├── routes/
+├── INSTRUCTION.md                 # this file (team rules & 60-min sprint plan)
+├── .env.example                   # TAVILY_API_KEY, ANTHROPIC_API_KEY, ANTHROPIC_MODEL, USE_CACHED_DEMO, BACKEND_URL
+├── .gitignore                     # ignores node_modules, .next, .env*, backend/cache/
+├── frontend/                      # Next.js 15 + Tailwind v4 + Phosphor Icons + Motion
+│   └── src/
+│       ├── app/
+│       │   ├── page.tsx           # SSR entry loading data/ballard_demo.json
+│       │   └── api/
+│       │       ├── brief/route.ts # Proxies to FastAPI -> direct Tavily+Claude fallback -> cached fixture
+│       │       └── draft/route.ts # Proxies to FastAPI -> direct Claude fallback -> Sound Transit/Council template
+│       ├── components/
+│       │   ├── BlockWatchApp.tsx  # Calm single-column UI, EN/ES switch, Options menu (text size, high contrast, data mode)
+│       │   ├── BriefCard.tsx      # Plain-language cards, inline glossary terms, Draft CTA + "More" menu
+│       │   └── ActionDrawer.tsx   # Accessible slide-over dialog (Draft comment + Official sources)
+│       ├── lib/
+│       │   ├── i18n.ts            # Full EN/ES UI dictionary + human-friendly deadline formatting
+│       │   └── liveClients.ts     # All 7 Seattle districts + direct Tavily/Claude fallback helpers
+│       └── types/brief.ts         # TypeScript contract matching ai/schemas/card.json
+├── backend/                       # FastAPI: official Seattle data + Tavily + Claude (see backend/README.md)
+│   ├── pyproject.toml / requirements.txt
+│   ├── main.py                    # /health + /api router; runs as `uvicorn main:app` (backend/) or `backend.main:app` (root)
+│   ├── ingest.py                  # scheduled Tier 1 ingest: `python -m backend.ingest [--gis]`
+│   ├── routes/api.py              # /api/brief, /api/draft (+/draft-comment), /api/neighborhoods, /api/translate, /api/glossary
 │   ├── services/
-│   └── cache/
-├── ai/                   # Claude prompts + drafting (Person C)
-│   ├── prompts/
-│   └── schemas/
-├── data/                 # Cached demo fixtures (Person D)
-│   └── ballard_demo.json
+│   │   ├── sdci.py                # Open Data land-use permits + SDCI bulletin PDF (deadlines)
+│   │   ├── council.py             # council agendas (Legistar API w/ token, else Tavily)
+│   │   ├── records.py             # normalized record schema + JSON store + GIS location
+│   │   ├── gis.py                 # point-in-polygon on official City layers (backend/gis/*.geojson)
+│   │   ├── neighborhoods.json/.py # 26 neighborhood profiles (picker + search terms)
+│   │   ├── search.py              # Tier 2/3 Tavily queries + locality/freshness filters + extract
+│   │   ├── claude.py              # cards (contract + es + glossary), drafting, translation, glossary
+│   │   └── council_districts.json # verified council roster (2026-12-12)
+│   ├── gis/                       # council districts 2024 + Neighborhood Map Atlas GeoJSON
+│   └── tests/                     # offline pytest suite
+├── ai/
+│   ├── schemas/card.json          # FROZEN shared JSON schema
+│   └── prompts/
+│       ├── cards.md               # card writer (rules from extract_brief.md folded in: 8th grade, es, 10-block impact)
+│       ├── comment.md             # drafter (<160 words, project number in subject + first line, stance + tone)
+│       ├── translate.md           # other languages (vi, zh, so, ...) preserving numbers/dates/addresses
+│       └── glossary.md            # "Explain like I'm new here"
+├── data/
+│   └── ballard_demo.json          # Real Dec 2026 Ballard fixture (Ballard Link DEIS, 2401 NW Market St, Burke-Gilman 60%, 904 NW Market St)
 └── docs/
-    └── demo-script.md
+    └── demo-script.md             # 90-second stage walkthrough
 ```
 
-Keep frontend and backend in separate folders. All four people read one shared contract: `ai/schemas/card.json`. This is what prevents merge conflicts.
+### Latest Updates Included in `main`
+- **Simplified, accessible UI:** Calm single-column layout (`max-w-[820px]`), WCAG AA+ contrast, keyboard `Escape` support, skip link, and `aria-live` updates.
+- **Hidden menus for clutter-free UX:**
+  - Header **Options** menu holds `Text size (Standard / Large)`, `High-contrast borders`, `View all official sources`, and `Data source (Saved Ballard demo / Live search · Claude + Tavily)`.
+  - Card **More** menu holds `Official sources`, `Explain city terms`, and `Copy plain-language summary`.
+  - **ActionDrawer** slides over only when drafting a comment or inspecting sources, with tone controls tucked behind `Customize length & tone`.
+- **Verified Dec 2026 Seattle data:** All 7 City Council districts mapped (Rob Saka, Eddie Lin, Joy Hollingsworth, Maritza Rivera, Nilu Jenks, Dan Strauss, Bob Kettle) and real Ballard projects including the Ballard Link Light Rail DEIS comment window (opened Dec 11, 2026) with Sound Transit recipient formatting.
 
 ---
 
-## 2. The Shared Data Contract (build in first 15 minutes)
+## 2. Conflict-Free Ownership Rules (Read Before Editing)
 
-Agree on this JSON shape **before** anyone writes feature code. Freeze it. Everything hangs off it.
+To guarantee **zero merge conflicts** in the final hour:
 
-```json
-{
-  "neighborhood": "Ballard",
-  "cards": [
-    {
-      "id": "proj-123",
-      "title": "Proposed 6-story building on NW Market St",
-      "whats_happening": "…",
-      "why_it_matters": "…",
-      "deadline": "2026-12-19",
-      "how_to_act": "Submit public comment",
-      "council_member": "District 6 — …",
-      "project_number": "3035xxx",
-      "sources": [{ "title": "…", "url": "…" }]
-    }
-  ]
-}
-```
-
-Once frozen:
-- **Person A** builds UI against mock data in this shape.
-- **Person B** fills it with real search results.
-- **Person C** fills the text fields (whats_happening, why_it_matters, how_to_act).
+1. **Strict file boundaries — edit ONLY your assigned files:**
+   - **Creator (You):** `frontend/` (`feat/frontend`)
+   - **Alexey:** `backend/services/tavily_service.py`, `backend/services/district_map.py`, `backend/routes/brief.py` (`feat/backend-alexey`)
+   - **Danny:** `backend/services/claude_service.py`, `ai/prompts/extract_brief.md`, `ai/prompts/draft_comment.md` (`feat/ai-danny`)
+   - **Sahil:** `data/`, `docs/demo-script.md` (`feat/demo-sahil`)
+2. **Do NOT touch `ai/schemas/card.json`**, `README.md`, `INSTRUCTION.md`, or `.gitignore` without posting in the group chat first.
+3. **Never commit `.env`, `.env.local`, API keys, or `backend/cache/` files.**
+4. **Never wait on someone else's branch:**
+   - **Alexey** runs Tavily queries locally and pastes one real sample JSON result into group chat.
+   - **Danny** develops/tests `claude_service.py` immediately using that pasted sample (or `data/ballard_demo.json`).
+   - **Creator & Sahil** run `frontend/` against `Saved Ballard demo` while backend + AI mature.
+5. **Merge order at `:35`:** `feat/backend-alexey` → `feat/ai-danny` → `feat/demo-sahil` → `feat/frontend` into `main` on **one demo machine**.
 
 ---
 
-## 3. Four Workstreams
+## 3. The Frozen Data Contract (`ai/schemas/card.json`)
 
-| Person | Owns | First deliverable |
+Required keys (never rename):
+- Top-level: `neighborhood`, `cards` (optional: `address`, `district`, `council_member`, `council_email`)
+- Per card: `id`, `title`, `whats_happening`, `why_it_matters`, `deadline`, `how_to_act`, `council_member`, `project_number`, `sources` (`[{ title, url }]`)
+- Optional enrichments used by the UI when present: `category`, `council_email`, `glossary` (`[{ term, plain_english, plain_spanish }]`), `es` (`{ title, category, whats_happening, why_it_matters, how_to_act }`)
+
+---
+
+## 4. 60-Minute Execution Clock
+
+| Window | Who | Action |
 |---|---|---|
-| **A — Frontend** | Address input, card grid, translation toggle, sources panel | Static cards rendering from mock JSON |
-| **B — Search/Data** | Tavily integration, extraction, caching, council-district mapping | Real search returning populated JSON |
-| **C — AI Layer** | Claude relevance filter, card copy, comment/email drafting, glossary | Drafted comment from a card |
-| **D — Integration/Demo** | Wiring, cached fixtures, council member lookup, demo script, pitch | End-to-end flow working |
-
-Person **D** is the "glue" role — they own the integration branch and the demo, the highest-risk job on demo day.
-
----
-
-## 4. Hour-by-Hour Timeline
-
-### Hour 1 — Foundations (everyone)
-- **0:00–0:15** — All four agree on the JSON contract, commit it to `ai/schemas/card.json`.
-- **0:15–1:00** — Each person builds their first deliverable in isolation against mock data, on their own branch.
-- **Checkpoint at 1:00** — Person D merges branches into `dev`; confirm frontend renders backend JSON.
-
-### Hour 2 — The Magic
-- **A:** comment modal, language switch, deadline badges.
-- **B:** real Tavily extraction + caching for the Ballard demo address.
-- **C:** comment drafting with correct council member and project number; wire the "Explain like I'm new here" glossary.
-- **D:** hook up the cached Ballard fixture so the demo never depends on live search.
-- **Checkpoint at 2:00** — full flow runs end-to-end on cached data.
-
-### Hour 3 — Polish & Rehearse
-- Fix integration seams, add the sources panel, verify the Spanish toggle.
-- Person D locks the demo script and runs it twice, timed.
-- **Freeze feature work at 2:45.** Only bug fixes after.
+| **`0:00 – 0:05`** | Everyone | `git pull origin main`, copy `.env.example` → `.env` with `TAVILY_API_KEY` + `ANTHROPIC_API_KEY`, create your assigned branch. |
+| **`0:05 – 0:35`** | **Creator** | Polish mobile/keyboard details in `frontend/` while viewing live at `http://localhost:3000`. |
+| **`0:05 – 0:35`** | **Alexey** | Run `cd backend && uv sync && uv run uvicorn main:app --reload --port 8000`; tune Tavily queries (`time_range="month"`) and share one live search JSON snippet with Danny. |
+| **`0:05 – 0:35`** | **Danny** | Tune `extract_brief.md` + `draft_comment.md` in `claude_service.py`; verify strict JSON output matching `card.json` with `es` + `glossary`. |
+| **`0:05 – 0:35`** | **Sahil** | Verify links in `data/ballard_demo.json`, optionally add `data/capitol_hill_demo.json`, and prep `docs/demo-script.md`. |
+| **`0:35 – 0:50`** | **Integration** | Merge all 4 branches into `main` in order; run backend + frontend together; click **Options → Live search (Claude + Tavily)** and verify end-to-end. |
+| **`0:50 – 1:00`** | **Freeze & Rehearse** | **Feature freeze at `:50`.** Verify **Options → Saved Ballard demo** works offline. **Sahil** runs the 90s demo twice, timed. |
 
 ---
 
-## 5. GitHub Setup
+## 5. Definition of Done (Stage Checklist)
 
-- **Branches:**
-  - `main` — protected, demo-ready only
-  - `dev` — integration branch
-  - `feat/frontend`, `feat/search`, `feat/ai`, `feat/integration` — one per person
-- **Issues:** one issue per workstream deliverable, labeled `frontend`, `backend`, `ai`, `demo`. Assign each to its owner.
-- **Project board:** columns `Backlog → In Progress → In Review → Done`.
-- **PR rule:** every merge to `dev` needs one approving review from Person D.
-- **`.env.example`:** commit key names only — `TAVILY_API_KEY`, `ANTHROPIC_API_KEY` — with empty values. Never commit real secrets.
+- [ ] `2205 NW Market St, Ballard` renders 4 Dec 2026 updates in a calm, single-column layout.
+- [ ] Clicking **DEIS** or **SDCI** inline (or **More → Explain city terms**) opens the plain-language guide inside the card.
+- [ ] Clicking **Draft public comment** opens the slide-over drawer pre-addressed (`ballardlink@soundtransit.org` or `dan.strauss@seattle.gov`) with the project ID.
+- [ ] **English / Español** switches cards, menus, inline terms, and drafted email cleanly.
+- [ ] **Options → Live search (Claude + Tavily)** works end-to-end, and **Options → Saved Ballard demo** guarantees an instant offline fallback.
+- [ ] Demo runs twice under 90 seconds.
 
 ---
 
-## 6. Conflict-Avoidance Rules
-
-- Never edit another person's folder. Need a change? Open an issue or ping them.
-- Only Person D merges to `dev`; everyone else PRs into it.
-- The JSON contract is read-only once frozen. If it must change, all four agree in the group chat first.
-- Commit small and often — merge at each hourly checkpoint, not one giant PR at the end.
-
----
-
-## 7. Demo-Day Safety Net
-
-Person D owns `data/ballard_demo.json` with the exact Maria-in-Ballard cards from the demo script:
-
-> "Maria lives in Ballard." Enter address → 4 cards appear → highlight "Proposed 6-story building on NW Market St, comment period ends Dec 19" → click "draft comment" → email appears, addressed to the right council member, citing the project number → switch to Spanish.
-
-If live search or the API fails on stage, flip one env flag (`USE_CACHED_DEMO=true`) and the app serves the cached result. The demo path is deterministic even though the product is live.
-
----
-
-## 8. Definition of Done (demo checklist)
-
-- [ ] Enter a Ballard address, get 4 cards with deadline + action.
-- [ ] One click drafts a comment addressed to the correct council member with the project number.
-- [ ] Language toggle renders the brief and comment in Spanish.
-- [ ] Sources panel lists SDOT / council / news links.
-- [ ] Cached fallback works with `USE_CACHED_DEMO=true`.
-- [ ] Demo runs twice under 2 minutes without a live-network dependency.
-
----
-
-## 9. Progress log
-
-**2026-12-12, after Hour 1**
-- [x] Contract committed: `ai/schemas/card.json`
-- [x] **A, Frontend:** Next.js MVP on `main` (cards, comment drafting, EN/ES, sources/inspector rail)
-- [x] **B, Backend:** FastAPI + Tavily (5 parallel civic searches, cache) + Claude (cards, drafting, translation, glossary), with grounding checks and offline fallbacks; see `backend/README.md`
-- [x] **C, AI prompts:** first versions in `ai/prompts/` (backend loads them at runtime; edit freely)
-- [~] **D, Demo:** `data/ballard_demo.json` is a **placeholder**. Regenerate it with `python -m backend.scripts.build_demo_fixture` once keys are set, and verify the council members in `backend/services/council_districts.json`
-- [ ] Live end-to-end run with real `TAVILY_API_KEY` / `ANTHROPIC_API_KEY`
-- [ ] `dev` branch and PR flow (Hour 1 work was merged straight to `main`)
-
-Next steps: [docs/next-steps.md](docs/next-steps.md).
-
-**2026-12-12, Hour 2 (backend)**
-- [x] Neighborhood picker backend (`GET /api/neighborhoods`, 25 profiles; Ballard verified)
-- [x] Official SDCI data (Open Data permits + Public Notices bulletin with comment/appeal deadlines) feeds Claude alongside Tavily
-- [x] Freshness, locality and deadline-grounding filters; offline tests in `backend/tests`
-- [x] Real Ballard inputs in `data/ballard_tavily_raw.json`, e.g. 1447 NW 65th St (3036782-LU), appeals due 2026-12-21; 6400 8th Ave NW contract rezone (3044422-LU)
-- [ ] Frontend dropdown → `/api/neighborhoods` (Person A)
-- [ ] First live Claude run (needs `ANTHROPIC_API_KEY`)
+## 6. Backend integration log (2026-12-12)
+- Merged the frontend MVP's contract with the official-data backend: the backend now returns `ai/schemas/card.json` cards (category, council_email, glossary, es, "Ongoing", "N/A") and serves `data/ballard_demo.json` in cached mode.
+- The previous `backend/routes/brief.py`, `services/{tavily,claude}_service.py` and `district_map.py` were replaced by the modules above; `ai/prompts/{extract_brief,draft_comment}.md` were folded into `cards.md` / `comment.md`.
+- **Data fixes:** District 2 = Eddie Lin (verified); district assignments of 5 neighborhoods corrected from the official GIS layer (Crown Hill D5, Green Lake D6, Eastlake D3, Magnolia D6, Georgetown/SoDo D1).
+- **Open item for Person D:** `data/ballard_demo.json` uses three non-official project numbers (`ST-BLE-DEIS-2026`, `SDOT-BGT-ML-60`, `SDCI-904-MARKET`); the sources guide says never to invent them. Replace with the official numbers or "N/A".
+- **Open item:** Legistar Web API returns 403 without a token; request one from the City Clerk and set `LEGISTAR_TOKEN`.

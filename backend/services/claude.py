@@ -9,9 +9,10 @@ import anthropic
 from pydantic import BaseModel
 
 from backend.config import ANTHROPIC_API_KEY, CLAUDE_MODEL, MAX_CARDS, PROMPTS_DIR
-from backend.models import Brief, Card, Draft, GlossaryEntry
+from backend.models import (CATEGORIES, INTERESTS, NO_DEADLINE, NO_PROJECT, Brief, Card, ClaudeBrief, Draft,
+                            GlossaryEntry)
 from backend.services.dates import find_dates
-from backend.services.geo import Location
+from backend.services.geo import Location, council_for
 
 log = logging.getLogger("blockwatch.claude")
 
@@ -77,6 +78,7 @@ async def _parse(system: str, user: str, output: Type[T], effort: str = "medium"
 # ---- 1. Relevance filter + card copy -----------------------------------------
 
 _ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_TRUSTED_RECIPIENT_DOMAINS = ("@seattle.gov", "@soundtransit.org", "@kingcounty.gov")
 
 
 def _dates_by_url(results: List[Dict]) -> Dict[str, set]:
@@ -88,68 +90,110 @@ def _dates_by_url(results: List[Dict]) -> Dict[str, set]:
     return out
 
 
-def _clean_cards(brief: Brief, loc: Location, results: List[Dict]) -> Brief:
-    """Enforce grounding: real source URLs, deadlines that appear in those sources, correct council member."""
+def _project_numbers(results: List[Dict]) -> Dict[str, Optional[str]]:
+    """Official record numbers present in the inputs -> council district of that project (from GIS)."""
+    out: Dict[str, Optional[str]] = {}
+    for r in results:
+        if r.get("project_number"):
+            out[r["project_number"]] = r.get("council_district")
+    return out
+
+
+def _to_contract(brief: ClaudeBrief, loc: Location, results: List[Dict]) -> Brief:
+    """Enforce grounding, then convert Claude's cards to the frontend contract.
+
+    - sources must be inputs; cards with none are dropped
+    - deadline must appear in one of the card's sources, else "Ongoing"
+    - project_number must be an official number from the inputs (or appear verbatim in a source), else "N/A"
+    - council member/email come from the project's location (GIS) or the neighborhood, never from Claude
+    - glossary terms must appear in the card text
+    """
     dates = _dates_by_url(results)
+    texts = {r["url"]: f"{r.get('title', '')} {r.get('content', '')}" for r in results}
+    projects = _project_numbers(results)
     cards: List[Card] = []
     for c in brief.cards:
-        c.sources = [s for s in c.sources if s.url in dates]
-        if not c.sources:
+        sources = [s for s in c.sources if s.url in dates]
+        if not sources:
             log.info("dropping ungrounded card %s", c.id)
             continue
-        if c.deadline and (not _ISO.match(c.deadline) or not any(c.deadline in dates[s.url] for s in c.sources)):
-            log.info("card %s: deadline %s not found in its sources -> null", c.id, c.deadline)
-            c.deadline = None
-        c.council_member = loc.council_member
-        cards.append(c)
-    cards.sort(key=lambda c: c.deadline or "9999-12-31")
+        deadline = c.deadline if c.deadline and _ISO.match(c.deadline) and any(c.deadline in dates[s.url] for s in sources) else None
+        if c.deadline and not deadline:
+            log.info("card %s: deadline %s not in its sources", c.id, c.deadline)
+        pn = (c.project_number or "").strip()
+        if pn and pn not in projects and not any(pn in texts[s.url] for s in sources):
+            log.info("card %s: project number %s not in its sources", c.id, pn)
+            pn = ""
+        member, email, _ = council_for(projects.get(pn) or loc.district)
+        body = f"{c.title} {c.whats_happening} {c.why_it_matters} {c.how_to_act}".lower()
+        glossary = [g for g in c.glossary if g.term.lower() in body]
+        cards.append(Card(
+            id=c.id, title=c.title, category=c.category if c.category in CATEGORIES else "City Policy",
+            whats_happening=c.whats_happening, why_it_matters=c.why_it_matters, deadline=deadline or NO_DEADLINE,
+            how_to_act=c.how_to_act, council_member=member, council_email=email, project_number=pn or NO_PROJECT,
+            sources=sources, glossary=glossary, es=c.es,
+        ))
+    cards.sort(key=lambda c: c.deadline if _ISO.match(c.deadline) else "9999-12-31")
     return Brief(neighborhood=loc.neighborhood, cards=cards[:MAX_CARDS])
 
 
-async def build_cards(loc: Location, results: List[Dict], language: str = "en", today: Optional[date] = None) -> Brief:
+async def build_cards(loc: Location, results: List[Dict], interests: Optional[List[str]] = None,
+                      today: Optional[date] = None) -> Brief:
     today = today or date.today()
-    system = _prompt("cards", max_cards=MAX_CARDS, language=language_name(language))
+    focus = [INTERESTS.get(i.lower(), i) for i in (interests or [])]
+    system = _prompt("cards", max_cards=MAX_CARDS, categories="; ".join(CATEGORIES),
+                     interests=", ".join(focus) if focus else "none (cover the most important items)")
     payload = {
         "today": today.isoformat(),
         "resident": {"address": loc.address, "neighborhood": loc.neighborhood,
-                     "council_district": loc.district, "council_member": loc.council_member},
+                     "council_district": loc.district, "council_member": loc.council_member,
+                     "neighborhood_council_districts": loc.district_shares},
         "neighborhood_context": {k: loc.profile.get(k) for k in
                                  ("sub_neighborhoods", "streets", "landmarks", "zips", "plan_center", "design_review_board")},
         "search_results": results,
     }
-    user = "Build this resident's BlockWatch brief from these search results.\n\n" + json.dumps(payload, ensure_ascii=False, indent=1)
-    brief = await _parse(system, user, Brief, effort="medium")
-    return _clean_cards(brief, loc, results)
+    user = "Build this resident's BlockWatch brief from these inputs.\n\n" + json.dumps(payload, ensure_ascii=False, indent=1)
+    brief = await _parse(system, user, ClaudeBrief, effort="medium", max_tokens=20000)
+    return _to_contract(brief, loc, results)
 
 
 # ---- 2. Comment drafting ------------------------------------------------------
 
+def recipient(card: Card, loc: Location):
+    """Card's recipient if it came from our lookup (or a known agency), else the neighborhood's member."""
+    if card.council_email and card.council_email.lower().endswith(_TRUSTED_RECIPIENT_DOMAINS):
+        if not card.council_email.lower().endswith("@seattle.gov"):  # agency inbox, e.g. Sound Transit
+            return f"{card.council_email} (cc: {card.council_member or loc.council_member})", card.council_email
+        return card.council_member or loc.council_member, card.council_email
+    return loc.council_member, loc.council_email
+
+
 async def draft_comment(card: Card, loc: Location, sender_name: Optional[str], stance: str, language: str = "en") -> Draft:
+    to_name, to_email = recipient(card, loc)
     system = _prompt("comment", language=language_name(language), stance=stance)
     user = json.dumps({
         "card": card.model_dump(),
         "resident": {"address": loc.address, "neighborhood": loc.neighborhood, "sender_name": sender_name},
-        "recipient": {"name": loc.council_member, "email": loc.council_email},
+        "recipient": {"name": to_name, "email": to_email},
     }, ensure_ascii=False, indent=1)
     draft = await _parse(system, "Draft the comment for this card.\n\n" + user, Draft, effort="low", max_tokens=4000)
-    # Recipient is looked up, never generated.
-    draft.to_name, draft.to_email = loc.council_member, loc.council_email
+    draft.to_name, draft.to_email = to_name, to_email  # looked up, never generated
     return draft
 
 
-# ---- 3. Translation -----------------------------------------------------------
+# ---- 3. Translation (languages beyond the inline Spanish) ---------------------
 
 async def translate_brief(brief: Brief, language: str) -> Brief:
     if language.lower() == "en":
         return brief
     system = _prompt("translate", language=language_name(language))
     out = await _parse(system, brief.model_dump_json(), Brief, effort="low")
-    # Re-impose untranslatable fields from the original so nothing drifts.
     by_id = {c.id: c for c in brief.cards}
-    for c in out.cards:
-        orig = by_id.get(c.id)
-        if orig:
-            c.deadline, c.council_member, c.project_number, c.sources = orig.deadline, orig.council_member, orig.project_number, orig.sources
+    for c in out.cards:  # re-impose fields that must stay verbatim
+        o = by_id.get(c.id)
+        if o:
+            c.deadline, c.council_member, c.council_email, c.project_number, c.sources, c.category = (
+                o.deadline, o.council_member, o.council_email, o.project_number, o.sources, o.category)
     out.neighborhood = brief.neighborhood
     return out
 

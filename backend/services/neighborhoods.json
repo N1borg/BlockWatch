@@ -1,255 +1,1239 @@
 {
-  "_note": "Search profiles per neighborhood. `terms` drive Tavily queries AND the local-relevance filter. Council district + design review board are best-effort: only entries with verified=true have been checked against live results. Centroids are approximate (for future radius queries).",
+  "_note": "Search profiles per neighborhood. `atlas_areas` = City Neighborhood Map Atlas areas (backend/gis); `district` and `district_shares` are computed from the official 2024 council district polygons (recompute: python -m backend.ingest --gis). `terms` (names, streets, landmarks, zips) drive Tavily queries and the local-relevance filter. Only verified=true profiles have been spot-checked against live results.",
   "neighborhoods": [
     {
-      "id": "ballard", "name": "Ballard", "district": "6", "design_review_board": "Northwest", "verified": true,
-      "plan_center": ["Ballard regional center", "Ballard Hub Urban Village", "Ballard-Interbay"],
-      "sub_neighborhoods": ["Sunset Hill", "Loyal Heights", "Whittier Heights", "Adams", "West Woodland", "Salmon Bay", "Shilshole"],
-      "streets": ["NW Market St", "Ballard Ave NW", "Leary Ave NW", "Leary Way NW", "15th Ave NW", "24th Ave NW", "NW 65th St", "Shilshole Ave NW", "NW 56th St", "20th Ave NW"],
-      "landmarks": ["Ballard Locks", "Ballard Commons Park", "Ballard Bridge", "Ballard Link Extension", "Ballard Library", "Golden Gardens"],
-      "zips": ["98107", "98117"],
-      "news_domains": ["myballard.com"],
-      "centroid": [47.668, -122.384]
+      "id": "ballard",
+      "name": "Ballard",
+      "district": "6",
+      "design_review_board": "Northwest",
+      "verified": true,
+      "plan_center": [
+        "Ballard regional center",
+        "Ballard Hub Urban Village",
+        "Ballard-Interbay"
+      ],
+      "sub_neighborhoods": [
+        "Sunset Hill",
+        "Loyal Heights",
+        "Whittier Heights",
+        "Adams",
+        "West Woodland",
+        "Salmon Bay",
+        "Shilshole"
+      ],
+      "streets": [
+        "NW Market St",
+        "Ballard Ave NW",
+        "Leary Ave NW",
+        "Leary Way NW",
+        "15th Ave NW",
+        "24th Ave NW",
+        "NW 65th St",
+        "Shilshole Ave NW",
+        "NW 56th St",
+        "20th Ave NW"
+      ],
+      "landmarks": [
+        "Ballard Locks",
+        "Ballard Commons Park",
+        "Ballard Bridge",
+        "Ballard Link Extension",
+        "Ballard Library",
+        "Golden Gardens"
+      ],
+      "zips": [
+        "98107",
+        "98117"
+      ],
+      "news_domains": [
+        "myballard.com"
+      ],
+      "centroid": [
+        47.668,
+        -122.384
+      ],
+      "atlas_areas": [
+        "Ballard",
+        "Loyal Heights",
+        "Sunset Hill",
+        "West Woodland",
+        "Whittier Heights"
+      ],
+      "district_shares": {
+        "6": 1.0
+      }
     },
     {
-      "id": "fremont", "name": "Fremont", "district": "6", "design_review_board": "Northwest", "verified": false,
-      "plan_center": ["Fremont Hub Urban Village", "Fremont neighborhood center"],
-      "sub_neighborhoods": ["Upper Fremont", "Fremont Center"],
-      "streets": ["N 36th St", "N 34th St", "Fremont Ave N", "Stone Way N", "N 39th St", "Leary Way NW", "Aurora Ave N"],
-      "landmarks": ["Fremont Bridge", "Burke-Gilman Trail", "Fremont Troll"],
-      "zips": ["98103"],
+      "id": "fremont",
+      "name": "Fremont",
+      "district": "6",
+      "design_review_board": "Northwest",
+      "verified": false,
+      "plan_center": [
+        "Fremont Hub Urban Village",
+        "Fremont neighborhood center"
+      ],
+      "sub_neighborhoods": [
+        "Upper Fremont",
+        "Fremont Center"
+      ],
+      "streets": [
+        "N 36th St",
+        "N 34th St",
+        "Fremont Ave N",
+        "Stone Way N",
+        "N 39th St",
+        "Leary Way NW",
+        "Aurora Ave N"
+      ],
+      "landmarks": [
+        "Fremont Bridge",
+        "Burke-Gilman Trail",
+        "Fremont Troll"
+      ],
+      "zips": [
+        "98103"
+      ],
       "news_domains": [],
-      "centroid": [47.651, -122.350]
+      "centroid": [
+        47.651,
+        -122.35
+      ],
+      "atlas_areas": [
+        "Fremont"
+      ],
+      "district_shares": {
+        "6": 0.84,
+        "4": 0.16
+      }
     },
     {
-      "id": "phinney-greenwood", "name": "Phinney Ridge & Greenwood", "district": "6", "design_review_board": "Northwest", "verified": false,
-      "plan_center": ["Greenwood-Phinney Ridge Residential Urban Village"],
-      "sub_neighborhoods": ["Phinney Ridge", "Greenwood", "Phinney"],
-      "streets": ["Greenwood Ave N", "Phinney Ave N", "N 85th St", "N 70th St", "N 105th St"],
-      "landmarks": ["Woodland Park Zoo", "Greenwood Library"],
-      "zips": ["98103", "98117"],
-      "news_domains": ["phinneywood.com"],
-      "centroid": [47.690, -122.355]
+      "id": "phinney-greenwood",
+      "name": "Phinney Ridge & Greenwood",
+      "district": "6",
+      "design_review_board": "Northwest",
+      "verified": false,
+      "plan_center": [
+        "Greenwood-Phinney Ridge Residential Urban Village"
+      ],
+      "sub_neighborhoods": [
+        "Phinney Ridge",
+        "Greenwood",
+        "Phinney"
+      ],
+      "streets": [
+        "Greenwood Ave N",
+        "Phinney Ave N",
+        "N 85th St",
+        "N 70th St",
+        "N 105th St"
+      ],
+      "landmarks": [
+        "Woodland Park Zoo",
+        "Greenwood Library"
+      ],
+      "zips": [
+        "98103",
+        "98117"
+      ],
+      "news_domains": [
+        "phinneywood.com"
+      ],
+      "centroid": [
+        47.69,
+        -122.355
+      ],
+      "atlas_areas": [
+        "Phinney Ridge",
+        "Greenwood"
+      ],
+      "district_shares": {
+        "6": 0.61,
+        "5": 0.39
+      }
     },
     {
-      "id": "crown-hill", "name": "Crown Hill", "district": "6", "design_review_board": "Northwest", "verified": false,
-      "plan_center": ["Crown Hill Urban Village"],
-      "sub_neighborhoods": ["North Beach", "Blue Ridge"],
-      "streets": ["15th Ave NW", "NW 85th St", "Holman Rd NW", "NW 80th St"],
-      "landmarks": ["Crown Hill Park"],
-      "zips": ["98117"],
-      "news_domains": ["myballard.com"],
-      "centroid": [47.695, -122.376]
+      "id": "crown-hill",
+      "name": "Crown Hill",
+      "district": "5",
+      "design_review_board": "Northwest",
+      "verified": false,
+      "plan_center": [
+        "Crown Hill Urban Village"
+      ],
+      "sub_neighborhoods": [
+        "North Beach",
+        "Blue Ridge"
+      ],
+      "streets": [
+        "15th Ave NW",
+        "NW 85th St",
+        "Holman Rd NW",
+        "NW 80th St"
+      ],
+      "landmarks": [
+        "Crown Hill Park"
+      ],
+      "zips": [
+        "98117"
+      ],
+      "news_domains": [
+        "myballard.com"
+      ],
+      "centroid": [
+        47.695,
+        -122.376
+      ],
+      "atlas_areas": [
+        "Crown Hill",
+        "North Beach/Blue Ridge"
+      ],
+      "district_shares": {
+        "5": 0.7,
+        "6": 0.3
+      }
     },
     {
-      "id": "wallingford", "name": "Wallingford", "district": "4", "design_review_board": "Northeast", "verified": false,
-      "plan_center": ["Wallingford Residential Urban Village"],
-      "sub_neighborhoods": ["Meridian"],
-      "streets": ["N 45th St", "Stone Way N", "Wallingford Ave N", "N 40th St", "Meridian Ave N"],
-      "landmarks": ["Gas Works Park", "Wallingford Center"],
-      "zips": ["98103"],
+      "id": "wallingford",
+      "name": "Wallingford",
+      "district": "4",
+      "design_review_board": "Northeast",
+      "verified": false,
+      "plan_center": [
+        "Wallingford Residential Urban Village"
+      ],
+      "sub_neighborhoods": [
+        "Meridian"
+      ],
+      "streets": [
+        "N 45th St",
+        "Stone Way N",
+        "Wallingford Ave N",
+        "N 40th St",
+        "Meridian Ave N"
+      ],
+      "landmarks": [
+        "Gas Works Park",
+        "Wallingford Center"
+      ],
+      "zips": [
+        "98103"
+      ],
       "news_domains": [],
-      "centroid": [47.661, -122.335]
+      "centroid": [
+        47.661,
+        -122.335
+      ],
+      "atlas_areas": [
+        "Wallingford"
+      ],
+      "district_shares": {
+        "4": 0.74,
+        "6": 0.26
+      }
     },
     {
-      "id": "green-lake", "name": "Green Lake", "district": "4", "design_review_board": "Northeast", "verified": false,
-      "plan_center": ["Green Lake Residential Urban Village"],
-      "sub_neighborhoods": ["Tangletown", "Licton Springs"],
-      "streets": ["E Green Lake Way N", "W Green Lake Way N", "NE 65th St", "Woodlawn Ave N", "Aurora Ave N"],
-      "landmarks": ["Green Lake Park"],
-      "zips": ["98103", "98115"],
+      "id": "green-lake",
+      "name": "Green Lake",
+      "district": "6",
+      "design_review_board": "Northeast",
+      "verified": false,
+      "plan_center": [
+        "Green Lake Residential Urban Village"
+      ],
+      "sub_neighborhoods": [
+        "Tangletown",
+        "Licton Springs"
+      ],
+      "streets": [
+        "E Green Lake Way N",
+        "W Green Lake Way N",
+        "NE 65th St",
+        "Woodlawn Ave N",
+        "Aurora Ave N"
+      ],
+      "landmarks": [
+        "Green Lake Park"
+      ],
+      "zips": [
+        "98103",
+        "98115"
+      ],
       "news_domains": [],
-      "centroid": [47.680, -122.328]
+      "centroid": [
+        47.68,
+        -122.328
+      ],
+      "atlas_areas": [
+        "Green Lake"
+      ],
+      "district_shares": {
+        "6": 1.0
+      }
     },
     {
-      "id": "university-district", "name": "University District", "district": "4", "design_review_board": "Northeast", "verified": false,
-      "plan_center": ["University District Urban Center", "U District"],
-      "sub_neighborhoods": ["U District", "University Park", "Ravenna-Bryant"],
-      "streets": ["University Way NE", "NE 45th St", "Roosevelt Way NE", "15th Ave NE", "Brooklyn Ave NE", "NE 50th St"],
-      "landmarks": ["University of Washington", "U District Station", "The Ave"],
-      "zips": ["98105"],
+      "id": "university-district",
+      "name": "University District",
+      "district": "4",
+      "design_review_board": "Northeast",
+      "verified": false,
+      "plan_center": [
+        "University District Urban Center",
+        "U District"
+      ],
+      "sub_neighborhoods": [
+        "U District",
+        "University Park",
+        "Ravenna-Bryant"
+      ],
+      "streets": [
+        "University Way NE",
+        "NE 45th St",
+        "Roosevelt Way NE",
+        "15th Ave NE",
+        "Brooklyn Ave NE",
+        "NE 50th St"
+      ],
+      "landmarks": [
+        "University of Washington",
+        "U District Station",
+        "The Ave"
+      ],
+      "zips": [
+        "98105"
+      ],
       "news_domains": [],
-      "centroid": [47.661, -122.313]
+      "centroid": [
+        47.661,
+        -122.313
+      ],
+      "atlas_areas": [
+        "University District",
+        "University Heights",
+        "University of Washington"
+      ],
+      "district_shares": {
+        "4": 1.0
+      }
     },
     {
-      "id": "roosevelt-ravenna", "name": "Roosevelt & Ravenna", "district": "4", "design_review_board": "Northeast", "verified": false,
-      "plan_center": ["Roosevelt Residential Urban Village"],
-      "sub_neighborhoods": ["Roosevelt", "Ravenna", "Bryant", "Maple Leaf"],
-      "streets": ["Roosevelt Way NE", "NE 65th St", "12th Ave NE", "NE Ravenna Blvd", "25th Ave NE"],
-      "landmarks": ["Roosevelt Station", "Ravenna Park"],
-      "zips": ["98115"],
+      "id": "roosevelt-ravenna",
+      "name": "Roosevelt & Ravenna",
+      "district": "4",
+      "design_review_board": "Northeast",
+      "verified": false,
+      "plan_center": [
+        "Roosevelt Residential Urban Village"
+      ],
+      "sub_neighborhoods": [
+        "Roosevelt",
+        "Ravenna",
+        "Bryant",
+        "Maple Leaf"
+      ],
+      "streets": [
+        "Roosevelt Way NE",
+        "NE 65th St",
+        "12th Ave NE",
+        "NE Ravenna Blvd",
+        "25th Ave NE"
+      ],
+      "landmarks": [
+        "Roosevelt Station",
+        "Ravenna Park"
+      ],
+      "zips": [
+        "98115"
+      ],
       "news_domains": [],
-      "centroid": [47.676, -122.310]
+      "centroid": [
+        47.676,
+        -122.31
+      ],
+      "atlas_areas": [
+        "Roosevelt",
+        "Ravenna",
+        "Bryant",
+        "Maple Leaf"
+      ],
+      "district_shares": {
+        "4": 0.68,
+        "5": 0.32
+      }
     },
     {
-      "id": "northgate", "name": "Northgate", "district": "5", "design_review_board": "Northeast", "verified": false,
-      "plan_center": ["Northgate Urban Center"],
-      "sub_neighborhoods": ["Pinehurst", "Haller Lake", "Victory Heights"],
-      "streets": ["NE Northgate Way", "5th Ave NE", "NE 103rd St", "1st Ave NE", "Meridian Ave N"],
-      "landmarks": ["Northgate Station", "Northgate Mall", "Thornton Creek"],
-      "zips": ["98125", "98133"],
+      "id": "northgate",
+      "name": "Northgate",
+      "district": "5",
+      "design_review_board": "Northeast",
+      "verified": false,
+      "plan_center": [
+        "Northgate Urban Center"
+      ],
+      "sub_neighborhoods": [
+        "Pinehurst",
+        "Haller Lake",
+        "Victory Heights"
+      ],
+      "streets": [
+        "NE Northgate Way",
+        "5th Ave NE",
+        "NE 103rd St",
+        "1st Ave NE",
+        "Meridian Ave N"
+      ],
+      "landmarks": [
+        "Northgate Station",
+        "Northgate Mall",
+        "Thornton Creek"
+      ],
+      "zips": [
+        "98125",
+        "98133"
+      ],
       "news_domains": [],
-      "centroid": [47.706, -122.325]
+      "centroid": [
+        47.706,
+        -122.325
+      ],
+      "atlas_areas": [
+        "Haller Lake",
+        "Licton Springs",
+        "Pinehurst"
+      ],
+      "district_shares": {
+        "5": 1.0
+      }
     },
     {
-      "id": "lake-city", "name": "Lake City", "district": "5", "design_review_board": "Northeast", "verified": false,
-      "plan_center": ["Lake City Hub Urban Village"],
-      "sub_neighborhoods": ["Olympic Hills", "Cedar Park", "Meadowbrook", "Matthews Beach"],
-      "streets": ["Lake City Way NE", "NE 125th St", "30th Ave NE", "NE 130th St"],
-      "landmarks": ["Lake City Library", "Albert Davis Park"],
-      "zips": ["98125"],
+      "id": "lake-city",
+      "name": "Lake City",
+      "district": "5",
+      "design_review_board": "Northeast",
+      "verified": false,
+      "plan_center": [
+        "Lake City Hub Urban Village"
+      ],
+      "sub_neighborhoods": [
+        "Olympic Hills",
+        "Cedar Park",
+        "Meadowbrook",
+        "Matthews Beach"
+      ],
+      "streets": [
+        "Lake City Way NE",
+        "NE 125th St",
+        "30th Ave NE",
+        "NE 130th St"
+      ],
+      "landmarks": [
+        "Lake City Library",
+        "Albert Davis Park"
+      ],
+      "zips": [
+        "98125"
+      ],
       "news_domains": [],
-      "centroid": [47.719, -122.296]
+      "centroid": [
+        47.719,
+        -122.296
+      ],
+      "atlas_areas": [
+        "Cedar Park",
+        "Matthews Beach",
+        "Meadowbrook",
+        "Olympic Hills",
+        "Victory Heights"
+      ],
+      "district_shares": {
+        "5": 1.0
+      }
     },
     {
-      "id": "bitter-lake", "name": "Bitter Lake & Broadview", "district": "5", "design_review_board": "Northwest", "verified": false,
-      "plan_center": ["Bitter Lake Village Hub Urban Village"],
-      "sub_neighborhoods": ["Bitter Lake", "Broadview", "Haller Lake"],
-      "streets": ["Aurora Ave N", "N 130th St", "Greenwood Ave N", "N 145th St"],
-      "landmarks": ["Bitter Lake Park"],
-      "zips": ["98133", "98177"],
+      "id": "bitter-lake",
+      "name": "Bitter Lake & Broadview",
+      "district": "5",
+      "design_review_board": "Northwest",
+      "verified": false,
+      "plan_center": [
+        "Bitter Lake Village Hub Urban Village"
+      ],
+      "sub_neighborhoods": [
+        "Bitter Lake",
+        "Broadview",
+        "Haller Lake"
+      ],
+      "streets": [
+        "Aurora Ave N",
+        "N 130th St",
+        "Greenwood Ave N",
+        "N 145th St"
+      ],
+      "landmarks": [
+        "Bitter Lake Park"
+      ],
+      "zips": [
+        "98133",
+        "98177"
+      ],
       "news_domains": [],
-      "centroid": [47.725, -122.350]
+      "centroid": [
+        47.725,
+        -122.35
+      ],
+      "atlas_areas": [
+        "Bitter Lake",
+        "Broadview"
+      ],
+      "district_shares": {
+        "5": 1.0
+      }
     },
     {
-      "id": "capitol-hill", "name": "Capitol Hill", "district": "3", "design_review_board": "East", "verified": false,
-      "plan_center": ["Capitol Hill Urban Center", "Pike/Pine"],
-      "sub_neighborhoods": ["Pike/Pine", "Broadway", "Stevens", "Miller Park", "North Capitol Hill"],
-      "streets": ["Broadway E", "E Pike St", "E Pine St", "15th Ave E", "E Olive Way", "E John St", "Madison St"],
-      "landmarks": ["Capitol Hill Station", "Cal Anderson Park", "Volunteer Park"],
-      "zips": ["98102", "98112", "98122"],
-      "news_domains": ["capitolhillseattle.com"],
-      "centroid": [47.623, -122.319]
+      "id": "capitol-hill",
+      "name": "Capitol Hill",
+      "district": "3",
+      "design_review_board": "East",
+      "verified": false,
+      "plan_center": [
+        "Capitol Hill Urban Center",
+        "Pike/Pine"
+      ],
+      "sub_neighborhoods": [
+        "Pike/Pine",
+        "Broadway",
+        "Stevens",
+        "Miller Park",
+        "North Capitol Hill"
+      ],
+      "streets": [
+        "Broadway E",
+        "E Pike St",
+        "E Pine St",
+        "15th Ave E",
+        "E Olive Way",
+        "E John St",
+        "Madison St"
+      ],
+      "landmarks": [
+        "Capitol Hill Station",
+        "Cal Anderson Park",
+        "Volunteer Park"
+      ],
+      "zips": [
+        "98102",
+        "98112",
+        "98122"
+      ],
+      "news_domains": [
+        "capitolhillseattle.com"
+      ],
+      "centroid": [
+        47.623,
+        -122.319
+      ],
+      "atlas_areas": [
+        "Broadway",
+        "Stevens",
+        "Montlake",
+        "Portage Bay"
+      ],
+      "district_shares": {
+        "3": 1.0
+      }
     },
     {
-      "id": "central-district", "name": "Central District", "district": "3", "design_review_board": "East", "verified": false,
-      "plan_center": ["23rd & Union-Jackson Residential Urban Village", "Madison-Miller"],
-      "sub_neighborhoods": ["Central Area", "Squire Park", "Atlantic", "Judkins Park", "Madrona", "Leschi"],
-      "streets": ["23rd Ave", "E Union St", "E Cherry St", "S Jackson St", "E Madison St", "MLK Jr Way"],
-      "landmarks": ["Judkins Park Station", "Garfield High School", "Jimi Hendrix Park"],
-      "zips": ["98122", "98144"],
-      "news_domains": ["capitolhillseattle.com"],
-      "centroid": [47.608, -122.300]
+      "id": "central-district",
+      "name": "Central District",
+      "district": "3",
+      "design_review_board": "East",
+      "verified": false,
+      "plan_center": [
+        "23rd & Union-Jackson Residential Urban Village",
+        "Madison-Miller"
+      ],
+      "sub_neighborhoods": [
+        "Central Area",
+        "Squire Park",
+        "Atlantic",
+        "Judkins Park",
+        "Madrona",
+        "Leschi"
+      ],
+      "streets": [
+        "23rd Ave",
+        "E Union St",
+        "E Cherry St",
+        "S Jackson St",
+        "E Madison St",
+        "MLK Jr Way"
+      ],
+      "landmarks": [
+        "Judkins Park Station",
+        "Garfield High School",
+        "Jimi Hendrix Park"
+      ],
+      "zips": [
+        "98122",
+        "98144"
+      ],
+      "news_domains": [
+        "capitolhillseattle.com"
+      ],
+      "centroid": [
+        47.608,
+        -122.3
+      ],
+      "atlas_areas": [
+        "Atlantic",
+        "Harrison/Denny-Blaine",
+        "Leschi",
+        "Madrona",
+        "Mann",
+        "Minor",
+        "Madison Park"
+      ],
+      "district_shares": {
+        "3": 0.98,
+        "2": 0.02
+      }
     },
     {
-      "id": "eastlake", "name": "Eastlake", "district": "4", "design_review_board": "East", "verified": false,
-      "plan_center": ["Eastlake Residential Urban Village"],
+      "id": "eastlake",
+      "name": "Eastlake",
+      "district": "3",
+      "design_review_board": "East",
+      "verified": false,
+      "plan_center": [
+        "Eastlake Residential Urban Village"
+      ],
       "sub_neighborhoods": [],
-      "streets": ["Eastlake Ave E", "Fairview Ave E", "Boylston Ave E"],
-      "landmarks": ["University Bridge", "Lake Union"],
-      "zips": ["98102"],
+      "streets": [
+        "Eastlake Ave E",
+        "Fairview Ave E",
+        "Boylston Ave E"
+      ],
+      "landmarks": [
+        "University Bridge",
+        "Lake Union"
+      ],
+      "zips": [
+        "98102"
+      ],
       "news_domains": [],
-      "centroid": [47.640, -122.326]
+      "centroid": [
+        47.64,
+        -122.326
+      ],
+      "atlas_areas": [
+        "Eastlake"
+      ],
+      "district_shares": {
+        "3": 1.0
+      }
     },
     {
-      "id": "south-lake-union", "name": "South Lake Union", "district": "7", "design_review_board": "Downtown", "verified": false,
-      "plan_center": ["South Lake Union Urban Center"],
-      "sub_neighborhoods": ["Cascade", "Denny Triangle"],
-      "streets": ["Westlake Ave N", "Mercer St", "Denny Way", "Dexter Ave N", "Fairview Ave N", "Thomas St"],
-      "landmarks": ["Lake Union Park", "Amazon Spheres"],
-      "zips": ["98109"],
+      "id": "south-lake-union",
+      "name": "South Lake Union",
+      "district": "7",
+      "design_review_board": "Downtown",
+      "verified": false,
+      "plan_center": [
+        "South Lake Union Urban Center"
+      ],
+      "sub_neighborhoods": [
+        "Cascade",
+        "Denny Triangle"
+      ],
+      "streets": [
+        "Westlake Ave N",
+        "Mercer St",
+        "Denny Way",
+        "Dexter Ave N",
+        "Fairview Ave N",
+        "Thomas St"
+      ],
+      "landmarks": [
+        "Lake Union Park",
+        "Amazon Spheres"
+      ],
+      "zips": [
+        "98109"
+      ],
       "news_domains": [],
-      "centroid": [47.627, -122.337]
+      "centroid": [
+        47.627,
+        -122.337
+      ],
+      "atlas_areas": [
+        "South Lake Union",
+        "Westlake"
+      ],
+      "district_shares": {
+        "7": 1.0
+      }
     },
     {
-      "id": "queen-anne", "name": "Queen Anne", "district": "7", "design_review_board": "West", "verified": false,
-      "plan_center": ["Upper Queen Anne Residential Urban Village", "Uptown Urban Center"],
-      "sub_neighborhoods": ["Upper Queen Anne", "Lower Queen Anne", "Uptown", "North Queen Anne", "Interbay"],
-      "streets": ["Queen Anne Ave N", "Mercer St", "W Galer St", "Elliott Ave W", "15th Ave W", "Nickerson St"],
-      "landmarks": ["Seattle Center", "Climate Pledge Arena", "Kerry Park"],
-      "zips": ["98109", "98119"],
+      "id": "queen-anne",
+      "name": "Queen Anne",
+      "district": "7",
+      "design_review_board": "West",
+      "verified": false,
+      "plan_center": [
+        "Upper Queen Anne Residential Urban Village",
+        "Uptown Urban Center"
+      ],
+      "sub_neighborhoods": [
+        "Upper Queen Anne",
+        "Lower Queen Anne",
+        "Uptown",
+        "North Queen Anne",
+        "Interbay"
+      ],
+      "streets": [
+        "Queen Anne Ave N",
+        "Mercer St",
+        "W Galer St",
+        "Elliott Ave W",
+        "15th Ave W",
+        "Nickerson St"
+      ],
+      "landmarks": [
+        "Seattle Center",
+        "Climate Pledge Arena",
+        "Kerry Park"
+      ],
+      "zips": [
+        "98109",
+        "98119"
+      ],
       "news_domains": [],
-      "centroid": [47.637, -122.357]
+      "centroid": [
+        47.637,
+        -122.357
+      ],
+      "atlas_areas": [
+        "East Queen Anne",
+        "Lower Queen Anne",
+        "North Queen Anne",
+        "West Queen Anne",
+        "Interbay"
+      ],
+      "district_shares": {
+        "7": 0.97,
+        "6": 0.03
+      }
     },
     {
-      "id": "magnolia", "name": "Magnolia", "district": "7", "design_review_board": "West", "verified": false,
-      "plan_center": ["Smith Cove", "Interbay"],
-      "sub_neighborhoods": ["Lawton Park", "Briarcliff", "Southeast Magnolia", "Interbay"],
-      "streets": ["W Dravus St", "Magnolia Blvd W", "34th Ave W", "Gilman Ave W", "W Government Way"],
-      "landmarks": ["Discovery Park", "Magnolia Bridge", "Fishermen's Terminal"],
-      "zips": ["98199"],
-      "news_domains": ["magnoliavoice.com"],
-      "centroid": [47.650, -122.400]
+      "id": "magnolia",
+      "name": "Magnolia",
+      "district": "6",
+      "design_review_board": "West",
+      "verified": false,
+      "plan_center": [
+        "Smith Cove",
+        "Interbay"
+      ],
+      "sub_neighborhoods": [
+        "Lawton Park",
+        "Briarcliff",
+        "Southeast Magnolia",
+        "Interbay"
+      ],
+      "streets": [
+        "W Dravus St",
+        "Magnolia Blvd W",
+        "34th Ave W",
+        "Gilman Ave W",
+        "W Government Way"
+      ],
+      "landmarks": [
+        "Discovery Park",
+        "Magnolia Bridge",
+        "Fishermen's Terminal"
+      ],
+      "zips": [
+        "98199"
+      ],
+      "news_domains": [
+        "magnoliavoice.com"
+      ],
+      "centroid": [
+        47.65,
+        -122.4
+      ],
+      "atlas_areas": [
+        "Briarcliff",
+        "Lawton Park",
+        "Southeast Magnolia"
+      ],
+      "district_shares": {
+        "6": 0.74,
+        "7": 0.26
+      }
     },
     {
-      "id": "downtown-belltown", "name": "Downtown & Belltown", "district": "7", "design_review_board": "Downtown", "verified": false,
-      "plan_center": ["Downtown Urban Center", "Belltown", "Denny Triangle", "Commercial Core"],
-      "sub_neighborhoods": ["Belltown", "Commercial Core", "Pike Place", "Waterfront", "First Hill"],
-      "streets": ["3rd Ave", "1st Ave", "Pine St", "Pike St", "Alaskan Way", "Denny Way"],
-      "landmarks": ["Pike Place Market", "Waterfront Park", "Westlake Center"],
-      "zips": ["98101", "98121", "98104"],
+      "id": "downtown-belltown",
+      "name": "Downtown & Belltown",
+      "district": "7",
+      "design_review_board": "Downtown",
+      "verified": false,
+      "plan_center": [
+        "Downtown Urban Center",
+        "Belltown",
+        "Denny Triangle",
+        "Commercial Core"
+      ],
+      "sub_neighborhoods": [
+        "Belltown",
+        "Commercial Core",
+        "Pike Place",
+        "Waterfront",
+        "First Hill"
+      ],
+      "streets": [
+        "3rd Ave",
+        "1st Ave",
+        "Pine St",
+        "Pike St",
+        "Alaskan Way",
+        "Denny Way"
+      ],
+      "landmarks": [
+        "Pike Place Market",
+        "Waterfront Park",
+        "Westlake Center"
+      ],
+      "zips": [
+        "98101",
+        "98121",
+        "98104"
+      ],
       "news_domains": [],
-      "centroid": [47.611, -122.338]
+      "centroid": [
+        47.611,
+        -122.338
+      ],
+      "atlas_areas": [
+        "Belltown",
+        "Central Business District",
+        "Denny Triangle",
+        "Pike-Market",
+        "First Hill",
+        "Yesler Terrace"
+      ],
+      "district_shares": {
+        "7": 0.64,
+        "2": 0.2,
+        "3": 0.17
+      }
     },
     {
-      "id": "pioneer-square-cid", "name": "Pioneer Square & Chinatown-International District", "district": "2", "design_review_board": "Downtown", "verified": false,
-      "plan_center": ["Pioneer Square", "Chinatown-International District", "Little Saigon", "Japantown"],
-      "sub_neighborhoods": ["Pioneer Square", "Chinatown", "International District", "CID", "Little Saigon", "Japantown"],
-      "streets": ["S Jackson St", "S King St", "Occidental Ave S", "S Main St", "12th Ave S", "S Dearborn St"],
-      "landmarks": ["King Street Station", "Hing Hay Park", "Occidental Park", "Lumen Field"],
-      "zips": ["98104", "98144"],
+      "id": "pioneer-square-cid",
+      "name": "Pioneer Square & Chinatown-International District",
+      "district": "2",
+      "design_review_board": "Downtown",
+      "verified": false,
+      "plan_center": [
+        "Pioneer Square",
+        "Chinatown-International District",
+        "Little Saigon",
+        "Japantown"
+      ],
+      "sub_neighborhoods": [
+        "Pioneer Square",
+        "Chinatown",
+        "International District",
+        "CID",
+        "Little Saigon",
+        "Japantown"
+      ],
+      "streets": [
+        "S Jackson St",
+        "S King St",
+        "Occidental Ave S",
+        "S Main St",
+        "12th Ave S",
+        "S Dearborn St"
+      ],
+      "landmarks": [
+        "King Street Station",
+        "Hing Hay Park",
+        "Occidental Park",
+        "Lumen Field"
+      ],
+      "zips": [
+        "98104",
+        "98144"
+      ],
       "news_domains": [],
-      "centroid": [47.599, -122.326]
+      "centroid": [
+        47.599,
+        -122.326
+      ],
+      "atlas_areas": [
+        "Pioneer Square",
+        "International District"
+      ],
+      "district_shares": {
+        "2": 0.6,
+        "1": 0.36,
+        "7": 0.04
+      }
     },
     {
-      "id": "beacon-hill", "name": "Beacon Hill", "district": "2", "design_review_board": "Southeast", "verified": false,
-      "plan_center": ["North Beacon Hill Residential Urban Village"],
-      "sub_neighborhoods": ["North Beacon Hill", "Mid-Beacon Hill", "Holly Park", "Jefferson Park"],
-      "streets": ["Beacon Ave S", "15th Ave S", "S Columbian Way", "S Lander St"],
-      "landmarks": ["Beacon Hill Station", "Jefferson Park", "Beacon Food Forest"],
-      "zips": ["98108", "98144"],
+      "id": "beacon-hill",
+      "name": "Beacon Hill",
+      "district": "2",
+      "design_review_board": "Southeast",
+      "verified": false,
+      "plan_center": [
+        "North Beacon Hill Residential Urban Village"
+      ],
+      "sub_neighborhoods": [
+        "North Beacon Hill",
+        "Mid-Beacon Hill",
+        "Holly Park",
+        "Jefferson Park"
+      ],
+      "streets": [
+        "Beacon Ave S",
+        "15th Ave S",
+        "S Columbian Way",
+        "S Lander St"
+      ],
+      "landmarks": [
+        "Beacon Hill Station",
+        "Jefferson Park",
+        "Beacon Food Forest"
+      ],
+      "zips": [
+        "98108",
+        "98144"
+      ],
       "news_domains": [],
-      "centroid": [47.567, -122.311]
+      "centroid": [
+        47.567,
+        -122.311
+      ],
+      "atlas_areas": [
+        "North Beacon Hill",
+        "Mid-Beacon Hill",
+        "South Beacon Hill",
+        "Holly Park"
+      ],
+      "district_shares": {
+        "2": 0.97,
+        "1": 0.03
+      }
     },
     {
-      "id": "columbia-city", "name": "Columbia City & Hillman City", "district": "2", "design_review_board": "Southeast", "verified": false,
-      "plan_center": ["Columbia City Residential Urban Village", "Mount Baker Hub Urban Village"],
-      "sub_neighborhoods": ["Columbia City", "Hillman City", "Mount Baker", "Brighton", "Genesee"],
-      "streets": ["Rainier Ave S", "S Edmunds St", "S Alaska St", "S Genesee St", "MLK Jr Way S"],
-      "landmarks": ["Columbia City Station", "Mount Baker Station", "Genesee Park"],
-      "zips": ["98118", "98144"],
-      "news_domains": ["rainiervalleypost.com"],
-      "centroid": [47.560, -122.287]
+      "id": "columbia-city",
+      "name": "Columbia City & Hillman City",
+      "district": "2",
+      "design_review_board": "Southeast",
+      "verified": false,
+      "plan_center": [
+        "Columbia City Residential Urban Village",
+        "Mount Baker Hub Urban Village"
+      ],
+      "sub_neighborhoods": [
+        "Columbia City",
+        "Hillman City",
+        "Mount Baker",
+        "Brighton",
+        "Genesee"
+      ],
+      "streets": [
+        "Rainier Ave S",
+        "S Edmunds St",
+        "S Alaska St",
+        "S Genesee St",
+        "MLK Jr Way S"
+      ],
+      "landmarks": [
+        "Columbia City Station",
+        "Mount Baker Station",
+        "Genesee Park"
+      ],
+      "zips": [
+        "98118",
+        "98144"
+      ],
+      "news_domains": [
+        "rainiervalleypost.com"
+      ],
+      "centroid": [
+        47.56,
+        -122.287
+      ],
+      "atlas_areas": [
+        "Columbia City",
+        "Brighton",
+        "Mount Baker",
+        "Seward Park"
+      ],
+      "district_shares": {
+        "2": 1.0
+      }
     },
     {
-      "id": "rainier-beach", "name": "Rainier Beach", "district": "2", "design_review_board": "Southeast", "verified": false,
-      "plan_center": ["Rainier Beach Residential Urban Village"],
-      "sub_neighborhoods": ["Dunlap", "Rainier View", "Pritchard Island"],
-      "streets": ["Rainier Ave S", "S Henderson St", "MLK Jr Way S", "Renton Ave S"],
-      "landmarks": ["Rainier Beach Station", "Kubota Garden"],
-      "zips": ["98118", "98178"],
-      "news_domains": ["rainiervalleypost.com"],
-      "centroid": [47.522, -122.268]
+      "id": "rainier-beach",
+      "name": "Rainier Beach",
+      "district": "2",
+      "design_review_board": "Southeast",
+      "verified": false,
+      "plan_center": [
+        "Rainier Beach Residential Urban Village"
+      ],
+      "sub_neighborhoods": [
+        "Dunlap",
+        "Rainier View",
+        "Pritchard Island"
+      ],
+      "streets": [
+        "Rainier Ave S",
+        "S Henderson St",
+        "MLK Jr Way S",
+        "Renton Ave S"
+      ],
+      "landmarks": [
+        "Rainier Beach Station",
+        "Kubota Garden"
+      ],
+      "zips": [
+        "98118",
+        "98178"
+      ],
+      "news_domains": [
+        "rainiervalleypost.com"
+      ],
+      "centroid": [
+        47.522,
+        -122.268
+      ],
+      "atlas_areas": [
+        "Rainier Beach",
+        "Dunlap",
+        "Rainier View"
+      ],
+      "district_shares": {
+        "2": 1.0
+      }
     },
     {
-      "id": "georgetown-sodo", "name": "Georgetown & SoDo", "district": "2", "design_review_board": "Southwest", "verified": false,
-      "plan_center": ["Duwamish Manufacturing/Industrial Center", "Greater Duwamish"],
-      "sub_neighborhoods": ["Georgetown", "SoDo", "Industrial District"],
-      "streets": ["Airport Way S", "E Marginal Way S", "S Corson Ave", "1st Ave S", "4th Ave S"],
-      "landmarks": ["King County International Airport", "Boeing Field", "Georgetown Steam Plant"],
-      "zips": ["98108", "98134"],
+      "id": "georgetown-sodo",
+      "name": "Georgetown & SoDo",
+      "district": "1",
+      "design_review_board": "Southwest",
+      "verified": false,
+      "plan_center": [
+        "Duwamish Manufacturing/Industrial Center",
+        "Greater Duwamish"
+      ],
+      "sub_neighborhoods": [
+        "Georgetown",
+        "SoDo",
+        "Industrial District"
+      ],
+      "streets": [
+        "Airport Way S",
+        "E Marginal Way S",
+        "S Corson Ave",
+        "1st Ave S",
+        "4th Ave S"
+      ],
+      "landmarks": [
+        "King County International Airport",
+        "Boeing Field",
+        "Georgetown Steam Plant"
+      ],
+      "zips": [
+        "98108",
+        "98134"
+      ],
       "news_domains": [],
-      "centroid": [47.548, -122.322]
+      "centroid": [
+        47.548,
+        -122.322
+      ],
+      "atlas_areas": [
+        "Georgetown",
+        "SODO",
+        "Industrial District",
+        "Harbor Island"
+      ],
+      "district_shares": {
+        "1": 0.98,
+        "2": 0.02
+      }
     },
     {
-      "id": "west-seattle", "name": "West Seattle (Junction, Admiral, Alki)", "district": "1", "design_review_board": "Southwest", "verified": false,
-      "plan_center": ["West Seattle Junction Hub Urban Village", "Admiral Residential Urban Village", "Morgan Junction"],
-      "sub_neighborhoods": ["The Junction", "Admiral", "Alki", "Morgan Junction", "Fauntleroy", "Genesee", "Seaview"],
-      "streets": ["California Ave SW", "SW Alaska St", "Fauntleroy Way SW", "SW Admiral Way", "Alki Ave SW", "35th Ave SW"],
-      "landmarks": ["West Seattle Bridge", "Alki Beach", "Fauntleroy ferry terminal", "West Seattle Link Extension"],
-      "zips": ["98116", "98136", "98126"],
-      "news_domains": ["westseattleblog.com"],
-      "centroid": [47.561, -122.387]
+      "id": "west-seattle",
+      "name": "West Seattle (Junction, Admiral, Alki)",
+      "district": "1",
+      "design_review_board": "Southwest",
+      "verified": false,
+      "plan_center": [
+        "West Seattle Junction Hub Urban Village",
+        "Admiral Residential Urban Village",
+        "Morgan Junction"
+      ],
+      "sub_neighborhoods": [
+        "The Junction",
+        "Admiral",
+        "Alki",
+        "Morgan Junction",
+        "Fauntleroy",
+        "Genesee",
+        "Seaview"
+      ],
+      "streets": [
+        "California Ave SW",
+        "SW Alaska St",
+        "Fauntleroy Way SW",
+        "SW Admiral Way",
+        "Alki Ave SW",
+        "35th Ave SW"
+      ],
+      "landmarks": [
+        "West Seattle Bridge",
+        "Alki Beach",
+        "Fauntleroy ferry terminal",
+        "West Seattle Link Extension"
+      ],
+      "zips": [
+        "98116",
+        "98136",
+        "98126"
+      ],
+      "news_domains": [
+        "westseattleblog.com"
+      ],
+      "centroid": [
+        47.561,
+        -122.387
+      ],
+      "atlas_areas": [
+        "Alki",
+        "Fairmount Park",
+        "Fauntleroy",
+        "Gatewood",
+        "Genesee",
+        "North Admiral",
+        "Seaview",
+        "Arbor Heights"
+      ],
+      "district_shares": {
+        "1": 1.0
+      }
     },
     {
-      "id": "delridge-south-park", "name": "Delridge, White Center & South Park", "district": "1", "design_review_board": "Southwest", "verified": false,
-      "plan_center": ["Westwood-Highland Park Residential Urban Village", "South Park Residential Urban Village"],
-      "sub_neighborhoods": ["Delridge", "North Delridge", "High Point", "Highland Park", "Westwood", "Roxhill", "South Park", "White Center"],
-      "streets": ["Delridge Way SW", "SW Roxbury St", "16th Ave SW", "S Cloverdale St", "14th Ave S"],
-      "landmarks": ["South Park Bridge", "Westwood Village", "Duwamish River"],
-      "zips": ["98106", "98126", "98108"],
-      "news_domains": ["westseattleblog.com"],
-      "centroid": [47.540, -122.355]
+      "id": "delridge-south-park",
+      "name": "Delridge, White Center & South Park",
+      "district": "1",
+      "design_review_board": "Southwest",
+      "verified": false,
+      "plan_center": [
+        "Westwood-Highland Park Residential Urban Village",
+        "South Park Residential Urban Village"
+      ],
+      "sub_neighborhoods": [
+        "Delridge",
+        "North Delridge",
+        "High Point",
+        "Highland Park",
+        "Westwood",
+        "Roxhill",
+        "South Park",
+        "White Center"
+      ],
+      "streets": [
+        "Delridge Way SW",
+        "SW Roxbury St",
+        "16th Ave SW",
+        "S Cloverdale St",
+        "14th Ave S"
+      ],
+      "landmarks": [
+        "South Park Bridge",
+        "Westwood Village",
+        "Duwamish River"
+      ],
+      "zips": [
+        "98106",
+        "98126",
+        "98108"
+      ],
+      "news_domains": [
+        "westseattleblog.com"
+      ],
+      "centroid": [
+        47.54,
+        -122.355
+      ],
+      "atlas_areas": [
+        "High Point",
+        "Highland Park",
+        "North Delridge",
+        "Riverview",
+        "Roxhill",
+        "South Delridge",
+        "South Park"
+      ],
+      "district_shares": {
+        "1": 1.0
+      }
+    },
+    {
+      "id": "northeast-seattle",
+      "name": "Laurelhurst, Wedgwood & Sand Point",
+      "district": "4",
+      "design_review_board": "Northeast",
+      "verified": false,
+      "plan_center": [
+        "Wedgwood neighborhood center",
+        "University Village"
+      ],
+      "sub_neighborhoods": [
+        "Laurelhurst",
+        "Wedgwood",
+        "View Ridge",
+        "Sand Point",
+        "Windermere",
+        "Hawthorne Hills"
+      ],
+      "streets": [
+        "35th Ave NE",
+        "Sand Point Way NE",
+        "NE 65th St",
+        "NE 75th St",
+        "NE 45th St"
+      ],
+      "landmarks": [
+        "Magnuson Park",
+        "Children's Hospital",
+        "University Village"
+      ],
+      "zips": [
+        "98105",
+        "98115"
+      ],
+      "news_domains": [],
+      "centroid": [
+        47.68,
+        -122.28
+      ],
+      "atlas_areas": [
+        "Laurelhurst",
+        "Sand Point",
+        "View Ridge",
+        "Wedgwood",
+        "Windermere"
+      ],
+      "district_shares": {
+        "4": 1.0
+      }
     }
   ]
 }

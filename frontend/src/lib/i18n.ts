@@ -3,146 +3,186 @@ import type { Language } from "@/types/brief";
 export const UI_COPY: Record<
   Language,
   {
-    subtitle: string;
+    skipToContent: string;
+    heroHeadline: string;
+    heroSubtext: string;
     addressLabel: string;
     addressPlaceholder: string;
-    decodeBtn: string;
-    decodingBtn: string;
-    cachedMode: string;
-    liveMode: string;
-    neighborhoodLabel: string;
-    representativeLabel: string;
-    activeItems: string;
-    nextDeadline: string;
+    checkBtn: string;
+    checkingBtn: string;
+    quickPickLabel: string;
+    menuBtn: string;
+    textSizeLabel: string;
+    textStandard: string;
+    textLarge: string;
+    highContrastLabel: string;
+    allSourcesAction: string;
+    dataSourceLabel: string;
+    savedDemoLabel: string;
+    liveSearchLabel: string;
+    showingUpdatesFor: (count: number, neighborhood: string) => string;
+    councilRepLabel: string;
     allCategories: string;
     whatsHappening: string;
     whyItMatters: string;
-    draftComment: string;
-    sourcesLabel: string;
-    glossaryLabel: string;
-    tabDraft: string;
-    tabSources: string;
-    tabGlossary: string;
-    recipientLabel: string;
+    writeCommentBtn: string;
+    moreMenuBtn: string;
+    viewSourcesItem: (n: number) => string;
+    explainTermsItem: (n: number) => string;
+    copySummaryItem: string;
+    summaryCopied: string;
+    closeLabel: string;
+    draftDrawerTitle: string;
+    sourcesDrawerTitle: string;
+    toLabel: string;
     stanceLabel: string;
-    toneLabel: string;
-    subjectLabel: string;
-    bodyLabel: string;
-    copyEmail: string;
-    copied: string;
-    openMail: string;
     stanceConcern: string;
     stanceSupport: string;
     stanceQuestion: string;
+    customizeToneBtn: string;
+    toneLabel: string;
     toneNeighbor: string;
     toneConcise: string;
     toneDetailed: string;
-    glossaryIntro: string;
+    subjectLabel: string;
+    messageLabel: string;
+    updatingDraft: string;
+    copyEmailBtn: string;
+    copiedEmailBtn: string;
+    openMailBtn: string;
     sourcesIntro: string;
     allBriefSources: string;
     selectedCardSources: string;
+    duePrefix: string;
     daysLeft: (n: number) => string;
     dueToday: string;
     pastDue: string;
-    noDeadline: string;
-    projectPrefix: string;
-    drafting: string;
-    presetsLabel: string;
+    ongoingLabel: string;
+    plainLanguageLabel: string;
+    closeTermsBtn: string;
   }
 > = {
   en: {
-    subtitle: "City Hall, decoded for your address.",
-    addressLabel: "Seattle address or intersection",
-    addressPlaceholder: "Enter street address (e.g. 2205 NW Market St, Ballard)",
-    decodeBtn: "Decode address",
-    decodingBtn: "Decoding...",
-    cachedMode: "Cached demo",
-    liveMode: "Live search",
-    neighborhoodLabel: "Neighborhood",
-    representativeLabel: "Council rep",
-    activeItems: "active items",
-    nextDeadline: "Next deadline",
+    skipToContent: "Skip to local updates",
+    heroHeadline: "What is City Hall deciding near your block?",
+    heroSubtext:
+      "Enter any Seattle address to read nearby permits, transit changes, and public comment deadlines in plain language.",
+    addressLabel: "Your Seattle address or neighborhood",
+    addressPlaceholder: "Try 2205 NW Market St, Ballard, or a ZIP code",
+    checkBtn: "Check address",
+    checkingBtn: "Checking...",
+    quickPickLabel: "Popular areas:",
+    menuBtn: "Options",
+    textSizeLabel: "Text size",
+    textStandard: "Standard",
+    textLarge: "Large",
+    highContrastLabel: "High-contrast borders",
+    allSourcesAction: "View all official sources",
+    dataSourceLabel: "Data source (Presenter)",
+    savedDemoLabel: "Saved Ballard demo",
+    liveSearchLabel: "Live search (Claude + Tavily)",
+    showingUpdatesFor: (count, neighborhood) =>
+      `${count} local ${count === 1 ? "update" : "updates"} for ${neighborhood}`,
+    councilRepLabel: "Council rep",
     allCategories: "All",
     whatsHappening: "What is happening",
     whyItMatters: "Why it matters to your block",
-    draftComment: "Draft comment",
-    sourcesLabel: "Sources",
-    glossaryLabel: "Terms",
-    tabDraft: "Draft comment",
-    tabSources: "Sources",
-    tabGlossary: "New here?",
-    recipientLabel: "To",
-    stanceLabel: "Stance",
+    writeCommentBtn: "Draft public comment",
+    moreMenuBtn: "More",
+    viewSourcesItem: (n) => `Official sources (${n})`,
+    explainTermsItem: (n) => `Explain city terms (${n})`,
+    copySummaryItem: "Copy plain-language summary",
+    summaryCopied: "Summary copied",
+    closeLabel: "Close",
+    draftDrawerTitle: "Draft a public comment",
+    sourcesDrawerTitle: "Official sources",
+    toLabel: "To",
+    stanceLabel: "Your message",
+    stanceConcern: "Share concern",
+    stanceSupport: "Show support",
+    stanceQuestion: "Ask a question",
+    customizeToneBtn: "Customize length & tone",
     toneLabel: "Tone",
-    subjectLabel: "Subject",
-    bodyLabel: "Message",
-    copyEmail: "Copy email",
-    copied: "Copied",
-    openMail: "Open in Mail",
-    stanceConcern: "Concern",
-    stanceSupport: "Support",
-    stanceQuestion: "Question",
     toneNeighbor: "Neighbor",
-    toneConcise: "Concise",
+    toneConcise: "Short",
     toneDetailed: "Detailed",
-    glossaryIntro: "Plain-language translations of Seattle civic acronyms on this card.",
-    sourcesIntro: "Verified municipal notices and local reporting linked to this item.",
-    allBriefSources: "All brief sources",
-    selectedCardSources: "Selected item",
-    daysLeft: (n) => `${n}d left`,
+    subjectLabel: "Subject line",
+    messageLabel: "Editable message",
+    updatingDraft: "Updating message...",
+    copyEmailBtn: "Copy email",
+    copiedEmailBtn: "Copied to clipboard",
+    openMailBtn: "Open email app",
+    sourcesIntro: "Official municipal portals and local reporting linked to this update.",
+    allBriefSources: "All neighborhood sources",
+    selectedCardSources: "This update only",
+    duePrefix: "Due",
+    daysLeft: (n) => `${n} days left`,
     dueToday: "Due today",
-    pastDue: "Closed",
-    noDeadline: "Ongoing",
-    projectPrefix: "ID",
-    drafting: "Updating draft...",
-    presetsLabel: "Try:",
+    pastDue: "Window closed",
+    ongoingLabel: "Active review",
+    plainLanguageLabel: "Plain-language guide",
+    closeTermsBtn: "Hide guide",
   },
   es: {
-    subtitle: "El Ayuntamiento, explicado para tu dirección.",
-    addressLabel: "Dirección o intersección en Seattle",
-    addressPlaceholder: "Ingresa tu dirección (ej. 2205 NW Market St, Ballard)",
-    decodeBtn: "Analizar dirección",
-    decodingBtn: "Analizando...",
-    cachedMode: "Demo en caché",
-    liveMode: "Búsqueda en vivo",
-    neighborhoodLabel: "Vecindario",
-    representativeLabel: "Representante",
-    activeItems: "temas activos",
-    nextDeadline: "Próximo cierre",
+    skipToContent: "Ir a las actualizaciones locales",
+    heroHeadline: "¿Qué decide el Ayuntamiento cerca de tu cuadra?",
+    heroSubtext:
+      "Ingresa una dirección en Seattle para ver permisos, cambios de transporte y fechas límite de comentarios en lenguaje claro.",
+    addressLabel: "Tu dirección o vecindario en Seattle",
+    addressPlaceholder: "Ej. 2205 NW Market St, Ballard, o código postal",
+    checkBtn: "Ver avisos",
+    checkingBtn: "Buscando...",
+    quickPickLabel: "Zonas rápidas:",
+    menuBtn: "Opciones",
+    textSizeLabel: "Tamaño de texto",
+    textStandard: "Normal",
+    textLarge: "Grande",
+    highContrastLabel: "Bordes de alto contraste",
+    allSourcesAction: "Ver todas las fuentes oficiales",
+    dataSourceLabel: "Fuente de datos (Presentador)",
+    savedDemoLabel: "Demo guardada de Ballard",
+    liveSearchLabel: "Búsqueda en vivo (Claude + Tavily)",
+    showingUpdatesFor: (count, neighborhood) =>
+      `${count} ${count === 1 ? "aviso local" : "avisos locales"} para ${neighborhood}`,
+    councilRepLabel: "Representante",
     allCategories: "Todos",
     whatsHappening: "Qué está pasando",
     whyItMatters: "Por qué importa en tu cuadra",
-    draftComment: "Redactar comentario",
-    sourcesLabel: "Fuentes",
-    glossaryLabel: "Glosario",
-    tabDraft: "Redactar",
-    tabSources: "Fuentes",
-    tabGlossary: "¿Nuevo aquí?",
-    recipientLabel: "Para",
-    stanceLabel: "Postura",
+    writeCommentBtn: "Redactar comentario",
+    moreMenuBtn: "Más",
+    viewSourcesItem: (n) => `Fuentes oficiales (${n})`,
+    explainTermsItem: (n) => `Explicar términos (${n})`,
+    copySummaryItem: "Copiar resumen",
+    summaryCopied: "Resumen copiado",
+    closeLabel: "Cerrar",
+    draftDrawerTitle: "Redactar comentario público",
+    sourcesDrawerTitle: "Fuentes oficiales",
+    toLabel: "Para",
+    stanceLabel: "Tu postura",
+    stanceConcern: "Compartir preocupación",
+    stanceSupport: "Mostrar apoyo",
+    stanceQuestion: "Hacer una pregunta",
+    customizeToneBtn: "Personalizar extensión y tono",
     toneLabel: "Tono",
-    subjectLabel: "Asunto",
-    bodyLabel: "Mensaje",
-    copyEmail: "Copiar correo",
-    copied: "Copiado",
-    openMail: "Abrir en Correo",
-    stanceConcern: "Preocupación",
-    stanceSupport: "Apoyo",
-    stanceQuestion: "Pregunta",
     toneNeighbor: "Vecino",
     toneConcise: "Breve",
     toneDetailed: "Detallado",
-    glossaryIntro: "Explicaciones simples de términos municipales de Seattle en esta tarjeta.",
-    sourcesIntro: "Avisos oficiales y cobertura local vinculados a este proyecto.",
+    subjectLabel: "Asunto",
+    messageLabel: "Mensaje editable",
+    updatingDraft: "Actualizando mensaje...",
+    copyEmailBtn: "Copiar correo",
+    copiedEmailBtn: "Copiado",
+    openMailBtn: "Abrir correo",
+    sourcesIntro: "Portales municipales y cobertura local vinculados a este aviso.",
     allBriefSources: "Todas las fuentes",
-    selectedCardSources: "Tarjeta actual",
-    daysLeft: (n) => `Faltan ${n}d`,
+    selectedCardSources: "Solo este aviso",
+    duePrefix: "Cierra",
+    daysLeft: (n) => `Faltan ${n} días`,
     dueToday: "Cierra hoy",
-    pastDue: "Cerrado",
-    noDeadline: "Continuo",
-    projectPrefix: "ID",
-    drafting: "Actualizando borrador...",
-    presetsLabel: "Probar:",
+    pastDue: "Plazo cerrado",
+    ongoingLabel: "En revisión activa",
+    plainLanguageLabel: "Guía en lenguaje simple",
+    closeTermsBtn: "Ocultar guía",
   },
 };
 
@@ -154,7 +194,7 @@ export function getDeadlineMeta(
   const copy = UI_COPY[lang];
   const parsed = new Date(`${deadline}T12:00:00`);
   if (Number.isNaN(parsed.getTime())) {
-    return { formatted: deadline, badge: copy.noDeadline, urgent: false };
+    return { formatted: copy.ongoingLabel, badge: "", urgent: false };
   }
 
   const ref = new Date(`${referenceIso}T12:00:00`);
@@ -162,6 +202,7 @@ export function getDeadlineMeta(
   const formatted = parsed.toLocaleDateString(lang === "es" ? "es-US" : "en-US", {
     month: "short",
     day: "numeric",
+    year: parsed.getFullYear() !== ref.getFullYear() ? "numeric" : undefined,
   });
 
   if (diffDays < 0) {
@@ -173,6 +214,6 @@ export function getDeadlineMeta(
   return {
     formatted,
     badge: copy.daysLeft(diffDays),
-    urgent: diffDays <= 10,
+    urgent: diffDays <= 14,
   };
 }

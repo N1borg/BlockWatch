@@ -4,9 +4,10 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { motion, useReducedMotion } from "motion/react";
 import {
   Buildings,
-  CalendarCheck,
+  LinkSimple,
   MagnifyingGlass,
   MapPin,
+  SlidersHorizontal,
   Translate,
 } from "@phosphor-icons/react";
 import type {
@@ -17,14 +18,14 @@ import type {
   DraftedComment,
   Language,
 } from "@/types/brief";
-import { getDeadlineMeta, UI_COPY } from "@/lib/i18n";
+import { UI_COPY } from "@/lib/i18n";
 import { BriefCard } from "@/components/BriefCard";
-import { InspectorRail, type InspectorTab } from "@/components/InspectorRail";
+import { ActionDrawer, type DrawerMode } from "@/components/ActionDrawer";
 
-const ADDRESS_PRESETS = [
-  "2205 NW Market St, Ballard",
-  "4512 Brooklyn Ave NE, U District",
-  "1420 E Pine St, Capitol Hill",
+const NEIGHBORHOOD_PRESETS = [
+  { label: "Ballard", address: "2205 NW Market St, Ballard" },
+  { label: "Capitol Hill", address: "1420 E Pine St, Capitol Hill" },
+  { label: "U District", address: "4512 Brooklyn Ave NE, U District" },
 ];
 
 function buildInitialDraft(card: CivicCard, address: string, language: Language): DraftedComment {
@@ -35,13 +36,13 @@ function buildInitialDraft(card: CivicCard, address: string, language: Language)
     return {
       to: email,
       subject: `Comentario público — Proyecto #${card.project_number} (${titleEs})`,
-      body: `Estimado/a representante (${card.council_member}):\n\nLe escribo como residente cerca de ${blockLine} respecto al Proyecto #${card.project_number}: ${titleEs} (fecha límite: ${card.deadline}).\n\nComparto mi preocupación sobre el impacto en el tráfico peatonal, la visibilidad en los cruces y la pérdida de estacionamiento o árboles en la cuadra.\n\nAgradezco mucho que incluya la perspectiva de quienes caminamos y vivimos en esta cuadra todos los días.\n\nAtentamente,\nResidente de ${blockLine}`,
+      body: `Estimado/a representante (${card.council_member}):\n\nLe escribo como residente cerca de ${blockLine} respecto al Proyecto #${card.project_number}: ${titleEs} (plazo: ${card.deadline}).\n\nComparto mi preocupación sobre la seguridad peatonal, el acceso al transporte público y la mitigación de impactos en nuestra cuadra.\n\nGracias por considerar la voz de los vecinos.\n\nAtentamente,\nResidente cerca de ${blockLine}`,
     };
   }
   return {
     to: email,
     subject: `Public Comment — Project #${card.project_number} (${card.title})`,
-    body: `Dear ${card.council_member},\n\nI am writing as a resident near ${blockLine} regarding Project #${card.project_number}: ${card.title} (public comment deadline: ${card.deadline}).\n\nI am asking the city to require clear mitigation for sidewalk safety, alley loading noise, and street-tree preservation before approving final plans.\n\nAs someone who walks this corridor daily, I appreciate your office making sure nearby residents are heard before the design locks.\n\nSincerely,\nResident near ${blockLine}`,
+    body: `Dear ${card.council_member},\n\nI am writing as a resident near ${blockLine} regarding Project #${card.project_number}: ${card.title} (timeline: ${card.deadline}).\n\nI am asking the city to prioritize safe pedestrian crossings, clear sidewalk access, and neighborhood mitigation as plans move forward.\n\nThank you for entering this comment into the public record.\n\nSincerely,\nResident near ${blockLine}`,
   };
 }
 
@@ -53,15 +54,17 @@ export function BlockWatchApp({ initialBrief }: { initialBrief: BlockWatchBrief 
   );
   const [language, setLanguage] = useState<Language>("en");
   const [mode, setMode] = useState<"cached" | "live">(initialBrief.mode ?? "cached");
-  const [servedBy, setServedBy] = useState<"cached" | "live">("cached");
   const [isLoadingBrief, setIsLoadingBrief] = useState(false);
 
+  // Accessibility & hidden menu preferences
+  const [optionsOpen, setOptionsOpen] = useState(false);
+  const [largeText, setLargeText] = useState(false);
+  const [highContrast, setHighContrast] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
+
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
-  const [selectedCardId, setSelectedCardId] = useState<string>(
-    initialBrief.cards[0]?.id ?? ""
-  );
-  const [activeTab, setActiveTab] = useState<InspectorTab>("draft");
-  const [highlightedTerm, setHighlightedTerm] = useState<string | null>(null);
+  const [drawerMode, setDrawerMode] = useState<DrawerMode>(null);
+  const [activeCardId, setActiveCardId] = useState<string>(initialBrief.cards[0]?.id ?? "");
 
   const [stance, setStance] = useState<CommentStance>("concern");
   const [tone, setTone] = useState<CommentTone>("neighbor");
@@ -74,16 +77,34 @@ export function BlockWatchApp({ initialBrief }: { initialBrief: BlockWatchBrief 
     )
   );
 
-  const inspectorRef = useRef<HTMLDivElement>(null);
+  const optionsMenuRef = useRef<HTMLDivElement>(null);
   const t = UI_COPY[language];
 
-  const selectedCard = useMemo(
-    () => brief.cards.find((c) => c.id === selectedCardId) ?? brief.cards[0],
-    [brief.cards, selectedCardId]
+  useEffect(() => {
+    if (!optionsOpen) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (optionsMenuRef.current && !optionsMenuRef.current.contains(e.target as Node)) {
+        setOptionsOpen(false);
+      }
+    };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOptionsOpen(false);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [optionsOpen]);
+
+  const activeCard = useMemo(
+    () => brief.cards.find((c) => c.id === activeCardId) ?? brief.cards[0] ?? null,
+    [brief.cards, activeCardId]
   );
 
   const categories = useMemo(() => {
-    const unique = Array.from(
+    return Array.from(
       new Set(
         brief.cards.map((c) =>
           language === "es" && c.es?.category
@@ -92,7 +113,6 @@ export function BlockWatchApp({ initialBrief }: { initialBrief: BlockWatchBrief 
         )
       )
     );
-    return unique;
   }, [brief.cards, language]);
 
   const filteredCards = useMemo(() => {
@@ -130,8 +150,7 @@ export function BlockWatchApp({ initialBrief }: { initialBrief: BlockWatchBrief 
           }),
         });
         if (res.ok) {
-          const data = (await res.json()) as DraftedComment;
-          setDraft(data);
+          setDraft((await res.json()) as DraftedComment);
         }
       } finally {
         setIsDraftLoading(false);
@@ -141,128 +160,97 @@ export function BlockWatchApp({ initialBrief }: { initialBrief: BlockWatchBrief 
   );
 
   useEffect(() => {
-    if (selectedCard) {
-      refreshDraft(selectedCard, stance, tone, language, addressInput, mode);
+    if (activeCard && drawerMode === "draft") {
+      refreshDraft(activeCard, stance, tone, language, addressInput, mode);
     }
-    // Intentionally sync draft when selected card, stance, tone, or language changes
+    // Sync draft when drawer opens or user changes stance/tone/language
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedCard?.id, stance, tone, language]);
+  }, [activeCard?.id, drawerMode, stance, tone, language]);
 
-  const handleDecodeAddress = async (targetAddress?: string) => {
+  const handleDecodeAddress = async (targetAddress?: string, overrideMode?: "cached" | "live") => {
     const query = (targetAddress ?? addressInput).trim();
     if (!query) return;
     if (targetAddress) setAddressInput(targetAddress);
 
+    const effectiveMode = overrideMode ?? mode;
     setIsLoadingBrief(true);
     try {
       const res = await fetch("/api/brief", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ address: query, mode }),
+        body: JSON.stringify({ address: query, mode: effectiveMode }),
       });
       if (res.ok) {
         const nextBrief = (await res.json()) as BlockWatchBrief;
         setBrief(nextBrief);
-        setServedBy(nextBrief.mode ?? "cached");
         setSelectedCategory("ALL");
         if (nextBrief.cards[0]) {
-          setSelectedCardId(nextBrief.cards[0].id);
-          refreshDraft(nextBrief.cards[0], stance, tone, language, query, mode);
+          setActiveCardId(nextBrief.cards[0].id);
         }
+        setAnnouncement(t.showingUpdatesFor(nextBrief.cards.length, nextBrief.neighborhood));
       }
     } finally {
       setIsLoadingBrief(false);
     }
   };
 
-  const scrollInspectorOnMobile = () => {
-    if (typeof window !== "undefined" && window.innerWidth < 1024) {
-      inspectorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
-  const soonestDeadline = useMemo(() => {
-    const first = brief.cards[0];
-    if (!first) return null;
-    return getDeadlineMeta(first.deadline, language);
-  }, [brief.cards, language]);
-
   return (
     <div className="min-h-screen flex flex-col bg-[#F9F9F7] text-[#141413]">
-      {/* Single-line 56px Top Utility Bar */}
+      {/* Keyboard Skip Link */}
+      <a
+        href="#updates-feed"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-[#141413] focus:text-white focus:px-4 focus:py-2 focus:rounded-[6px] focus:text-[14px]"
+      >
+        {t.skipToContent}
+      </a>
+
+      {/* Screen-reader live status region */}
+      <div className="sr-only" aria-live="polite">
+        {announcement}
+      </div>
+
+      {/* Minimal Top Navigation (56px) */}
       <header className="h-14 border-b border-[#E5E4DE] bg-white sticky top-0 z-30">
-        <div className="max-w-[1280px] h-full mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="max-w-[820px] h-full mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-[6px] bg-[#141413] flex items-center justify-center shrink-0">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 14 14"
-                fill="none"
-                aria-hidden="true"
-              >
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <rect x="1.5" y="1.5" width="4.5" height="4.5" fill="#FFFFFF" />
                 <rect x="8" y="1.5" width="4.5" height="4.5" fill="#9CB8EC" />
                 <rect x="1.5" y="8" width="4.5" height="4.5" fill="#FFFFFF" opacity="0.55" />
                 <rect x="8" y="8" width="4.5" height="4.5" fill="#FFFFFF" />
               </svg>
             </div>
-            <div className="flex items-baseline gap-2.5 min-w-0">
-              <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#141413]">
-                BlockWatch
-              </span>
-              <span className="hidden sm:inline text-[12.5px] text-[#84827B] truncate">
-                {t.subtitle}
-              </span>
-            </div>
+            <span className="text-[15.5px] font-semibold tracking-[-0.02em] text-[#141413]">
+              BlockWatch
+            </span>
+            <span className="text-[12.5px] text-[#5E5C56] font-mono hidden xs:inline">
+              · Seattle
+            </span>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            {/* Cached vs Live toggle */}
-            <button
-              type="button"
-              onClick={() => setMode((m) => (m === "cached" ? "live" : "cached"))}
-              className="hidden sm:inline-flex items-center gap-1.5 text-[12px] font-mono px-2.5 py-1 rounded-[5px] border border-[#E5E4DE] bg-[#F9F9F7] text-[#575652] hover:border-[#CFCDC4] transition-colors cursor-pointer"
-              title="Toggle between deterministic demo fixture and live Tavily + Claude API"
-            >
-              <span
-                className={`w-1.5 h-1.5 rounded-full ${
-                  mode === "live"
-                    ? servedBy === "live"
-                      ? "bg-[#2558B8]"
-                      : "bg-[#C97A16]"
-                    : "bg-[#2E7D32]"
-                }`}
-              />
-              <span>
-                {mode === "cached"
-                  ? t.cachedMode
-                  : servedBy === "live"
-                    ? `${t.liveMode} · Claude + Tavily`
-                    : `${t.liveMode} (fallback)`}
-              </span>
-            </button>
-
-            {/* EN / ES Language Segmented Control */}
+          <div className="flex items-center gap-2">
+            {/* Accessible Language Switcher */}
             <div
-              className="inline-flex items-center rounded-[6px] border border-[#E5E4DE] bg-[#F3F2EE] p-0.5"
+              className="inline-flex items-center rounded-[7px] border border-[#DFDDD6] bg-[#F3F2EE] p-0.5"
               role="group"
               aria-label="Language"
             >
-              <Translate size={13} className="text-[#84827B] ml-1.5 mr-1" />
+              <Translate size={14} className="text-[#5E5C56] ml-1.5 mr-1" aria-hidden="true" />
               <button
                 type="button"
                 onClick={() => {
                   setLanguage("en");
                   setSelectedCategory("ALL");
                 }}
-                className={`font-mono text-[11.5px] font-medium px-2 py-0.5 rounded-[4px] transition-colors cursor-pointer ${
+                aria-pressed={language === "en"}
+                className={`text-[12.5px] font-medium px-2.5 py-1 rounded-[5px] transition-colors cursor-pointer ${
                   language === "en"
-                    ? "bg-white text-[#141413] border border-[#E5E4DE]"
-                    : "text-[#6E6C66] hover:text-[#141413]"
+                    ? "bg-white text-[#141413] border border-[#DFDDD6]"
+                    : "text-[#4E4D49] hover:text-[#141413]"
                 }`}
               >
-                EN
+                English
               </button>
               <button
                 type="button"
@@ -270,42 +258,177 @@ export function BlockWatchApp({ initialBrief }: { initialBrief: BlockWatchBrief 
                   setLanguage("es");
                   setSelectedCategory("ALL");
                 }}
-                className={`font-mono text-[11.5px] font-medium px-2 py-0.5 rounded-[4px] transition-colors cursor-pointer ${
+                aria-pressed={language === "es"}
+                className={`text-[12.5px] font-medium px-2.5 py-1 rounded-[5px] transition-colors cursor-pointer ${
                   language === "es"
-                    ? "bg-white text-[#141413] border border-[#E5E4DE]"
-                    : "text-[#6E6C66] hover:text-[#141413]"
+                    ? "bg-white text-[#141413] border border-[#DFDDD6]"
+                    : "text-[#4E4D49] hover:text-[#141413]"
                 }`}
               >
-                ES
+                Español
               </button>
+            </div>
+
+            {/* Secondary Options & Accessibility Menu (hides technical & display controls) */}
+            <div className="relative" ref={optionsMenuRef}>
+              <button
+                type="button"
+                onClick={() => setOptionsOpen((o) => !o)}
+                aria-haspopup="menu"
+                aria-expanded={optionsOpen}
+                className="min-h-[36px] inline-flex items-center gap-1.5 text-[13px] font-medium text-[#141413] border border-[#DFDDD6] bg-white hover:bg-[#F3F2EE] px-3 py-1.5 rounded-[7px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2558B8]"
+              >
+                <SlidersHorizontal size={15} aria-hidden="true" />
+                <span className="hidden sm:inline">{t.menuBtn}</span>
+              </button>
+
+              {optionsOpen && (
+                <div
+                  role="menu"
+                  className="absolute right-0 top-11 z-30 w-72 rounded-[10px] border border-[#DFDDD6] bg-white p-3.5 space-y-4 shadow-[0_12px_32px_rgba(20,20,19,0.1)]"
+                >
+                  {/* Text size */}
+                  <div>
+                    <span className="block font-mono text-[11px] uppercase tracking-[0.06em] text-[#5E5C56] mb-1.5">
+                      {t.textSizeLabel}
+                    </span>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setLargeText(false)}
+                        aria-pressed={!largeText}
+                        className={`min-h-[36px] text-[13px] font-medium rounded-[6px] border cursor-pointer ${
+                          !largeText
+                            ? "bg-[#141413] text-white border-[#141413]"
+                            : "bg-[#F9F9F7] text-[#3F3E3B] border-[#DFDDD6]"
+                        }`}
+                      >
+                        {t.textStandard}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setLargeText(true)}
+                        aria-pressed={largeText}
+                        className={`min-h-[36px] text-[13px] font-medium rounded-[6px] border cursor-pointer ${
+                          largeText
+                            ? "bg-[#141413] text-white border-[#141413]"
+                            : "bg-[#F9F9F7] text-[#3F3E3B] border-[#DFDDD6]"
+                        }`}
+                      >
+                        {t.textLarge}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* High contrast toggle */}
+                  <label className="flex items-center justify-between gap-3 py-1 cursor-pointer">
+                    <span className="text-[13.5px] font-medium text-[#141413]">
+                      {t.highContrastLabel}
+                    </span>
+                    <input
+                      type="checkbox"
+                      checked={highContrast}
+                      onChange={(e) => setHighContrast(e.target.checked)}
+                      className="w-4 h-4 accent-[#141413] cursor-pointer"
+                    />
+                  </label>
+
+                  {/* View all official sources */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOptionsOpen(false);
+                      setActiveCardId("");
+                      setDrawerMode("sources");
+                    }}
+                    className="w-full min-h-[38px] inline-flex items-center gap-2 px-3 py-2 rounded-[6px] border border-[#DFDDD6] bg-[#F9F9F7] hover:bg-[#EFECE5] text-[13px] font-medium text-[#141413] cursor-pointer"
+                  >
+                    <LinkSimple size={15} aria-hidden="true" />
+                    <span>{t.allSourcesAction}</span>
+                  </button>
+
+                  {/* Presenter / Data source switcher tucked neatly away */}
+                  <div className="pt-3 border-t border-[#ECEBE6]">
+                    <span className="block font-mono text-[11px] uppercase tracking-[0.06em] text-[#5E5C56] mb-1.5">
+                      {t.dataSourceLabel}
+                    </span>
+                    <div className="space-y-1.5">
+                      {(
+                        [
+                          ["cached", t.savedDemoLabel],
+                          ["live", t.liveSearchLabel],
+                        ] as const
+                      ).map(([mKey, mLabel]) => (
+                        <button
+                          key={mKey}
+                          type="button"
+                          onClick={() => {
+                            setMode(mKey);
+                            setOptionsOpen(false);
+                            handleDecodeAddress(addressInput, mKey);
+                          }}
+                          className={`w-full text-left px-3 py-2 rounded-[6px] text-[12.5px] font-medium border flex items-center gap-2 cursor-pointer ${
+                            mode === mKey
+                              ? "bg-[#EEF3FC] text-[#1D4696] border-[#B7CCF4]"
+                              : "bg-white text-[#4E4D49] border-[#DFDDD6] hover:bg-[#F9F9F7]"
+                          }`}
+                        >
+                          <span
+                            className={`w-2 h-2 rounded-full ${
+                              mKey === "live" ? "bg-[#2558B8]" : "bg-[#2E7D32]"
+                            }`}
+                          />
+                          <span>{mLabel}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
       </header>
 
-      {/* Main Content Container */}
-      <main className="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-        {/* Address Command Surface */}
-        <section className="rounded-[10px] border border-[#E5E4DE] bg-white p-4 sm:p-5">
+      {/* Calm, Centered Single-Column Content */}
+      <main className="flex-1 max-w-[820px] w-full mx-auto px-4 sm:px-6 py-7 sm:py-10 space-y-7">
+        {/* Clean Hero & Address Finder */}
+        <section className="space-y-4">
+          <div className="space-y-2">
+            <h1 className="text-[26px] sm:text-[32px] font-semibold tracking-[-0.025em] leading-[1.18] text-[#141413]">
+              {t.heroHeadline}
+            </h1>
+            <p
+              className={`text-[#4E4D49] leading-[1.55] max-w-[60ch] ${
+                largeText ? "text-[17px]" : "text-[15.5px]"
+              }`}
+            >
+              {t.heroSubtext}
+            </p>
+          </div>
+
           <form
             onSubmit={(e) => {
               e.preventDefault();
               handleDecodeAddress();
             }}
-            className="space-y-3"
+            className={`rounded-[10px] bg-white p-4 sm:p-5 space-y-3 ${
+              highContrast ? "border-2 border-[#141413]" : "border border-[#DFDDD6]"
+            }`}
           >
             <div className="flex flex-col sm:flex-row sm:items-end gap-3">
               <div className="flex-1">
                 <label
                   htmlFor="address-input"
-                  className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#84827B] mb-1.5"
+                  className="block text-[13.5px] font-medium text-[#2C2B29] mb-1.5"
                 >
                   {t.addressLabel}
                 </label>
                 <div className="relative">
                   <MapPin
-                    size={16}
-                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#84827B] pointer-events-none"
+                    size={18}
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5E5C56] pointer-events-none"
+                    aria-hidden="true"
                   />
                   <input
                     id="address-input"
@@ -313,7 +436,7 @@ export function BlockWatchApp({ initialBrief }: { initialBrief: BlockWatchBrief 
                     value={addressInput}
                     onChange={(e) => setAddressInput(e.target.value)}
                     placeholder={t.addressPlaceholder}
-                    className="w-full h-11 pl-10 pr-4 rounded-[7px] border border-[#E5E4DE] bg-[#F9F9F7] text-[14.5px] text-[#141413] placeholder:text-[#84827B] focus:bg-white focus:outline-none focus:border-[#2558B8] transition-colors"
+                    className="w-full min-h-[48px] pl-10 pr-4 rounded-[8px] border border-[#DFDDD6] bg-[#F9F9F7] text-[16px] text-[#141413] placeholder:text-[#66645E] focus:bg-white focus:outline-none focus:border-[#2558B8] transition-colors"
                   />
                 </div>
               </div>
@@ -321,111 +444,85 @@ export function BlockWatchApp({ initialBrief }: { initialBrief: BlockWatchBrief 
               <button
                 type="submit"
                 disabled={isLoadingBrief}
-                className="h-11 px-5 rounded-[7px] bg-[#141413] text-white text-[13.5px] font-medium inline-flex items-center justify-center gap-2 hover:bg-[#2B2A28] disabled:opacity-60 transition-transform active:scale-[0.98] shrink-0 cursor-pointer"
+                className="min-h-[48px] px-5 rounded-[8px] bg-[#141413] text-white text-[15px] font-medium inline-flex items-center justify-center gap-2 hover:bg-[#2B2A28] disabled:opacity-60 transition-transform active:scale-[0.98] shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2558B8]"
               >
-                <MagnifyingGlass size={15} weight="bold" />
-                <span>{isLoadingBrief ? t.decodingBtn : t.decodeBtn}</span>
+                <MagnifyingGlass size={16} weight="bold" aria-hidden="true" />
+                <span>{isLoadingBrief ? t.checkingBtn : t.checkBtn}</span>
               </button>
             </div>
 
-            {/* Quick Presets + Resolved Neighborhood Metadata */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="font-mono text-[11px] text-[#84827B] mr-1">
-                  {t.presetsLabel}
-                </span>
-                {ADDRESS_PRESETS.map((preset) => (
-                  <button
-                    key={preset}
-                    type="button"
-                    onClick={() => handleDecodeAddress(preset)}
-                    className="text-[12px] text-[#575652] hover:text-[#141413] bg-[#F3F2EE] hover:bg-[#E8E6DF] px-2.5 py-1 rounded-[5px] transition-colors cursor-pointer"
-                  >
-                    {preset}
-                  </button>
-                ))}
-              </div>
+            {/* Friendly Neighborhood Quick Buttons */}
+            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+              <span className="text-[13px] text-[#5E5C56]">{t.quickPickLabel}</span>
+              {NEIGHBORHOOD_PRESETS.map((preset) => (
+                <button
+                  key={preset.label}
+                  type="button"
+                  onClick={() => handleDecodeAddress(preset.address)}
+                  className="min-h-[34px] text-[13px] font-medium text-[#2C2B29] bg-[#F3F2EE] hover:bg-[#E7E5DE] px-3 py-1 rounded-[6px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#2558B8]"
+                >
+                  {preset.label}
+                </button>
+              ))}
             </div>
           </form>
         </section>
 
-        {/* Neighborhood Telemetry Strip */}
-        <section className="flex flex-wrap items-center justify-between gap-3 px-1">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">
-            <div className="flex items-center gap-2">
-              <Buildings size={15} className="text-[#2558B8]" />
-              <span className="text-[#84827B]">{t.neighborhoodLabel}:</span>
-              <span className="font-semibold text-[#141413]">{brief.neighborhood}</span>
-            </div>
-
-            {brief.council_member && (
-              <div className="flex items-center gap-2">
-                <span className="text-[#CFCDC4]">|</span>
-                <span className="text-[#84827B]">{t.representativeLabel}:</span>
-                <span className="font-medium text-[#141413]">{brief.council_member}</span>
-              </div>
-            )}
-
-            <div className="flex items-center gap-2">
-              <span className="text-[#CFCDC4]">|</span>
-              <span className="font-mono text-[12px] text-[#575652]">
-                {brief.cards.length} {t.activeItems}
+        {/* Updates Feed Header + Category Filter */}
+        <section id="updates-feed" className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-1">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px]">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#141413]">
+                <Buildings size={16} className="text-[#2558B8]" aria-hidden="true" />
+                <span>{t.showingUpdatesFor(filteredCards.length, brief.neighborhood)}</span>
               </span>
+              {brief.council_member && (
+                <span className="text-[#4E4D49]">
+                  · {t.councilRepLabel}: {brief.council_member}
+                </span>
+              )}
             </div>
 
-            {soonestDeadline && (
-              <div className="flex items-center gap-1.5">
-                <span className="text-[#CFCDC4]">|</span>
-                <CalendarCheck size={14} className="text-[#944E00]" />
-                <span className="text-[#84827B]">{t.nextDeadline}:</span>
-                <span className="font-mono text-[12px] font-medium text-[#944E00]">
-                  {soonestDeadline.formatted} ({soonestDeadline.badge})
-                </span>
-              </div>
-            )}
-          </div>
-
-          {/* Category Filter Chips */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setSelectedCategory("ALL")}
-              className={`text-[12.5px] font-medium px-3 py-1 rounded-[5px] border transition-colors cursor-pointer ${
-                selectedCategory === "ALL"
-                  ? "bg-[#141413] text-white border-[#141413]"
-                  : "bg-white text-[#575652] border-[#E5E4DE] hover:border-[#CFCDC4]"
-              }`}
-            >
-              {t.allCategories} ({brief.cards.length})
-            </button>
-            {categories.map((cat) => (
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter updates">
               <button
-                key={cat}
                 type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`text-[12.5px] font-medium px-3 py-1 rounded-[5px] border transition-colors cursor-pointer ${
-                  selectedCategory === cat
+                onClick={() => setSelectedCategory("ALL")}
+                aria-pressed={selectedCategory === "ALL"}
+                className={`min-h-[36px] text-[13px] font-medium px-3 py-1 rounded-[6px] border transition-colors cursor-pointer ${
+                  selectedCategory === "ALL"
                     ? "bg-[#141413] text-white border-[#141413]"
-                    : "bg-white text-[#575652] border-[#E5E4DE] hover:border-[#CFCDC4]"
+                    : "bg-white text-[#3F3E3B] border-[#DFDDD6] hover:bg-[#F3F2EE]"
                 }`}
               >
-                {cat}
+                {t.allCategories} ({brief.cards.length})
               </button>
-            ))}
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  aria-pressed={selectedCategory === cat}
+                  className={`min-h-[36px] text-[13px] font-medium px-3 py-1 rounded-[6px] border transition-colors cursor-pointer ${
+                    selectedCategory === cat
+                      ? "bg-[#141413] text-white border-[#141413]"
+                      : "bg-white text-[#3F3E3B] border-[#DFDDD6] hover:bg-[#F3F2EE]"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
           </div>
-        </section>
 
-        {/* 2-Column Workspace Grid */}
-        <section className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(360px,0.95fr)] gap-6 items-start">
-          {/* Left Column: Civic Cards */}
+          {/* Single-Column Card List */}
           <div className="space-y-4">
             {filteredCards.map((card, index) => (
               <motion.div
                 key={card.id}
-                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  duration: 0.25,
+                  duration: 0.22,
                   delay: reduceMotion ? 0 : index * 0.04,
                   ease: [0.16, 1, 0.3, 1],
                 }}
@@ -433,52 +530,41 @@ export function BlockWatchApp({ initialBrief }: { initialBrief: BlockWatchBrief 
                 <BriefCard
                   card={card}
                   language={language}
-                  selected={selectedCard?.id === card.id}
-                  onSelectForDraft={(c) => {
-                    setSelectedCardId(c.id);
-                    setActiveTab("draft");
-                    setHighlightedTerm(null);
-                    scrollInspectorOnMobile();
+                  largeText={largeText}
+                  highContrast={highContrast}
+                  onDraftComment={(c) => {
+                    setActiveCardId(c.id);
+                    setDrawerMode("draft");
                   }}
-                  onSelectForSources={(c) => {
-                    setSelectedCardId(c.id);
-                    setActiveTab("sources");
-                    setHighlightedTerm(null);
-                    scrollInspectorOnMobile();
+                  onOpenSources={(c) => {
+                    setActiveCardId(c.id);
+                    setDrawerMode("sources");
                   }}
-                  onSelectGlossaryTerm={(c, term) => {
-                    setSelectedCardId(c.id);
-                    setActiveTab("glossary");
-                    setHighlightedTerm(term ?? null);
-                    scrollInspectorOnMobile();
-                  }}
+                  onAnnounce={setAnnouncement}
                 />
               </motion.div>
             ))}
           </div>
-
-          {/* Right Column: Sticky Inspector */}
-          <div ref={inspectorRef}>
-            {selectedCard && (
-              <InspectorRail
-                card={selectedCard}
-                allCards={brief.cards}
-                language={language}
-                activeTab={activeTab}
-                onTabChange={setActiveTab}
-                stance={stance}
-                tone={tone}
-                onStanceChange={setStance}
-                onToneChange={setTone}
-                draft={draft}
-                onDraftChange={setDraft}
-                isDraftLoading={isDraftLoading}
-                highlightedTerm={highlightedTerm}
-              />
-            )}
-          </div>
         </section>
       </main>
+
+      {/* Slide-Over Action Drawer (only opens when user drafts or inspects sources) */}
+      <ActionDrawer
+        mode={drawerMode}
+        card={drawerMode === "sources" && !activeCardId ? null : activeCard}
+        allCards={brief.cards}
+        language={language}
+        largeText={largeText}
+        stance={stance}
+        tone={tone}
+        onStanceChange={setStance}
+        onToneChange={setTone}
+        draft={draft}
+        onDraftChange={setDraft}
+        isDraftLoading={isDraftLoading}
+        onClose={() => setDrawerMode(null)}
+        onAnnounce={setAnnouncement}
+      />
     </div>
   );
 }

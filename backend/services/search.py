@@ -9,35 +9,40 @@ from tavily import AsyncTavilyClient
 
 from backend.cache import store
 from backend.config import TAVILY_API_KEY
-from backend.services import neighborhoods, sdci
+from backend.services import council, neighborhoods, records, sdci
 from backend.services.dates import find_dates
 from backend.services.geo import Location
 
 log = logging.getLogger("blockwatch.search")
 
-CITY_DOMAINS = ["seattle.gov", "seattle.legistar.com", "web.seattle.gov", "cosweb.seattle.gov"]
-NEWS_DOMAINS = ["seattletimes.com", "kuow.org", "publicola.com", "theurbanist.org", "kiro7.com", "king5.com",
-                "komonews.com", "axios.com", "mynorthwest.com", "southseattleemerald.com"]
+CITY_DOMAINS = ["seattle.gov", "seattle.legistar.com", "web.seattle.gov", "council.seattle.gov"]
+REGIONAL_DOMAINS = ["soundtransit.org", "kingcounty.gov", "seattleschools.org"]
+NEWS_DOMAINS = ["seattletimes.com", "mynorthwest.com", "kuow.org", "publicola.com", "theurbanist.org", "king5.com",
+                "kiro7.com", "komonews.com", "southseattleemerald.com"]
 CONTENT_CHARS = 1500
 # Categories kept even without a local mention (citywide votes can still affect the block).
 CITYWIDE_OK = {"council"}
 
 
 def _queries(loc: Location) -> List[Dict]:
+    """Tier 2 (official sites via Tavily) + Tier 3 (local news). Permits/notices come from sdci.py (Tier 1)."""
     p = loc.profile
     name = p["name"].split(" (")[0]
-    streets = " ".join(p["streets"][:3])
     subs = " ".join(p["sub_neighborhoods"][:3])
+    street = p["streets"][0]
     center = p["plan_center"][0] if p["plan_center"] else name
     news = p["news_domains"] + NEWS_DOMAINS
     return [
-        {"label": "design_review", "query": f"{p['design_review_board']} Design Review Board meeting {name} {p['streets'][0]}",
-         "include_domains": CITY_DOMAINS},
-        {"label": "sdot", "query": f"SDOT project {name} {subs} {p['streets'][0]} construction",
+        {"label": "sdot", "tier": 2, "query": f"SDOT project {name} {subs} {street} public comment construction",
          "include_domains": CITY_DOMAINS, "time_range": "year"},
-        {"label": "council", "query": f"Seattle City Council {name} {center} vote public hearing District {loc.district}",
-         "include_domains": CITY_DOMAINS + ["council.seattle.gov"], "time_range": "month"},
-        {"label": "news", "query": f"{name} {subs} Seattle development proposal city council SDOT",
+        {"label": "transit", "tier": 2, "query": f"{name} Sound Transit light rail King County Metro project public comment open house",
+         "include_domains": REGIONAL_DOMAINS, "time_range": "year"},
+        {"label": "parks_planning", "tier": 2,
+         "query": f"{name} {subs} Seattle Parks OPCD planning Department of Neighborhoods community meeting",
+         "include_domains": ["seattle.gov"], "time_range": "year"},
+        {"label": "council", "tier": 2, "query": f"Seattle City Council {name} {center} vote public hearing District {loc.district}",
+         "include_domains": CITY_DOMAINS, "time_range": "month"},
+        {"label": "news", "tier": 3, "query": f"{name} {subs} Seattle development proposal city council SDOT",
          "include_domains": news, "topic": "news", "time_range": "month"},
     ]
 
@@ -61,6 +66,16 @@ def _others_mentioned(loc: Location, text: str, names_only: bool = True) -> int:
         if any(t not in ours for t in neighborhoods.mentions(n, text, names_only=names_only)):
             count += 1
     return count
+
+
+_CIVIC_DECISION = re.compile(r"\b(vote[sd]?|hearing|legislation|ordinance|council bill|resolution|public comment|rezon\w*|zoning)\b", re.I)
+
+
+def _citywide_decision(r: Dict, dates: List[str], others_head: int, today: date) -> bool:
+    """A citywide council item is worth passing on only if it is a recent/upcoming decision, not a bio or calendar page."""
+    recent = (today - timedelta(days=60)).isoformat()
+    return (r["category"] in CITYWIDE_OK and not others_head and bool(dates) and dates[-1] >= recent
+            and bool(_CIVIC_DECISION.search(f"{r['title']} {r['content']}")))
 
 
 def localize(loc: Location, results: List[Dict], today: Optional[date] = None) -> List[Dict]:
@@ -90,7 +105,7 @@ def localize(loc: Location, results: List[Dict], today: Optional[date] = None) -
             r["drop_reason"] = "listing page"
         elif not fresh:
             r["drop_reason"] = "stale"
-        elif not (local or r["category"] in CITYWIDE_OK):
+        elif not (local or _citywide_decision(r, dates, others_head, today)):
             r["drop_reason"] = "not local"
         else:
             kept.append(r)
@@ -98,7 +113,7 @@ def localize(loc: Location, results: List[Dict], today: Optional[date] = None) -
 
 
 async def _one(client: AsyncTavilyClient, q: Dict) -> List[Dict]:
-    params = {k: v for k, v in q.items() if k not in {"label", "query"}}
+    params = {k: v for k, v in q.items() if k not in {"label", "query", "tier"}}
     try:
         res = await client.search(q["query"], search_depth="advanced", max_results=6, **params)
     except Exception as exc:  # one failed search should not kill the brief
@@ -108,6 +123,7 @@ async def _one(client: AsyncTavilyClient, q: Dict) -> List[Dict]:
     for r in res.get("results", []):
         out.append({
             "category": q["label"],
+            "source_tier": q["tier"],
             "title": r.get("title", ""),
             "url": r.get("url", ""),
             "published_date": r.get("published_date"),
@@ -117,31 +133,54 @@ async def _one(client: AsyncTavilyClient, q: Dict) -> List[Dict]:
     return out
 
 
+async def _deepen(loc: Location, results: List[Dict], limit: int = 3) -> None:
+    """Tavily extract for kept PDFs / undated city pages: replace the snippet with the passage about this neighborhood."""
+    targets = [r for r in results if r["source_tier"] == 2 and (r["url"].lower().endswith(".pdf") or not r.get("dates_found"))][:limit]
+    pages = {p["url"]: p["content"] for p in await extract([r["url"] for r in targets])}
+    for r in targets:
+        text = pages.get(r["url"]) or ""
+        hits = neighborhoods.mentions(loc.profile, text)
+        if not hits:
+            continue
+        i = neighborhoods._norm(text).find(neighborhoods._norm(hits[0]))
+        r["content"] = text[max(0, i - 500): i + CONTENT_CHARS - 500]
+        r["dates_found"] = find_dates(r["content"])[-6:]
+        r["extracted"] = True
+
+
 async def search_neighborhood(loc: Location, use_cache: bool = True) -> List[Dict]:
-    """Run all civic searches in parallel; return de-duplicated results (by URL)."""
-    cache_key = f"v3|{loc.neighborhood_id}"
+    """Tier 1 official records (SDCI, council agendas) + Tier 2/3 Tavily results, filtered and de-duplicated."""
+    cache_key = f"v4|{loc.neighborhood_id}"
     if use_cache:
         cached = store.get("search", cache_key)
         if cached is not None:
             return cached
-    if not TAVILY_API_KEY:
-        raise RuntimeError("TAVILY_API_KEY is not set")
 
-    client = AsyncTavilyClient(api_key=TAVILY_API_KEY)
     sdci_task = asyncio.ensure_future(sdci.for_neighborhood(loc))
-    batches = await asyncio.gather(*(_one(client, q) for q in _queries(loc)))
+    batches: List[List[Dict]] = []
+    if TAVILY_API_KEY:
+        client = AsyncTavilyClient(api_key=TAVILY_API_KEY)
+        if records.age_seconds(council.SOURCE) > sdci.MAX_AGE_S:
+            asyncio.ensure_future(council.ingest())  # refresh in the background; next request uses it
+        batches = await asyncio.gather(*(_one(client, q) for q in _queries(loc)))
+    else:
+        log.warning("TAVILY_API_KEY not set: official data only")
     try:
         official = await sdci_task
     except Exception as exc:
         log.warning("SDCI data unavailable: %s", exc)
         official = []
+    official += council.for_neighborhood(loc.neighborhood_id)
 
-    seen, results = set(), []
+    seen, web = set(), []
     for r in sorted((r for b in batches for r in b), key=lambda r: -(r["score"] or 0)):
         if r["url"] and r["url"] not in seen:
             seen.add(r["url"])
-            results.append(r)
-    results = official + localize(loc, results)
+            web.append(r)
+    web = localize(loc, web)
+    if web:
+        await _deepen(loc, web)
+    results = official + web
 
     if results:
         store.put("search", cache_key, results)

@@ -1,8 +1,8 @@
 """Offline regression tests for the data pipeline (no network)."""
 from datetime import date
 
-from backend.models import Brief
-from backend.services import claude, geo, neighborhoods, search
+from backend.models import ClaudeBrief
+from backend.services import claude, fallback, geo, gis, neighborhoods, records, search
 from backend.services.dates import find_dates
 from backend.services.sdci import parse_notices
 
@@ -58,20 +58,51 @@ def test_localize_filters():
     assert reasons["https://council.seattle.gov/tag/strauss/page/2"] == "listing page"
 
 
-def test_clean_cards_grounding():
+def _ccard(**kw):
+    base = dict(id="a", title="5-story building", category="Housing & Zoning", whats_happening="A design review happened.",
+                why_it_matters="More homes.", how_to_act="Appeal by Dec 21", project_number="3036782-LU",
+                sources=[{"title": "s", "url": "https://ok"}], deadline="2026-12-21",
+                glossary=[{"term": "design review", "plain_english": "x"}, {"term": "SEPA", "plain_english": "y"}],
+                es={"title": "Edificio"})
+    base.update(kw)
+    return base
+
+
+def test_to_contract_grounding():
     loc = geo.resolve(None, "ballard")
-    results = [{"url": "https://ok", "content": "Appeals must be submitted by 12/21/2026", "appeal_deadline": "2026-12-21"}]
-    card = dict(id="a", title="t", whats_happening="w", why_it_matters="y", how_to_act="h", council_member="WRONG",
-                project_number="3036782-LU", sources=[{"title": "s", "url": "https://ok"}])
-    brief = Brief(neighborhood="Ballard", cards=[
-        dict(card, deadline="2026-12-21"),
-        dict(card, id="b", deadline="2026-12-30"),                                    # date not in source -> null
-        dict(card, id="c", deadline=None, sources=[{"title": "x", "url": "https://made.up"}]),  # bad url -> dropped
+    results = [{"url": "https://ok", "content": "Appeals must be submitted by 12/21/2026", "appeal_deadline": "2026-12-21",
+                "project_number": "3036782-LU", "council_district": "6"},
+               {"url": "https://d5", "content": "Project 3044999-LU at 9711 12th Ave NW", "project_number": "3044999-LU",
+                "council_district": "5"}]
+    brief = ClaudeBrief(neighborhood="Ballard", cards=[
+        _ccard(),
+        _ccard(id="b", deadline="2026-12-30", project_number="ST-INVENTED-1", category="Made Up"),  # bad date/number/category
+        _ccard(id="c", sources=[{"title": "x", "url": "https://made.up"}]),                         # bad url -> dropped
+        _ccard(id="d", deadline=None, project_number="3044999-LU", sources=[{"title": "d5", "url": "https://d5"}]),
     ])
-    out = claude._clean_cards(brief, loc, results)
-    assert [c.id for c in out.cards] == ["a", "b"]
-    assert out.cards[0].deadline == "2026-12-21" and out.cards[1].deadline is None
-    assert all(c.council_member == "District 6 — Dan Strauss" for c in out.cards)
+    out = {c.id: c for c in claude._to_contract(brief, loc, results).cards}
+    assert set(out) == {"a", "b", "d"}
+    assert out["a"].deadline == "2026-12-21" and out["a"].project_number == "3036782-LU"
+    assert [g.term for g in out["a"].glossary] == ["design review"]          # SEPA not in card text
+    assert out["b"].deadline == "Ongoing" and out["b"].project_number == "N/A" and out["b"].category == "City Policy"
+    assert out["a"].council_member == "District 6 — Dan Strauss"
+    assert out["d"].council_member == "District 5 — Nilu Jenks"               # project's own district (GIS)
+    assert out["d"].council_email == "nilu.jenks@seattle.gov"
+
+
+def test_gis_and_record_location():
+    assert gis.district_at(47.67519057, -122.36550011) == "6"                # 6400 8th Ave NW
+    assert gis.atlas_area_at(47.67519057, -122.36550011) == "West Woodland"
+    r = records.locate(records.record(project_no="3044422-LU", lat="47.67519057", lon="-122.36550011"))
+    assert r["neighborhood_ids"] == ["ballard"] and r["council_district"] == "6" and r["located_by"] == "coordinates"
+    r2 = records.locate(records.record(project_no="x", area="North / Northwest", address="1447 NW 65TH ST"))
+    assert r2["neighborhood_ids"] == ["ballard"] and r2["located_by"] == "area+street"
+
+
+def test_demo_fixture_matches_contract():
+    b = fallback.demo_brief()
+    assert b.neighborhood == "Ballard" and len(b.cards) >= 3
+    assert all(c.sources and c.council_member for c in b.cards)
 
 
 def test_every_profile_has_required_fields():

@@ -1,63 +1,77 @@
-# BlockWatch backend (Person B — Search/Data + Claude layer)
+# BlockWatch backend
 
-FastAPI service that turns an address into the frozen `ai/schemas/card.json` brief.
+FastAPI service that turns a Seattle neighborhood into the frozen `ai/schemas/card.json` brief, following the team's sources guide (Tier 1 structured feeds → Tier 2 official sites via Tavily → Tier 3 local news).
 
 ```
-neighborhood (picked from GET /api/neighborhoods; or inferred from an address)
-   │  profile: sub-neighborhoods, streets, landmarks, zips, comp-plan centers, DR board, council district
-   ├─► SDCI official data (sdci.py), in parallel with Tavily
-   │     • Seattle Open Data land-use permits (ht3q-kdvx) in the neighborhood's zips
-   │     • SDCI Public Notices Summary PDF → comment / appeal deadlines, accumulated across bulletins
-   ├─► Tavily: design review · SDOT · council · local news (queries built from the profile)
-   │     → local filter (names/streets, not menus or citywide lists) → freshness filter (dates on page)
+neighborhood (GET /api/neighborhoods picker; or inferred from an address)
+   │  profile: sub-neighborhoods, streets, landmarks, zips, atlas areas, council-district shares
+   ├─► Tier 1 official records (backend/cache/store, refreshed by ingest; on demand if >12h old)
+   │     • Seattle Open Data land-use permits (ht3q-kdvx)          → placed by coordinates (City GIS)
+   │     • SDCI Public Notices bulletin PDF → comment / appeal / meeting deadlines, joined on project number
+   │     • Council agendas: Legistar Web API (needs LEGISTAR_TOKEN), else Tavily on Legistar/council pages
+   ├─► Tier 2/3 Tavily: SDOT · Sound Transit/King County · Parks/OPCD/Neighborhoods · council · local news
+   │     → locality filter (not menus/citywide lists/other neighborhoods) → freshness (dates on page)
+   │     → Tavily extract for kept PDFs / undated pages
    ▼
-Claude (claude-opus-5-5, structured output): relevance + plain-language cards
+Claude (claude-opus-5-5, structured output, server-side refusal fallbacks)
+   cards with inline Spanish (es) + glossary, 8th-grade wording, optional interests
    ▼
-Grounding checks: source URL must be an input · deadline must appear in that source · council member from lookup
+Grounding: source URL must be an input · deadline must appear in that source (else "Ongoing")
+           · project number must be official/in the source (else "N/A")
+           · council member + email from the project's GIS district (else the neighborhood's), never from Claude
 ```
 
 ## Run
 
 ```bash
-cp .env.example .env            # fill TAVILY_API_KEY, ANTHROPIC_API_KEY
-pip install -r backend/requirements.txt
-uvicorn backend.main:app --reload          # from repo root -> http://localhost:8000/docs
+cp .env.example .env                          # TAVILY_API_KEY, ANTHROPIC_API_KEY
+cd backend && uv sync && uv run uvicorn main:app --reload --port 8000
+# or from the repo root:
+pip install -r backend/requirements.txt && uvicorn backend.main:app --reload
 ```
 
-`USE_CACHED_DEMO=true` serves `data/ballard_demo.json` (and `data/ballard_demo.es.json` for Spanish) with zero network.
-If a live call fails, `/api/brief` falls back to the fixture and `/api/draft-comment` falls back to a template draft.
+| Env | Effect |
+|---|---|
+| `USE_CACHED_DEMO=true` | serve `data/ballard_demo.json`, no network calls |
+| `CLAUDE_MODEL` | backend model (default `claude-opus-5-5`); `ANTHROPIC_MODEL` is only for the frontend's direct fallback |
+| `SOCRATA_APP_TOKEN` | free data.seattle.gov token; raises Open Data rate limits |
+| `LEGISTAR_TOKEN` | enables the Legistar Web API (anonymous access returns 403) |
+| `INGEST_INTERVAL_MINUTES` | >0: refresh Tier 1 data in-process on a timer |
 
-Dump the raw inputs for one neighborhood (Tavily responses, SDCI items, what was dropped and why, timings, the exact Claude payload): `python -m backend.scripts.dump_tavily_raw ballard` → `data/ballard_tavily_raw.json`
+## Ingest (Tier 1)
 
-Tests (offline): `pip install -r backend/requirements-dev.txt && PYTHONPATH=. pytest -q backend/tests`
+```bash
+python -m backend.ingest            # SDCI permits + bulletin + council agendas
+python -m backend.ingest --gis      # also re-download City GIS layers
+# cron: 0 7,15 * * *  cd /path/to/repo && .venv/bin/python -m backend.ingest
+```
+The bulletin only keeps its latest edition online, so run ingest at least twice a week; notices accumulate in `backend/cache/store/sdci_notices.json`.
 
-Refresh the demo fixture with real data: `python -m backend.scripts.build_demo_fixture "<Ballard address>"`
+Normalized record (`services/records.py`): `project_no, title, type, address, area, council_district, notice_date, comment_deadline, description, source_url, source_tier, raw_text` plus `appeal_deadline, meeting_date, status, lat, lon, atlas_area, neighborhood_ids, located_by, routine`.
+Location order: coordinates → GIS (council district + atlas area) → zip → bulletin Area + street.
 
 ## Endpoints
 
 | Method | Path | Body / query | Returns |
 |---|---|---|---|
-| GET | `/api/health` | – | key/flag status |
-| GET | `/api/neighborhoods` | – | selectable zones for the picker (`id, name, district, sub_neighborhoods, verified`) |
-| GET | `/api/locate` | `?address=` | neighborhood, district, council member + email |
-| POST | `/api/brief` | `{neighborhood (id), address?, language="en", refresh=false, use_cache?}` | `{neighborhood, cards[]}` (contract) + optional `address, district, council_member, council_email, mode, generated_at` |
-| POST | `/api/draft-comment` (alias `/api/draft`) | `{card, address?, neighborhood?, sender_name?, stance?, tone?, language}` | `{to, to_name, to_email, subject, body}` |
-| POST | `/api/translate` | `{brief, language="es"}` | translated brief (ids, dates, numbers, sources unchanged) |
-| POST | `/api/glossary` | `{term, context?, language}` | `{term, definition, why_it_matters}` |
+| GET | `/health`, `/api/health` | – | status / key flags |
+| GET | `/api/neighborhoods` | – | picker list (`id, name, district, sub_neighborhoods, verified`) |
+| GET | `/api/locate` | `?address=` | neighborhood, district, council member |
+| POST | `/api/brief` | `{neighborhood?, address?, interests?: [housing, traffic, transit, parks, safety], language?, use_cache?}` | contract brief + `address, district, council_member, council_email, mode, generated_at` |
+| POST | `/api/draft` (alias `/api/draft-comment`) | `{card, address?, stance: concern/support/question, tone: neighbor/concise/detailed, language}` | `{to, to_name, to_email, subject, body}` |
+| POST | `/api/translate` | `{brief, language}` (vi, zh, so, ko, tl, am; Spanish is inline) | translated brief |
+| POST | `/api/glossary` | `{term, context?, language}` | plain-language definition |
 
-### Frontend compatibility
+Every route degrades instead of failing: live brief → cached fixture; Claude draft → stance-aware template.
 
-The Next.js routes (`frontend/src/app/api/brief` and `frontend/src/app/api/draft`) call this service at `BACKEND_URL`:
-- `use_cache: false` is treated as `refresh: true`.
-- `/api/draft` is an alias of `/api/draft-comment`. It accepts the frontend's `stance` (`concern|support|question`) and `tone` (`neighbor|concise|detailed`) enums and returns `to`.
-- Extra card fields the frontend sends (`category`, `es`, `glossary`, `council_email`) are ignored.
-- **Latency:** a cold live brief (Tavily + Claude) can take longer than the frontend's 15 s timeout. Warm the cache first: run one `/api/brief` call before the demo, or use the build script.
+## Debug / prompt testing
 
-### Grounding rules (enforced in code, not only in the prompt)
-- A card survives only if at least one of its source URLs was in the input (SDCI data or Tavily).
-- A deadline must be `YYYY-MM-DD` **and** appear in one of the card's sources (SDCI deadline fields or a date found in the text); otherwise it becomes `null`.
-- `council_member` and the draft recipient always come from `council_districts.json`, never from Claude.
-- Translation keeps `id`, `deadline`, `project_number`, `council_member` and `sources` byte-identical.
+`python -m backend.scripts.dump_tavily_raw ballard` → `data/ballard_tavily_raw.json` with Tier 1 records, every raw Tavily response, the web results dropped and why, timings, and the exact Claude payload.
 
-Prompts live in `ai/prompts/*.md` (Person C can edit them without touching code).
-Council members are in `backend/services/council_districts.json` — **verify names before demo day**.
+Tests (offline): `PYTHONPATH=. pytest -q backend/tests`.
+
+## Deliberate deviations from the sources guide
+- **Land Use Permits (ht3q-kdvx) instead of Building Permits (76t5-zqzr):** comments and appeals attach to land-use decisions.
+- **Bulletin PDF instead of the Services Portal:** same notices; the portal is an interactive app (we link to it, we don't scrape it).
+- **One Claude call** (relevance + card writing) instead of a separate small-model relevance pass: deterministic filters do most of the sorting, and one call is faster for the demo.
+- **Location by coordinates rather than the notice's Area field:** Area ("North / Northwest") is too coarse and doesn't match council districts; it is the last fallback.
