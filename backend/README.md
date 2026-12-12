@@ -40,6 +40,7 @@ pip install -r backend/requirements.txt && uvicorn backend.main:app --reload
 | `CLAUDE_MODEL` | backend model (default `claude-opus-5-5`); `ANTHROPIC_MODEL` is only for the frontend's direct fallback |
 | `SOCRATA_APP_TOKEN` | free data.seattle.gov token; raises Open Data rate limits |
 | `LEGISTAR_TOKEN` | enables the Legistar Web API (anonymous access returns 403) |
+| `WARM_INTERVAL_MINUTES` | >0: keep all 26 briefs pre-generated (missing/stale on startup, then all every N min; e.g. 360) |
 | `INGEST_INTERVAL_MINUTES` | >0: refresh Tier 1 data in-process on a timer |
 
 ## Ingest (Tier 1)
@@ -49,7 +50,9 @@ python -m backend.ingest            # SDCI permits + bulletin + council agendas
 python -m backend.ingest --gis      # also re-download City GIS layers
 # cron: 0 7,15 * * *  cd /path/to/repo && .venv/bin/python -m backend.ingest
 ```
-**Before a demo:** `python -m backend.ingest --warm all` (or `--warm ballard fremont`) pre-generates the Claude briefs (~40 s each). Concurrent requests for the same neighborhood share one Claude call, and a client timeout doesn't cancel it: the result is still cached. If a live brief fails, only Ballard falls back to the saved demo; other neighborhoods get a 503 with a retry message. `/api/brief` then answers in ~0.1 s for `CACHE_TTL_SECONDS` (6 h). `use_cache:false` (what the frontend sends) means "live, not the demo file" and still uses a fresh cached live brief; send `refresh:true` to force a new Claude call.
+**Users never wait:** a brief older than `CACHE_TTL_SECONDS` is still served instantly while a fresh one is generated in the background (stale-while-revalidate), and `WARM_INTERVAL_MINUTES=360` keeps every neighborhood pre-generated. Only a neighborhood that has never been generated takes ~40 s.
+
+**Before a demo:** `python -m backend.ingest --warm all` (add `--only-stale` to skip fresh ones) (or `--warm ballard fremont`) pre-generates the Claude briefs (~40 s each). Concurrent requests for the same neighborhood share one Claude call, and a client timeout doesn't cancel it: the result is still cached. If a live brief fails, only Ballard falls back to the saved demo; other neighborhoods get a 503 with a retry message. `/api/brief` then answers in ~0.1 s for `CACHE_TTL_SECONDS` (6 h). `use_cache:false` (what the frontend sends) means "live, not the demo file" and still uses a fresh cached live brief; send `refresh:true` to force a new Claude call.
 
 The bulletin only keeps its latest edition online, so run ingest at least twice a week; notices accumulate in `backend/cache/store/sdci_notices.json`.
 

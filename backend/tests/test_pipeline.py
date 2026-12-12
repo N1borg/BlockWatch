@@ -133,3 +133,39 @@ def test_brief_cache_shared_by_en_and_es():
     loc = geo.resolve(None, "fremont")
     req = BriefRequest(neighborhood="fremont")
     assert _brief_key(loc, req, "es") == _brief_key(loc, req, "en") != _brief_key(loc, req, "vi")
+
+
+def test_stale_brief_served_instantly_and_refreshed_once(monkeypatch, tmp_path):
+    import asyncio
+    import time as _time
+
+    from backend.cache import store
+    from backend.models import Brief, BriefRequest
+    from backend.routes import api
+
+    monkeypatch.setattr(store, "CACHE_DIR", tmp_path)
+    req = BriefRequest(neighborhood="fremont")
+    key = api._brief_key(geo.resolve(None, "fremont"), req, "en")
+    store.put("brief", key, Brief(neighborhood="Fremont", cards=[]).model_dump())
+    p = store._path("brief", key)
+    entry = __import__("json").loads(p.read_text()); entry["ts"] = _time.time() - 10 * 3600
+    p.write_text(__import__("json").dumps(entry))
+
+    calls = []
+
+    async def fake_generate(loc, r):
+        calls.append(r.refresh)
+        await asyncio.sleep(0.05)
+        b = Brief(neighborhood="Fremont (new)", cards=[])
+        store.put("brief", key, b.model_dump())
+        return b
+
+    monkeypatch.setattr(api, "_generate_brief", fake_generate)
+
+    async def run():
+        first, second = await asyncio.gather(api._live_brief(req), api._live_brief(req))
+        assert first.neighborhood == second.neighborhood == "Fremont"       # stale copy, no waiting
+        await asyncio.sleep(0.1)
+        assert calls == [True]                                               # exactly one background refresh
+        assert (await api._live_brief(req)).neighborhood == "Fremont (new)"  # refreshed copy now served
+    asyncio.run(run())

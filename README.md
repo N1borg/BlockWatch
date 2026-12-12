@@ -59,7 +59,7 @@ uv run uvicorn main:app --reload --port 8000
 # or from the repo root with pip:  pip install -r backend/requirements.txt && uvicorn backend.main:app --reload
 ```
 Refresh official data (SDCI permits + bulletin, council agendas): `python -m backend.ingest` (schedule it, e.g. `0 7,15 * * *`).
-Before the demo, pre-generate the live Claude briefs: `python -m backend.ingest --warm all` (~40 s per neighborhood, ~15 min for all 26; then ~0.1 s per request for 6 h). A neighborhood that isn't pre-generated still works: it takes ~40 s, the UI shows a "can take up to a minute" hint, and the frontend waits up to 90 s (`BACKEND_TIMEOUT_MS`).
+Set `WARM_INTERVAL_MINUTES=360` and the API keeps all 26 neighborhood briefs pre-generated (older briefs are served instantly while a fresh one is made). Or pre-generate by hand: `python -m backend.ingest --warm all` (~40 s per neighborhood, ~15 min for all 26; then ~0.1 s per request for 6 h). A neighborhood that isn't pre-generated still works: it takes ~40 s, the UI shows a "can take up to a minute" hint, and the frontend waits up to 90 s (`BACKEND_TIMEOUT_MS`).
 Offline tests: `PYTHONPATH=. pytest -q backend/tests`.
 
 ## Team

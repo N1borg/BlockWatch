@@ -45,24 +45,31 @@ def _brief_key(loc, req: BriefRequest, language: str) -> str:
 _inflight = {}  # brief key -> Future; concurrent requests for one neighborhood share one Claude call
 
 
+def _start_generation(key: str, loc, req: BriefRequest) -> "asyncio.Future":
+    """One generation per key at a time; the task outlives the request (result is cached either way)."""
+    if key not in _inflight:
+        task = asyncio.ensure_future(_generate_brief(loc, req))
+        _inflight[key] = task
+        task.add_done_callback(lambda t: (_inflight.pop(key, None),
+                                          t.exception() and log.warning("brief refresh failed for %s: %s",
+                                                                        key, t.exception())))
+    return _inflight[key]
+
+
 async def _live_brief(req: BriefRequest) -> Brief:
+    """Fresh cache -> instant. Stale cache -> instant (stale-while-revalidate) + background refresh.
+    No cache (or refresh=true) -> generate (~40 s)."""
     loc = geo.resolve(req.address, req.neighborhood, strict=True)
     key = _brief_key(loc, req, req.language.lower())
     if not req.refresh:
-        cached = store.get("brief", key)
-        if cached:
-            return Brief(**cached)
-    if key in _inflight:
-        return await asyncio.shield(_inflight[key])
-    task = asyncio.ensure_future(_generate_brief(loc, req))
-    _inflight[key] = task
-    try:
-        return await asyncio.shield(task)  # a client timeout doesn't cancel the work; the result gets cached
-    finally:
-        if task.done():
-            _inflight.pop(key, None)
-        else:
-            task.add_done_callback(lambda _t: _inflight.pop(key, None))
+        hit = store.get_with_age("brief", key)
+        if hit and hit[0]:
+            value, age = hit
+            if age > config.CACHE_TTL_SECONDS:
+                log.info("serving stale brief (%.1f h) for %s; refreshing in background", age / 3600, loc.neighborhood_id)
+                _start_generation(key, loc, req.model_copy(update={"refresh": True}))
+            return Brief(**value)
+    return await asyncio.shield(_start_generation(key, loc, req))
 
 
 async def _generate_brief(loc, req: BriefRequest) -> Brief:

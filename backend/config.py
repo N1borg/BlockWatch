@@ -17,6 +17,8 @@ ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
 USE_CACHED_DEMO = _flag("USE_CACHED_DEMO")
 CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-opus-5-5")
 CLAUDE_EFFORT = os.getenv("CLAUDE_EFFORT", "medium")  # brief call; "low" is ~10% faster
+# >0: the API pre-generates every neighborhood's brief on startup (missing/stale only) and then every N minutes
+WARM_INTERVAL_MINUTES = int(os.getenv("WARM_INTERVAL_MINUTES", "0"))
 CACHE_TTL_SECONDS = int(os.getenv("CACHE_TTL_SECONDS", str(6 * 3600)))
 MAX_CARDS = int(os.getenv("MAX_CARDS", "4"))
 SOCRATA_APP_TOKEN = os.getenv("SOCRATA_APP_TOKEN", "")

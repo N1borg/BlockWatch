@@ -2,7 +2,7 @@
 import hashlib
 import json
 import time
-from typing import Any, Optional
+from typing import Any, Optional, Tuple
 
 from backend.config import CACHE_DIR, CACHE_TTL_SECONDS
 
@@ -23,6 +23,18 @@ def get(namespace: str, key: str, ttl: int = CACHE_TTL_SECONDS) -> Optional[Any]
     if time.time() - entry.get("ts", 0) > ttl:
         return None
     return entry.get("value")
+
+
+def get_with_age(namespace: str, key: str) -> Optional[Tuple[Any, float]]:
+    """(value, age in seconds) regardless of TTL: lets callers serve stale data while refreshing."""
+    p = _path(namespace, key)
+    if not p.exists():
+        return None
+    try:
+        entry = json.loads(p.read_text())
+    except (OSError, ValueError):
+        return None
+    return entry.get("value"), time.time() - entry.get("ts", 0)
 
 
 def put(namespace: str, key: str, value: Any) -> None:

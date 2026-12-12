@@ -50,15 +50,22 @@ async def run_all(only=None) -> dict:
     return results
 
 
-async def warm(neighborhood_ids) -> dict:
-    """Generate and cache the live brief for each neighborhood (served for CACHE_TTL_SECONDS)."""
+async def warm(neighborhood_ids, only_stale: bool = False) -> dict:
+    """Generate and cache the live brief for each neighborhood (served for CACHE_TTL_SECONDS).
+    only_stale=True skips neighborhoods whose cached brief is still fresh (cheap restarts)."""
+    from backend.cache import store
+    from backend.config import CACHE_TTL_SECONDS
     from backend.models import BriefRequest
-    from backend.routes.api import _live_brief
-    from backend.services import neighborhoods
+    from backend.routes.api import _brief_key, _live_brief
+    from backend.services import geo, neighborhoods
     if "all" in neighborhood_ids:
         neighborhood_ids = [n["id"] for n in neighborhoods.list_public()]
     out = {}
     for nid in neighborhood_ids:
+        if only_stale:
+            hit = store.get_with_age("brief", _brief_key(geo.resolve(None, nid), BriefRequest(neighborhood=nid), "en"))
+            if hit and hit[0] and hit[1] < CACHE_TTL_SECONDS:
+                continue
         t0 = time.perf_counter()
         try:
             b = await _live_brief(BriefRequest(neighborhood=nid, refresh=True))
@@ -74,13 +81,14 @@ def main():
     ap.add_argument("--only", nargs="*", choices=list(JOBS))
     ap.add_argument("--gis", action="store_true", help="re-download City GIS layers first")
     ap.add_argument("--warm", nargs="*", metavar="NEIGHBORHOOD", help="pre-generate Claude briefs: ids, or 'all' (~35 s each)")
+    ap.add_argument("--only-stale", action="store_true", help="with --warm: skip briefs that are still fresh")
     args = ap.parse_args()
     if args.gis:
         asyncio.run(refresh_gis())
     for k, v in asyncio.run(run_all(args.only)).items():
         print(f"{k:<28} {v}")
     if args.warm:
-        for k, v in asyncio.run(warm(args.warm)).items():
+        for k, v in asyncio.run(warm(args.warm, only_stale=args.only_stale)).items():
             print(f"{k:<28} {v}")
 
 

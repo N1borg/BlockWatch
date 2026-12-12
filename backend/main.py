@@ -49,3 +49,25 @@ async def _schedule_ingest() -> None:
             await asyncio.sleep(config.INGEST_INTERVAL_MINUTES * 60)
 
     asyncio.ensure_future(loop())
+
+
+@app.on_event("startup")
+async def _schedule_warm() -> None:
+    """WARM_INTERVAL_MINUTES>0: keep every neighborhood's brief pre-generated so users never wait.
+    First pass only fills missing/stale briefs; later passes refresh all of them."""
+    if config.USE_CACHED_DEMO or config.WARM_INTERVAL_MINUTES <= 0:
+        return
+    from backend import ingest
+
+    async def loop():
+        only_stale = True
+        while True:
+            try:
+                result = await ingest.warm(["all"], only_stale=only_stale)
+                log.info("scheduled warm: %d briefs generated", len(result))
+            except Exception as exc:
+                log.warning("scheduled warm failed: %s", exc)
+            only_stale = False
+            await asyncio.sleep(config.WARM_INTERVAL_MINUTES * 60)
+
+    asyncio.ensure_future(loop())
