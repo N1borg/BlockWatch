@@ -2,106 +2,103 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://blockwatch.local/schemas/card.json",
   "title": "BlockWatchBrief",
-  "description": "Frozen shared contract for BlockWatch. Required fields match INSTRUCTION.md Section 2; optional fields enable Spanish translation, civic glossary, and inspector metadata.",
+  "description": "Frozen shared contract for BlockWatch (English only). Every fact on a card must come from a cited search result. Use an empty string for anything the sources don't state; never invent.",
   "type": "object",
   "required": ["neighborhood", "cards"],
   "properties": {
-    "neighborhood": {
-      "type": "string",
-      "example": "Ballard"
-    },
-    "address": {
-      "type": "string",
-      "example": "2205 NW Market St, Seattle, WA 98107"
-    },
-    "district": {
-      "type": "string",
-      "example": "District 6"
-    },
-    "council_member": {
-      "type": "string",
-      "example": "District 6 — Dan Strauss"
-    },
-    "council_email": {
-      "type": "string",
-      "example": "dan.strauss@seattle.gov"
-    },
-    "generated_at": {
-      "type": "string",
-      "format": "date-time"
-    },
+    "neighborhood": { "type": "string", "example": "Ballard" },
+    "address": { "type": "string", "example": "2205 NW Market St, Seattle, WA 98107" },
+    "district": { "type": "string", "example": "District 6", "description": "Copy from the request header; never guess." },
+    "council_member": { "type": "string", "example": "District 6 — Dan Strauss", "description": "Copy from the request header; never guess." },
+    "council_email": { "type": "string", "example": "dan.strauss@seattle.gov", "description": "Copy from the request header; never guess." },
+    "generated_at": { "type": "string", "format": "date-time", "description": "Set by the backend." },
+    "mode": { "enum": ["cached", "live"] },
     "cards": {
       "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "id",
-          "title",
-          "whats_happening",
-          "why_it_matters",
-          "deadline",
-          "how_to_act",
-          "council_member",
-          "project_number",
-          "sources"
-        ],
-        "properties": {
-          "id": { "type": "string" },
-          "title": { "type": "string" },
-          "category": {
-            "type": "string",
-            "enum": [
-              "Housing & Zoning",
-              "Transit & Rail",
-              "Streets & Trails",
-              "Transit & Streets",
-              "Parks & Public Space",
-              "Safety & Utilities",
-              "City Policy"
-            ]
-          },
-          "whats_happening": { "type": "string" },
-          "why_it_matters": { "type": "string" },
-          "deadline": {
-            "type": "string",
-            "description": "ISO date (YYYY-MM-DD) or 'Ongoing'"
-          },
-          "how_to_act": { "type": "string" },
-          "council_member": { "type": "string" },
-          "council_email": { "type": "string" },
-          "project_number": { "type": "string" },
-          "sources": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": ["title", "url"],
-              "properties": {
-                "title": { "title": "string", "type": "string" },
-                "url": { "type": "string", "format": "uri" }
-              }
-            }
-          },
-          "glossary": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "required": ["term", "plain_english"],
-              "properties": {
-                "term": { "type": "string" },
-                "plain_english": { "type": "string" },
-                "plain_spanish": { "type": "string" }
-              }
-            }
-          },
-          "es": {
+      "maxItems": 4,
+      "description": "Up to four items that affect this neighborhood or district, soonest deadline first. Fewer is fine; [] is fine. Never pad.",
+      "items": { "$ref": "#/$defs/card" }
+    }
+  },
+  "$defs": {
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "whats_happening",
+        "why_it_matters",
+        "deadline",
+        "how_to_act",
+        "council_member",
+        "project_number",
+        "sources"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Housing & Zoning",
+            "Transit & Rail",
+            "Streets & Trails",
+            "Transit & Streets",
+            "Parks & Public Space",
+            "Safety & Utilities",
+            "City Policy",
+            "Other"
+          ]
+        },
+        "whats_happening": { "type": "string" },
+        "why_it_matters": { "type": "string" },
+        "deadline": {
+          "type": "string",
+          "pattern": "^$|^Ongoing$|^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "YYYY-MM-DD copied from a cited source, or \"\" if no source states one. (\"Ongoing\" appears only in hand-made demo data.)"
+        },
+        "how_to_act": { "type": "string" },
+        "council_member": { "type": "string" },
+        "council_email": { "type": "string" },
+        "project_number": {
+          "type": "string",
+          "description": "Exact project identifier from a cited source, or \"\". Never made up."
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
             "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "url"],
             "properties": {
               "title": { "type": "string" },
-              "category": { "type": "string" },
-              "whats_happening": { "type": "string" },
-              "why_it_matters": { "type": "string" },
-              "how_to_act": { "type": "string" }
+              "url": { "type": "string", "format": "uri" }
             }
+          }
+        },
+        "glossary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["term", "plain_english"],
+            "properties": {
+              "term": { "type": "string" },
+              "plain_english": { "type": "string" },
+              "plain_spanish": { "type": "string", "description": "Legacy field in demo data. Not generated." }
+            }
+          }
+        },
+        "es": {
+          "type": "object",
+          "description": "Legacy field in demo data. Not generated.",
+          "properties": {
+            "title": { "type": "string" },
+            "category": { "type": "string" },
+            "whats_happening": { "type": "string" },
+            "why_it_matters": { "type": "string" },
+            "how_to_act": { "type": "string" }
           }
         }
       }

@@ -1,0 +1,124 @@
+{
+  "searches": [
+    {
+      "topic": "SDOT",
+      "query": "SDOT Ballard Seattle NW Market St proposed street improvements public feedback survey open house 2026",
+      "include_domains": [
+        "seattle.gov",
+        "sdotblog.seattle.gov",
+        "myballard.com",
+        "theurbanist.org",
+        "seattletimes.com"
+      ],
+      "search_depth": "advanced",
+      "max_results": 8,
+      "selected_urls": [
+        "https://www.seattle.gov/transportation/projects-and-programs/programs/bike-program/ballard-bike-route-study",
+        "https://www.seattle.gov/transportation/projects-and-programs/programs/maintenance-and-paving/current-paving-projects/15th-ave-wnw-and-ballard-bridge-paving-project",
+        "https://www.seattle.gov/transportation/projects-and-programs/programs/maintenance-and-paving/current-paving-projects/nw-market-st",
+        "https://www.theurbanist.org/requests-for-repaving-reprieve-on-ballards-market-street"
+      ]
+    },
+    {
+      "topic": "SDCI",
+      "query": "Seattle SDCI Ballard \"Notice of Application\" Land Use Information Bulletin NW Market St Ballard public comment deadline 2026",
+      "include_domains": [
+        "seattle.gov",
+        "web.seattle.gov",
+        "cosaccela.seattle.gov",
+        "myballard.com",
+        "theurbanist.org"
+      ],
+      "search_depth": "advanced",
+      "max_results": 8,
+      "selected_urls": [
+        "https://www.seattle.gov/dpd/luib/SDCI132_PublicNoticesSummary.pdf",
+        "https://www.seattle.gov/construction-and-inspections/about-us/who-we-are/land-use"
+      ]
+    },
+    {
+      "topic": "Council",
+      "query": "Seattle City Council \"Ballard\" District 6 proposed ordinance public hearing agenda 2026",
+      "include_domains": [
+        "seattle.gov",
+        "seattle.legistar.com",
+        "council.seattle.gov",
+        "myballard.com",
+        "theurbanist.org",
+        "seattletimes.com"
+      ],
+      "search_depth": "advanced",
+      "max_results": 8,
+      "selected_urls": [
+        "https://council.seattle.gov/2026/03/19/district-6-town-hall",
+        "https://council.seattle.gov/2026/07/10/public-hearing-for-2026-seattle-transit-measure-to-be-held-monday-july-13"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "url": "https://www.seattle.gov/transportation/projects-and-programs/programs/bike-program/ballard-bike-route-study",
+      "title": "“Missing Link” Bike Route Study on NW Market St - Leary Ave NW - 17th Ave NW - Transportation | seattle.gov",
+      "content": "# “Missing Link” Bike Route Study on NW Market St - Leary Ave NW - 17th Ave NW\n## Background\nLeft: photo at NW Market St and 22nd Ave NW. Right: Rendering showing potential improvements at NW Market St and 22nd Ave NW.\n\nThe existing conditions at NW Market St and 22nd Ave NW are shown on the left. Potential project improvements at NW Market St and 22nd Ave NW are shown in the rendering on the right.\n\nCouncilmember Dan Strauss and the previous mayoral administration requested that SDOT study this route as an option for connecting the Burke-Gilman Missing Link with an all ages and abilities bicycle facility through Ballard along NW Market St, Leary Ave NW, and 17th Ave NW. You can read more details on the original request from Councilmember Dan Strauss’s blog, which can be found here. [...] \n## Project Elements\n### NW Market St Improvements\n- The 10’ multi-use trail standard across this design.\n- No changes to the north side of NW Market Street proposed with this project.\n- An 8’ sidewalk on the south side of the street.\n- Redesigned eastbound bus stop for Route 40/44 with 10 ft wide pedestrian loading area. A 5’ planting strip where additional street trees will be planted, separating the multi-use trail from the vehicular travel lane.\n- Retain existing space for 6’ minimum street cafes on both sides of the street.\n- This project area now includes the Market Street AAC Paving project between 24th Ave NW and Leary Ave\n- NW as part of the “Missing Link” project to minimize neighborhood construction impacts.  \n  - We’ll also be upgrading the 100-year-old water main between 24th Ave NW and 22nd Ave NW as part of this work. [...] \n## Public Engagement\nAt the 10% design milestone, we held an early design public meeting, tabled at the Ballard Farmers Market as well as on the corner of Market and 24th Ave NW, and completed a community survey that had over 1700 respondents. When we reached 30% design, we tabled at the intersection of NW 20th Ave and Leary Ave NW and again at Bergen Place, and completed another community survey that had over 200 respondents.\n\nAdditionally, at both 10% and 30% design, the outreach team has met individually with business and property owners along the route, and conducted multiple sessions of door-to-door flyering along the route. We also mailed project information postcards to all 3,625 adjacent property owners of record along the route at 10% design.",
+      "score": 0.4634139,
+      "raw_content": null,
+      "id": "177378-00"
+    },
+    {
+      "url": "https://www.seattle.gov/transportation/projects-and-programs/programs/maintenance-and-paving/current-paving-projects/15th-ave-wnw-and-ballard-bridge-paving-project",
+      "title": "15th Ave W/NW & Ballard Bridge Paving & Safety Project - Transportation | seattle.gov",
+      "content": "# 15th Ave W/NW & Ballard Bridge Paving & Safety Project\n## Safety Enhancements North of the Ballard Bridge\nThis diagram illustrates the enhancements along 15th Ave NW from NW Market St to NW 50th St (click map to enlarge). For additional details, scroll down to see the project renderings.\n\n### Project Renderings\n\nNW 51st St and 15th Ave NW: New crosswalks with protective median and signal, improving access to buses and connecting the neighborhood (click image to enlarge).  \n\nRendering illustrates new crosswalks and pedestrian signals at NW 51rd St and 15th Ave NW. It also shows a new landscaped median dividing northbound and southbound traffic with cut-throughs so that people can walk and bike across.\n\nNW 53rd St and 15th Ave NW: Maintain signalized crossing and add landscaped median from NW 54 to NW 51st St (click image to enlarge). [...] \n## Q&A\nThus, we are making improvements in the project area to reduce driving speeds, increase pedestrian visibility, and make it safer for people to walk, roll, and bike across and along this busy street.\n\nAdditionally, the Sound Transit Board announced the preferred alternative for the Ballard Light station is on 15th Ave NW and NW Market St with light rail service scheduled to begin in 2039. These additional improvements will help accommodate the increased number of people who will be walking, rolling, and biking to the new Ballard station. Sound Transit’s Environmental Impact Study estimates that they expect 17,300 daily ridership for the Ballard Station. [...] In March 2023, the Sound Transit Board announced the preferred alternative for the Ballard Light Rail station is on 15th Ave NW and NW Market St with light rail service scheduled to begin in 2039. Even when we’re attending Sound Transit led events, we are listening to our community, and we heard the need for better pedestrian crossings on 15th Ave NW.    \n   \nSound Transit’s Environmental Impact Study estimates that there will 17,300 daily boardings at the Ballard Station. With the new enhancements included in the 15th Ave W/NW and Ballard Bridge Paving and Safety Project, we will help to accommodate the increased number of people who will be walking, rolling, and biking to the new Ballard station.",
+      "score": 0.3500242621340695,
+      "raw_content": null,
+      "id": "7b1ec2-04"
+    },
+    {
+      "url": "https://www.seattle.gov/transportation/projects-and-programs/programs/maintenance-and-paving/current-paving-projects/nw-market-st",
+      "title": "NW Market St Paving Project - Transportation | seattle.gov",
+      "content": "# NW Market St Paving Project\n## Overview\nNW Market St is an east-west arterial and considered a major truck street in Seattle's freight network. This 4-lane street is a critical piece of Seattle's arterial network. It is failing and needs repair. We will be doing a full concrete reconstruction to maintain access and support continued growth in the area, including multiple frequent transit routes and freight. This work also contributes to our levy goal to pave up to 180 lane-miles of arterial streets by 2024.\n\nThe scope of this project includes:\n* Full concrete reconstruction of NW Market St between 24th Ave NW and 15th Ave NW (excluding intersections at 24th Ave NW and 15th Ave NW)\n* Curb ramp upgrades and replacements\n* Sidewalk repair\n* Tree pit expansion\n* Water main upgrades\n* Stormwater drainage improvements [...] \n## NW Market St Outreach\n| Date | Event |\n| --- | --- |\n| December 3, 2019 | Open house drop-in sesssion |\n| November, 2019 | Project Mailer |\n| August 7, 2019 | Ballard Merchants Group Meeting |\n| July 10 -12, 2019 | Business Survey |\n| June 29, 2019 | Project Mailer | [...] \n## Design Phase\n#### 90% Design\n* 90% Open house summary (Dec. 2019)\n* 90% Project mailer (August 2019)\n* 90% Channelization maps (Dec. 2019)\n* 90% Open house display boards (Dec. 2019)\n* 90% Open house poster (Dec. 2019)\n30% Design\n* 30% Channelization map (November 2019)\n* 30% Project fact sheet (June 2019)\n* 30% Pavement map (June 2019)\n* 30% Plan (June 2019)\n* 30% Project mailer (June 29)",
+      "score": 0.37040370726285404,
+      "raw_content": null,
+      "id": "a0bfcc-01"
+    },
+    {
+      "url": "https://www.theurbanist.org/requests-for-repaving-reprieve-on-ballards-market-street",
+      "title": "Requests for Repaving Reprieve on Ballard's Market Street",
+      "content": "The repaving project is actually a complete rebuilding of the road surface between 15th Avenue and 24th Avenue and sidewalk improvements for",
+      "score": 0.31293261206790673,
+      "raw_content": null,
+      "id": "7c2601-07"
+    },
+    {
+      "url": "https://www.seattle.gov/dpd/luib/SDCI132_PublicNoticesSummary.pdf",
+      "title": "Seattle Services Portal - Public Notices Summary",
+      "content": "Notices published on October 01, 2026 Seattle Department of Construction and Inspections Seattle Services Portal - Public Notices Summary Announcements of Land Use Applications, Decisions, Hearings, and Appeals seattle.gov/construction-and-inspections Notices of Applications Area Action Address Project No Downtown / Central Application for project 3044144-LU 912 E SHELBY ST 3044144-LU Magnolia / Queen Anne Application for project 3043725-LU 2627 25TH AVE W 3043725-LU Magnolia / Queen Anne Application for project 3044025-LU 1220 WESTLAKE AVE N 3044025-LU North / Northwest Application for project 3043825-LU 3046 NW 64TH ST 3043825-LU North / Northwest Application for project 3044424-LU 7001 SEAVIEW AVE NW 3044424-LU North / Northwest Application for project 3044533-LU 1740 NW MARKET ST [...] Comments may be submitted through: 10/30/2026 Page 3 of 10 Application for project 3043825-LU (Click for complete notice information) Address: 3046 NW 64TH ST Project: 3043825-LU Area: North / Northwest Notice Date: 10/1/2026 Project Description Land Use Application to subdivide one development site into four unit lots. The construction of residential units is under Project #7125875-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. [...] Comments may be submitted through: 10/14/2026 Application for project 3044424-LU (Click for complete notice information) Address: 7001 SEAVIEW AVE NW Project: 3044424-LU Area: North / Northwest Notice Date: 10/1/2026 Project Description Shoreline Substantial Development application to allow installation of an electrical vehicle charger and associated infrastructure for Port of Seattle Waterfront Fleet assets (Shilshole Bay Marina).\nComments may be submitted through: 10/30/2026 Application for project 3044533-LU (Click for complete notice information) Address: 1740 NW MARKET ST Project: 3044533-LU Area: North / Northwest Notice Date: 10/1/2026 Project Description Land Use Application to allow modification to the Mandatory Housing Affordability (MHA) payment.",
+      "score": 0.2973447078525953,
+      "raw_content": null,
+      "id": "fedc90-04"
+    },
+    {
+      "url": "https://www.seattle.gov/construction-and-inspections/about-us/who-we-are/land-use",
+      "title": "Land Use - Construction and Inspections | seattle.gov",
+      "content": "# Land Use\n## What We Do\nWe issue public notice to increase awareness of land use and development proposals, master use permit applications and decision, and public meetings and hearings. Certain types of master use permit applications require public notice. Based on the application type, we post the public notice in SDCI's Land Use Information Bulletin, mail it to property owners, and post it at the site. For more information on noticing requirements and to see current notices, read:\n- Noticing Requirements (SMC Section 23.76.012)\n- Land Use Information Bulletin\nWe provide opportunities for public comment on land use and development proposals requiring a master use permit. For more information on how to effectively comment on a project, visit our Comment on a Project webpage.",
+      "score": 0.3875744,
+      "raw_content": null,
+      "id": "c45390-00"
+    },
+    {
+      "url": "https://council.seattle.gov/2026/03/19/district-6-town-hall",
+      "title": "District 6 Town Hall - Seattle City Council Blog",
+      "content": "Title: District 6 Town Hall - Seattle City Council Blog\nSeattle City Council Blog Seattle City Council Blog. ## District 6 Town Hall. March 19, 2026March 19, 2026By City Council Staff. Councilmember Dan Strauss will be hosting his next town hall on **Wednesday, March 25 at 6:30 p.m.** at the Ballard Community Center. Community members can register and pre-submit questions by filling out this form. It’s a great opportunity to have a conversation about the issues our city faces.",
+      "score": 0.19293271525582564,
+      "raw_content": null,
+      "id": "8ff218-03"
+    },
+    {
+      "url": "https://council.seattle.gov/2026/07/10/public-hearing-for-2026-seattle-transit-measure-to-be-held-monday-july-13",
+      "title": "Public hearing for 2026 Seattle Transit Measure to be held Monday, July 13 - Seattle City Council Blog",
+      "content": "On June 3, Mayor Katie B. Wilson announced her STM renewal proposal, which the City Council is now considering. The 2026 measure, if approved by voters, will replace the expiring 2020 package – set to expire in April 2027. Mayor Wilson’s proposal is for a 0.30% sales tax over 10 years. Following the public hearing, the select committee is expected to vote on proposed amendments next Thursday, July 16. [...] \n\n# Public Hearing information\n- WHO: Select Committee on the Seattle Transportation Benefit District\n- WHAT: Public Hearing on 2026 STM renewal\n- WHEN: Monday, July 13, two sessions:\n  - 9:30 a.m. for remote public comment: Registration for remote public comment will be open from 8:30 a.m. – 10:30 a.m.\n  - 5 p.m. for in-person public comment: In-person public commenters can sign up outside of Council Chamber starting at 4:30 p.m. The public hearing will conclude after everyone has had a chance to speak.\n- WHERE: Council Chamber, City Hall, 600 4th Avenue, Seattle, WA 98104 [...] \nMore information can be found on the agenda for the July 13 Seattle Transportation Benefit District Public Hearing, including a list of 23 proposed STM amendments. Additional information can be found on the City Council’s Seattle Transit Measure Renewal webpage.\n\nThose unable to attend this public hearing in-person can watch a livestream online via the Seattle Channel.\n\n\\# # #",
+      "score": 0.1838543955043162,
+      "raw_content": null,
+      "id": "1801ec-04"
+    }
+  ]
+}
