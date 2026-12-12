@@ -36,6 +36,10 @@ git add frontend/src/data/snapshot.json && git commit -m "Refresh snapshot" && g
      Do **not** add `ANTHROPIC_API_KEY` or `TAVILY_API_KEY` unless you want Claude-written drafts (see step 5).
 4. Click **Deploy**. About 1 minute later you get `https://<project>.vercel.app`.
 
+**If the build ends with `No Output Directory named "public" found`:** the project's Framework Preset is "Other".
+`frontend/vercel.json` sets `"framework": "nextjs"`. Also, in **Settings → Build and Deployment**, set Framework Preset
+to **Next.js** and turn off any Output Directory override, then redeploy.
+
 ## 3. Check the live site
 
 - The page opens on Ballard's cards.
