@@ -3,6 +3,7 @@
     python -m backend.ingest                 # SDCI permits + SDCI bulletin + council agendas
     python -m backend.ingest --only sdci     # just SDCI
     python -m backend.ingest --gis           # also re-download the City GIS layers
+    python -m backend.ingest --warm ballard  # also pre-generate the Claude brief (~35 s each) so /api/brief is instant
 
 Schedule (the SDCI bulletin is published ~Mon/Thu; Open Data updates daily):
     0 7,15 * * *  cd /path/to/repo && .venv/bin/python -m backend.ingest
@@ -49,16 +50,35 @@ async def run_all(only=None) -> dict:
     return results
 
 
+async def warm(neighborhood_ids) -> dict:
+    """Generate and cache the live brief for each neighborhood (served for CACHE_TTL_SECONDS)."""
+    from backend.models import BriefRequest
+    from backend.routes.api import _live_brief
+    out = {}
+    for nid in neighborhood_ids:
+        t0 = time.perf_counter()
+        try:
+            b = await _live_brief(BriefRequest(neighborhood=nid, refresh=True))
+            out[f"brief.{nid}"] = {"cards": len(b.cards), "seconds": round(time.perf_counter() - t0, 1)}
+        except Exception as exc:  # keep warming the others
+            out[f"brief.{nid}"] = {"error": str(exc)}
+    return out
+
+
 def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="*", choices=list(JOBS))
     ap.add_argument("--gis", action="store_true", help="re-download City GIS layers first")
+    ap.add_argument("--warm", nargs="*", metavar="NEIGHBORHOOD", help="pre-generate Claude briefs (e.g. ballard)")
     args = ap.parse_args()
     if args.gis:
         asyncio.run(refresh_gis())
     for k, v in asyncio.run(run_all(args.only)).items():
         print(f"{k:<28} {v}")
+    if args.warm:
+        for k, v in asyncio.run(warm(args.warm)).items():
+            print(f"{k:<28} {v}")
 
 
 if __name__ == "__main__":

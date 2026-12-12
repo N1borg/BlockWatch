@@ -59,6 +59,7 @@ uv run uvicorn main:app --reload --port 8000
 # or from the repo root with pip:  pip install -r backend/requirements.txt && uvicorn backend.main:app --reload
 ```
 Refresh official data (SDCI permits + bulletin, council agendas): `python -m backend.ingest` (schedule it, e.g. `0 7,15 * * *`).
+Before the demo, pre-generate the live Claude brief: `python -m backend.ingest --warm ballard` (~35 s once, then ~0.1 s per request).
 Offline tests: `PYTHONPATH=. pytest -q backend/tests`.
 
 ## Team

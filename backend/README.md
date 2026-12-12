@@ -17,7 +17,8 @@ Claude (claude-opus-5-5, structured output, server-side refusal fallbacks)
    system prompt = ai/prompts/extract_brief.md (Danny, verbatim); message header as in ai/test_prompts.mjs
    + neighborhood context, interests, source tiers → cards with inline Spanish (es) + glossary
    ▼
-Grounding: source URL must be an input · deadline must appear in that source (else "")
+Grounding: source URL must be an input · deadline must appear in that source (else ""; a date written in
+           words in how_to_act, e.g. "by Feb. 9, 2027", is used if the cited source states it)
            · project number must be official/in the source (else "")
            · council member + email from the project's GIS district (else the neighborhood's), never from Claude
 ```
@@ -34,6 +35,7 @@ pip install -r backend/requirements.txt && uvicorn backend.main:app --reload
 | Env | Effect |
 |---|---|
 | `USE_CACHED_DEMO=true` | serve `data/ballard_demo.json`, no network calls |
+| `CLAUDE_EFFORT` | brief call effort (default `medium`; `low` is ~10% faster) |
 | `CLAUDE_MODEL` | backend model (default `claude-opus-5-5`); `ANTHROPIC_MODEL` is only for the frontend's direct fallback |
 | `SOCRATA_APP_TOKEN` | free data.seattle.gov token; raises Open Data rate limits |
 | `LEGISTAR_TOKEN` | enables the Legistar Web API (anonymous access returns 403) |
@@ -46,6 +48,8 @@ python -m backend.ingest            # SDCI permits + bulletin + council agendas
 python -m backend.ingest --gis      # also re-download City GIS layers
 # cron: 0 7,15 * * *  cd /path/to/repo && .venv/bin/python -m backend.ingest
 ```
+**Before a demo:** `python -m backend.ingest --warm ballard` pre-generates the Claude brief (~35 s for 4 bilingual cards). `/api/brief` then answers in ~0.1 s for `CACHE_TTL_SECONDS` (6 h). `use_cache:false` (what the frontend sends) means "live, not the demo file" and still uses a fresh cached live brief; send `refresh:true` to force a new Claude call.
+
 The bulletin only keeps its latest edition online, so run ingest at least twice a week; notices accumulate in `backend/cache/store/sdci_notices.json`.
 
 Normalized record (`services/records.py`): `project_no, title, type, address, area, council_district, notice_date, comment_deadline, description, source_url, source_tier, raw_text` plus `appeal_deadline, meeting_date, status, lat, lon, atlas_area, neighborhood_ids, located_by, routine`.

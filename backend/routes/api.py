@@ -70,8 +70,8 @@ def _with_meta(b: Brief, req: BriefRequest, mode: str) -> BriefResponse:
 
 @router.post("/brief", response_model=BriefResponse)
 async def brief(req: BriefRequest):
-    if req.use_cache is False:
-        req.refresh = True
+    # Frontend sends use_cache=false to mean "live data, not the saved demo"; a fresh cached live brief
+    # (CACHE_TTL_SECONDS) still counts as live. Send refresh=true to force a new Claude call (~35 s).
     if config.USE_CACHED_DEMO:
         return _with_meta(fallback.demo_brief(), req, "cached")
     try:

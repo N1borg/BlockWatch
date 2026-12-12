@@ -8,7 +8,7 @@ from typing import Dict, List, Optional, Type, TypeVar
 import anthropic
 from pydantic import BaseModel
 
-from backend.config import ANTHROPIC_API_KEY, CLAUDE_MODEL, MAX_CARDS, PROMPTS_DIR, ROOT
+from backend.config import ANTHROPIC_API_KEY, CLAUDE_EFFORT, CLAUDE_MODEL, MAX_CARDS, PROMPTS_DIR, ROOT
 from backend.models import (CATEGORIES, INTERESTS, NO_DEADLINE, NO_PROJECT, Brief, Card, ClaudeBrief, ClaudeDraft,
                             Draft, GlossaryEntry)
 from backend.services.dates import find_dates
@@ -122,6 +122,9 @@ def _to_contract(brief: ClaudeBrief, loc: Location, results: List[Dict]) -> Brie
             log.info("dropping ungrounded card %s", c.id)
             continue
         deadline = c.deadline if c.deadline and _ISO.match(c.deadline) and any(c.deadline in dates[s.url] for s in sources) else None
+        if not c.deadline:  # prompt copies only literal YYYY-MM-DD; recover "by Feb. 9, 2027" if a cited source states it
+            stated = [d for d in find_dates(c.how_to_act) if any(d in dates[s.url] for s in sources)]
+            deadline = min(stated) if stated else None
         if c.deadline and not deadline:
             log.info("card %s: deadline %s not in its sources", c.id, c.deadline)
         pn = (c.project_number or "").strip()
@@ -168,7 +171,7 @@ async def build_cards(loc: Location, results: List[Dict], interests: Optional[Li
                       today: Optional[date] = None) -> Brief:
     """System prompt: ai/prompts/extract_brief.md (Danny). Structured output + _to_contract enforce grounding."""
     user = _brief_message(loc, results, interests, today or date.today())
-    brief = await _parse(_prompt("extract_brief"), user, ClaudeBrief, effort="medium", max_tokens=20000)
+    brief = await _parse(_prompt("extract_brief"), user, ClaudeBrief, effort=CLAUDE_EFFORT, max_tokens=20000)
     return _to_contract(brief, loc, results)
 
 
