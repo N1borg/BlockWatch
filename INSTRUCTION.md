@@ -153,3 +153,11 @@ If live search or the API fails on stage, flip one env flag (`USE_CACHED_DEMO=tr
 - [ ] `dev` branch and PR flow (Hour 1 work was merged straight to `main`)
 
 Next steps: [docs/next-steps.md](docs/next-steps.md).
+
+**2026-12-12, Hour 2 (backend)**
+- [x] Neighborhood picker backend (`GET /api/neighborhoods`, 25 profiles; Ballard verified)
+- [x] Official SDCI data (Open Data permits + Public Notices bulletin with comment/appeal deadlines) feeds Claude alongside Tavily
+- [x] Freshness, locality and deadline-grounding filters; offline tests in `backend/tests`
+- [x] Real Ballard inputs in `data/ballard_tavily_raw.json`, e.g. 1447 NW 65th St (3036782-LU), appeals due 2026-12-21; 6400 8th Ave NW contract rezone (3044422-LU)
+- [ ] Frontend dropdown → `/api/neighborhoods` (Person A)
+- [ ] First live Claude run (needs `ANTHROPIC_API_KEY`)

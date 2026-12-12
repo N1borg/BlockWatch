@@ -19,7 +19,7 @@ from datetime import date
 from tavily import AsyncTavilyClient
 
 from backend.config import DATA_DIR, TAVILY_API_KEY
-from backend.services import geo, neighborhoods, search
+from backend.services import geo, neighborhoods, sdci, search
 
 COMMENT_RE = re.compile(r"(public comment|comments? (may|can) be|submit (a |your )?comment|comment period|PRC@seattle\.gov|written comments)", re.I)
 
@@ -43,8 +43,17 @@ async def main(arg: str):
     address = arg
     client = AsyncTavilyClient(api_key=TAVILY_API_KEY)
 
+    async def timed_sdci():
+        t = time.perf_counter()
+        try:
+            return await sdci.for_neighborhood(loc), None, round(time.perf_counter() - t, 2)
+        except Exception as exc:
+            return [], f"{type(exc).__name__}: {exc}", round(time.perf_counter() - t, 2)
+
     t0 = time.perf_counter()
+    sdci_task = asyncio.ensure_future(timed_sdci())
     searches = await asyncio.gather(*(timed_search(client, q) for q in search._queries(loc)))
+    official, sdci_err, sdci_secs = await sdci_task
     search_wall = round(time.perf_counter() - t0, 2)
 
     # Same de-dup/truncation the backend applies -> exactly what Claude would see.
@@ -57,9 +66,13 @@ async def main(arg: str):
                             "published_date": r.get("published_date"),
                             "content": (r.get("content") or "")[:search.CONTENT_CHARS], "score": r.get("score", 0)})
     raw_count = len(results)
-    results = search.localize(loc, results)
+    all_web = results
+    results = official + search.localize(loc, results)
+    dropped = [{"url": r["url"], "title": r["title"], "category": r["category"], "reason": r.get("drop_reason"),
+                "dates_found": r.get("dates_found"), "local_mentions": r.get("local_mentions")}
+               for r in all_web if r.get("drop_reason")]
 
-    city_urls = [r["url"] for r in results if "seattle.gov" in r["url"]][:5]
+    city_urls = [r["url"] for r in results if "seattle.gov" in r["url"] and not r["category"].startswith("sdci")][:5]
     t1 = time.perf_counter()
     try:
         extract_res = await client.extract(city_urls, extract_depth="basic", format="text") if city_urls else None
@@ -76,10 +89,12 @@ async def main(arg: str):
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "address": address,
         "location": loc.dict(),
-        "timing_seconds": {"searches_parallel_wall": search_wall,
+        "timing_seconds": {"searches_parallel_wall": search_wall, "sdci_official_data": sdci_secs,
                            "per_search": {s["label"]: s["seconds"] for s in searches},
                            "extract": extract_secs},
         "searches": searches,
+        "sdci_official": {"error": sdci_err, "count": len(official)},
+        "web_results_dropped": dropped,
         "extract": {"urls": city_urls, "error": extract_err, "response": extract_res,
                     "how_to_comment_snippets": comment_hits},
         "claude_input": {
@@ -93,8 +108,9 @@ async def main(arg: str):
     }
     path = DATA_DIR / "ballard_tavily_raw.json"
     path.write_text(json.dumps(out, indent=2, ensure_ascii=False))
-    print(f"Wrote {path}: {len(flat)} raw results, {raw_count} after de-dup, {len(results)} local")
-    print(f"Search wall time {search_wall}s (per search: {out['timing_seconds']['per_search']}); extract {extract_secs}s")
+    print(f"Wrote {path}: SDCI official {len(official)} | web {len(flat)} raw, {raw_count} de-duped, {raw_count - len(dropped)} kept "
+          f"(dropped: {dict(__import__('collections').Counter(d['reason'] for d in dropped))})")
+    print(f"SDCI data {sdci_secs}s; total wall time {search_wall}s (per search: {out['timing_seconds']['per_search']}); extract {extract_secs}s")
     print(f"Pages with how-to-comment text: {sum(1 for v in comment_hits.values() if v)}/{len(comment_hits)}")
 
 

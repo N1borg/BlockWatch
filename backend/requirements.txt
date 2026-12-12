@@ -4,3 +4,4 @@ anthropic>=0.125.0
 tavily-python>=0.8.5
 python-dotenv>=1.0
 pydantic>=2.6
+pypdf>=4

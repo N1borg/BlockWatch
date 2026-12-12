@@ -13,6 +13,18 @@ def _all() -> Dict[str, Dict]:
     return {n["id"]: n for n in json.loads(_PATH.read_text())["neighborhoods"]}
 
 
+def all_profiles() -> List[Dict]:
+    return list(_all().values())
+
+
+@lru_cache(maxsize=None)
+def _name_terms(nid: str) -> tuple:
+    n = _all()[nid]
+    names = [n["name"].split(" (")[0]] + n["sub_neighborhoods"]
+    names += [p.strip() for p in re.split(r"&|,", n["name"].split(" (")[0]) if p.strip()]
+    return tuple(sorted({t for t in names if len(t) > 3}, key=len, reverse=True))
+
+
 def list_public() -> List[Dict]:
     """What the frontend dropdown needs."""
     return [{"id": n["id"], "name": n["name"], "district": n["district"],
@@ -32,6 +44,7 @@ def terms(n: Dict) -> List[str]:
 
 def _norm(s: str) -> str:
     s = s.lower()
+    s = re.sub(r"(\d+) (th|st|nd|rd)\b", r"\1\2", s)
     s = re.sub(r"\b(avenue)\b", "ave", s)
     s = re.sub(r"\b(street)\b", "st", s)
     s = re.sub(r"\b(northwest)\b", "nw", s)
@@ -40,10 +53,11 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s)
 
 
-def mentions(n: Dict, text: str) -> List[str]:
+def mentions(n: Dict, text: str, names_only: bool = False) -> List[str]:
     """Which of the neighborhood's terms appear in a piece of text."""
     t = _norm(text)
-    return [term for term in terms(n) if re.search(rf"(?<![\w]){re.escape(_norm(term))}(?![\w])", t)]
+    vocab = _name_terms(n["id"]) if names_only else terms(n)
+    return [term for term in vocab if re.search(rf"(?<![\w]){re.escape(_norm(term))}(?![\w])", t)]
 
 
 def match_address(address: str) -> Optional[Dict]:

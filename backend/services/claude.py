@@ -10,6 +10,7 @@ from pydantic import BaseModel
 
 from backend.config import ANTHROPIC_API_KEY, CLAUDE_MODEL, MAX_CARDS, PROMPTS_DIR
 from backend.models import Brief, Card, Draft, GlossaryEntry
+from backend.services.dates import find_dates
 from backend.services.geo import Location
 
 log = logging.getLogger("blockwatch.claude")
@@ -78,15 +79,26 @@ async def _parse(system: str, user: str, output: Type[T], effort: str = "medium"
 _ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
-def _clean_cards(brief: Brief, loc: Location, allowed_urls: set) -> Brief:
-    """Enforce grounding: only real source URLs, valid dates, correct council member."""
+def _dates_by_url(results: List[Dict]) -> Dict[str, set]:
+    out: Dict[str, set] = {}
+    for r in results:
+        ds = set(r.get("dates_found") or []) | set(find_dates(f"{r.get('published_date') or ''} {r.get('content', '')}"))
+        ds |= {r.get(k) for k in ("comment_deadline", "appeal_deadline", "meeting_date") if r.get(k)}
+        out[r["url"]] = ds
+    return out
+
+
+def _clean_cards(brief: Brief, loc: Location, results: List[Dict]) -> Brief:
+    """Enforce grounding: real source URLs, deadlines that appear in those sources, correct council member."""
+    dates = _dates_by_url(results)
     cards: List[Card] = []
     for c in brief.cards:
-        c.sources = [s for s in c.sources if s.url in allowed_urls]
+        c.sources = [s for s in c.sources if s.url in dates]
         if not c.sources:
             log.info("dropping ungrounded card %s", c.id)
             continue
-        if c.deadline and not _ISO.match(c.deadline):
+        if c.deadline and (not _ISO.match(c.deadline) or not any(c.deadline in dates[s.url] for s in c.sources)):
+            log.info("card %s: deadline %s not found in its sources -> null", c.id, c.deadline)
             c.deadline = None
         c.council_member = loc.council_member
         cards.append(c)
@@ -107,7 +119,7 @@ async def build_cards(loc: Location, results: List[Dict], language: str = "en", 
     }
     user = "Build this resident's BlockWatch brief from these search results.\n\n" + json.dumps(payload, ensure_ascii=False, indent=1)
     brief = await _parse(system, user, Brief, effort="medium")
-    return _clean_cards(brief, loc, {r["url"] for r in results})
+    return _clean_cards(brief, loc, results)
 
 
 # ---- 2. Comment drafting ------------------------------------------------------

@@ -2,7 +2,14 @@
 
 Goal (from `INSTRUCTION.md`): **a Ballard address yields 4 grounded cards. One click drafts a comment to the right council member that cites the project number. The brief and comment switch to Spanish. The demo runs twice in under 2 minutes with no live-network dependency.** Everything below is ordered by how much it moves that goal.
 
+## Done since the first version
+- Neighborhood picker backend: 25 profiles, `GET /api/neighborhoods`, profile-driven queries.
+- Official SDCI data replaces web search for permits: Open Data permits + bulletin deadlines (fixes "only generic SDCI pages" and "no dates").
+- Freshness filter, stricter local filter (menus, citywide plans, listing pages), deadline grounding.
+- Council D5 corrected to Nilu Jenks (sworn in 2026-12-01).
+
 ## P0: before demo freeze (Hours 2–3)
+0. **Frontend:** swap the address box for a dropdown fed by `GET /api/neighborhoods`, and send `{neighborhood: id}` to `/api/brief`.
 
 1. **Run the live pipeline once with real keys** (B + D)
    - Put `TAVILY_API_KEY` and `ANTHROPIC_API_KEY` in `.env`, then run `python -m backend.scripts.build_demo_fixture "<NW Market St address>"`.
@@ -22,7 +29,8 @@ Goal (from `INSTRUCTION.md`): **a Ballard address yields 4 grounded cards. One c
 
 ## P1: right after the hackathon
 
-7. **Real permit data instead of search snippets.** Query Seattle Open Data (SDCI building and land-use permits, Socrata API) by distance from the geocoded address to get exact project numbers, addresses and comment-period dates. Use Tavily `extract` on the matching notice pages, and Claude for the plain-language layer. This fixes the weakest link: deadlines found in snippets.
+7. ~~Real permit data~~ (done via Open Data + SDCI bulletin). Remaining: bulletins are only kept from the day we start fetching; run the fetch on a schedule (twice a week) so 14-day comment windows are never missed.
+   *Original note:* **Real permit data instead of search snippets.** Query Seattle Open Data (SDCI building and land-use permits, Socrata API) by distance from the geocoded address to get exact project numbers, addresses and comment-period dates. Use Tavily `extract` on the matching notice pages, and Claude for the plain-language layer. This fixes the weakest link: deadlines found in snippets.
 8. **Real geocoding.** Replace the keyword/zip lookup with the City of Seattle geocoder plus the council-district GIS layer, so addresses on a district border are assigned correctly.
 9. **Glossary UI.** Wire "Explain like I'm new here" to `/api/glossary`, which already exists and caches each term for 30 days.
 10. **Tests + CI.** Add pytest for `geo.resolve`, `_clean_cards` grounding, the fallbacks and the route contracts (the mocked-Claude harness pattern is already proven). Add `next build` + lint for the frontend, run both on PRs into `dev`.
