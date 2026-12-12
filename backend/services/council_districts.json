@@ -1,0 +1,28 @@
+{
+  "_note": "Seattle City Council district members. VERIFY names before demo day (council membership changes after elections/appointments).",
+  "districts": {
+    "1": {"member": "Rob Saka", "email": "rob.saka@seattle.gov"},
+    "2": {"member": "Mark Solomon", "email": "mark.solomon@seattle.gov"},
+    "3": {"member": "Joy Hollingsworth", "email": "joy.hollingsworth@seattle.gov"},
+    "4": {"member": "Maritza Rivera", "email": "maritza.rivera@seattle.gov"},
+    "5": {"member": "Cathy Moore", "email": "cathy.moore@seattle.gov"},
+    "6": {"member": "Dan Strauss", "email": "dan.strauss@seattle.gov"},
+    "7": {"member": "Bob Kettle", "email": "bob.kettle@seattle.gov"}
+  },
+  "neighborhoods": {
+    "ballard": "6", "fremont": "6", "phinney ridge": "6", "greenwood": "6", "crown hill": "6", "green lake": "6", "wallingford": "4",
+    "university district": "4", "u district": "4", "ravenna": "4", "laurelhurst": "4", "wedgwood": "4", "eastlake": "4",
+    "lake city": "5", "northgate": "5", "bitter lake": "5", "maple leaf": "5", "broadview": "5",
+    "capitol hill": "3", "central district": "3", "madison park": "3", "montlake": "3", "madrona": "3", "leschi": "3",
+    "queen anne": "7", "magnolia": "7", "downtown": "7", "belltown": "7", "south lake union": "7", "pioneer square": "7",
+    "beacon hill": "2", "columbia city": "2", "rainier beach": "2", "chinatown-international district": "2", "international district": "2", "georgetown": "2", "mount baker": "2",
+    "west seattle": "1", "alki": "1", "delridge": "1", "south park": "1", "admiral": "1", "fauntleroy": "1"
+  },
+  "zips": {
+    "98107": ["Ballard", "6"], "98117": ["Ballard", "6"], "98103": ["Fremont", "6"], "98133": ["Bitter Lake", "5"], "98125": ["Lake City", "5"],
+    "98115": ["Ravenna", "4"], "98105": ["University District", "4"], "98102": ["Capitol Hill", "3"], "98112": ["Capitol Hill", "3"], "98122": ["Central District", "3"],
+    "98109": ["Queen Anne", "7"], "98119": ["Queen Anne", "7"], "98199": ["Magnolia", "7"], "98101": ["Downtown", "7"], "98121": ["Belltown", "7"], "98104": ["Pioneer Square", "7"],
+    "98144": ["Mount Baker", "2"], "98118": ["Columbia City", "2"], "98108": ["Beacon Hill", "2"], "98134": ["SoDo", "2"],
+    "98116": ["West Seattle", "1"], "98126": ["Delridge", "1"], "98136": ["Fauntleroy", "1"], "98106": ["Delridge", "1"]
+  }
+}

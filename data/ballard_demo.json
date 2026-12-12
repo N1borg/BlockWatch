@@ -1,0 +1,50 @@
+{
+  "_note": "PLACEHOLDER fixture matching the demo script. Replace with real cached output: python -m backend.scripts.build_demo_fixture",
+  "neighborhood": "Ballard",
+  "cards": [
+    {
+      "id": "proj-nw-market-6story",
+      "title": "Proposed 6-story building on NW Market St",
+      "whats_happening": "A developer has applied to build a 6-story mixed-use building with apartments over ground-floor retail on NW Market St.",
+      "why_it_matters": "It would add housing and shops a few blocks from you, with construction noise, lane closures and changes to street parking.",
+      "deadline": "2026-12-19",
+      "how_to_act": "Submit a public comment to SDCI before Dec 19",
+      "council_member": "District 6 — Dan Strauss",
+      "project_number": "3035xxx",
+      "sources": [{"title": "SDCI land use notices", "url": "https://www.seattle.gov/sdci/permits/notices-and-decisions"}]
+    },
+    {
+      "id": "sdot-15th-ave-nw-repaving",
+      "title": "15th Ave NW repaving and bus lane changes",
+      "whats_happening": "SDOT is planning repaving with updated bus and turn lanes along 15th Ave NW.",
+      "why_it_matters": "Expect weekend lane closures and detours; the new lanes change how you turn onto your street.",
+      "deadline": "2027-01-08",
+      "how_to_act": "Take the SDOT project survey",
+      "council_member": "District 6 — Dan Strauss",
+      "project_number": null,
+      "sources": [{"title": "SDOT projects", "url": "https://www.seattle.gov/transportation/projects-and-programs"}]
+    },
+    {
+      "id": "design-review-leary-way",
+      "title": "Design Review meeting for a Leary Way apartment project",
+      "whats_happening": "The Northwest Design Review Board will review the design of a proposed apartment building on Leary Way NW.",
+      "why_it_matters": "This is when neighbors can weigh in on height, setbacks, and what the building looks like from the sidewalk.",
+      "deadline": "2027-01-14",
+      "how_to_act": "Attend the Design Review meeting or send written comments",
+      "council_member": "District 6 — Dan Strauss",
+      "project_number": null,
+      "sources": [{"title": "Seattle Design Review program", "url": "https://www.seattle.gov/sdci/about-us/who-we-are/design-review-program"}]
+    },
+    {
+      "id": "council-comp-plan-zoning",
+      "title": "Council vote on neighborhood zoning changes",
+      "whats_happening": "The City Council is considering zoning updates under the Comprehensive Plan that affect neighborhood centers including Ballard.",
+      "why_it_matters": "Zoning decides how tall and dense new buildings on your block can be for years to come.",
+      "deadline": null,
+      "how_to_act": "Email your council member or sign up for public comment at the next Council meeting",
+      "council_member": "District 6 — Dan Strauss",
+      "project_number": null,
+      "sources": [{"title": "Seattle City Council", "url": "https://www.seattle.gov/council"}]
+    }
+  ]
+}

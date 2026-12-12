@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "blockwatch/card.json",
+  "title": "BlockWatch brief (FROZEN CONTRACT - change only with all-four agreement)",
+  "type": "object",
+  "required": ["neighborhood", "cards"],
+  "properties": {
+    "neighborhood": { "type": "string" },
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "whats_happening", "why_it_matters", "deadline", "how_to_act", "council_member", "project_number", "sources"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "whats_happening": { "type": "string" },
+          "why_it_matters": { "type": "string" },
+          "deadline": { "type": ["string", "null"], "description": "ISO date YYYY-MM-DD, or null if none" },
+          "how_to_act": { "type": "string" },
+          "council_member": { "type": "string" },
+          "project_number": { "type": ["string", "null"] },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["title", "url"],
+              "properties": { "title": { "type": "string" }, "url": { "type": "string" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}
