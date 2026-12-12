@@ -138,3 +138,18 @@ If live search or the API fails on stage, flip one env flag (`USE_CACHED_DEMO=tr
 - [ ] Sources panel lists SDOT / council / news links.
 - [ ] Cached fallback works with `USE_CACHED_DEMO=true`.
 - [ ] Demo runs twice under 2 minutes without a live-network dependency.
+
+---
+
+## 9. Progress log
+
+**2026-12-12, after Hour 1**
+- [x] Contract committed: `ai/schemas/card.json`
+- [x] **A, Frontend:** Next.js MVP on `main` (cards, comment drafting, EN/ES, sources/inspector rail)
+- [x] **B, Backend:** FastAPI + Tavily (5 parallel civic searches, cache) + Claude (cards, drafting, translation, glossary), with grounding checks and offline fallbacks; see `backend/README.md`
+- [x] **C, AI prompts:** first versions in `ai/prompts/` (backend loads them at runtime; edit freely)
+- [~] **D, Demo:** `data/ballard_demo.json` is a **placeholder**. Regenerate it with `python -m backend.scripts.build_demo_fixture` once keys are set, and verify the council members in `backend/services/council_districts.json`
+- [ ] Live end-to-end run with real `TAVILY_API_KEY` / `ANTHROPIC_API_KEY`
+- [ ] `dev` branch and PR flow (Hour 1 work was merged straight to `main`)
+
+Next steps: [docs/next-steps.md](docs/next-steps.md).

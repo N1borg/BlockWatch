@@ -28,11 +28,22 @@ class Brief(BaseModel):
 
 # ---- API requests / responses -------------------------------------------------
 
+class BriefResponse(Brief):
+    """Contract brief + optional metadata the frontend reads (types/brief.ts). Additive only."""
+    address: Optional[str] = None
+    district: Optional[str] = None
+    council_member: Optional[str] = None
+    council_email: Optional[str] = None
+    mode: Optional[str] = None  # "live" | "cached"
+    generated_at: Optional[str] = None
+
+
 class BriefRequest(BaseModel):
     address: str
     neighborhood: Optional[str] = None
     language: str = "en"
     refresh: bool = False
+    use_cache: Optional[bool] = None  # frontend alias: use_cache=false == refresh=true
 
 
 class DraftRequest(BaseModel):
@@ -40,7 +51,9 @@ class DraftRequest(BaseModel):
     address: Optional[str] = None
     neighborhood: Optional[str] = None
     sender_name: Optional[str] = None
-    stance: str = "concerned; ask for the city to address neighbors' concerns"
+    # Free text, or the frontend's enum: "concern" | "support" | "question"
+    stance: str = "concern"
+    tone: Optional[str] = None  # frontend: "neighbor" | "concise" | "detailed"
     language: str = "en"
 
 
@@ -49,6 +62,10 @@ class Draft(BaseModel):
     to_email: str
     subject: str
     body: str
+
+
+class DraftResponse(Draft):
+    to: str  # same as to_email; the frontend reads `to`
 
 
 class TranslateRequest(BaseModel):

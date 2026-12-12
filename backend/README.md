@@ -29,10 +29,24 @@ Refresh the demo fixture with real data: `python -m backend.scripts.build_demo_f
 |---|---|---|---|
 | GET | `/api/health` | – | key/flag status |
 | GET | `/api/locate` | `?address=` | neighborhood, district, council member + email |
-| POST | `/api/brief` | `{address, neighborhood?, language="en", refresh=false}` | `{neighborhood, cards[]}` (contract) |
-| POST | `/api/draft-comment` | `{card, address?, neighborhood?, sender_name?, stance?, language}` | `{to_name, to_email, subject, body}` |
+| POST | `/api/brief` | `{address, neighborhood?, language="en", refresh=false, use_cache?}` | `{neighborhood, cards[]}` (contract) + optional `address, district, council_member, council_email, mode, generated_at` |
+| POST | `/api/draft-comment` (alias `/api/draft`) | `{card, address?, neighborhood?, sender_name?, stance?, tone?, language}` | `{to, to_name, to_email, subject, body}` |
 | POST | `/api/translate` | `{brief, language="es"}` | translated brief (ids, dates, numbers, sources unchanged) |
 | POST | `/api/glossary` | `{term, context?, language}` | `{term, definition, why_it_matters}` |
+
+### Frontend compatibility
+
+The Next.js routes (`frontend/src/app/api/brief` and `frontend/src/app/api/draft`) call this service at `BACKEND_URL`:
+- `use_cache: false` is treated as `refresh: true`.
+- `/api/draft` is an alias of `/api/draft-comment`. It accepts the frontend's `stance` (`concern|support|question`) and `tone` (`neighbor|concise|detailed`) enums and returns `to`.
+- Extra card fields the frontend sends (`category`, `es`, `glossary`, `council_email`) are ignored.
+- **Latency:** a cold live brief (Tavily + Claude) can take longer than the frontend's 15 s timeout. Warm the cache first: run one `/api/brief` call before the demo, or use the build script.
+
+### Grounding rules (enforced in code, not only in the prompt)
+- A card survives only if at least one of its source URLs came back from Tavily.
+- A deadline that isn't `YYYY-MM-DD` becomes `null`.
+- `council_member` and the draft recipient always come from `council_districts.json`, never from Claude.
+- Translation keeps `id`, `deadline`, `project_number`, `council_member` and `sources` byte-identical.
 
 Prompts live in `ai/prompts/*.md` (Person C can edit them without touching code).
 Council members are in `backend/services/council_districts.json` — **verify names before demo day**.
