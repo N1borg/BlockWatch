@@ -3,7 +3,7 @@
     python -m backend.scripts.dump_tavily_raw ballard            # neighborhood id
     python -m backend.scripts.dump_tavily_raw "2205 NW Market St"  # or an address
 
-Writes data/<id>_tavily_raw.json:
+Writes data/<id>_pipeline_raw.json:
   - official:        Tier 1 records (SDCI notices + Open Data permits + council agendas) as Claude sees them
   - searches[]:      each Tavily query, its params, Tavily's full response, seconds
   - web_dropped[]:   web results removed by the filters, with the reason (stale / not local / listing page)
@@ -81,7 +81,7 @@ async def main(arg: str):
             "search_results": results,
         },
     }
-    path = DATA_DIR / f"{loc.neighborhood_id}_tavily_raw.json"
+    path = DATA_DIR / f"{loc.neighborhood_id}_pipeline_raw.json"
     path.write_text(json.dumps(out, indent=2, ensure_ascii=False))
     print(f"Wrote {path}")
     print(f"counts: {out['counts']}  dropped by reason: "

@@ -83,13 +83,6 @@ async def brief(req: BriefRequest):
         raise HTTPException(502, f"Brief unavailable: {exc}")
 
 
-_STANCES = {
-    "concern": "concerned; ask the city to address neighbors' concerns before deciding",
-    "support": "supportive; ask the city to approve it while keeping sidewalks safe and residents informed",
-    "question": "neutral; ask specific clarifying questions and request a public answer",
-}
-_TONES = {"neighbor": "warm and personal", "concise": "very short, under 100 words", "detailed": "detailed and specific"}
-
 
 def _to_response(d: Draft) -> DraftResponse:
     return DraftResponse(**d.model_dump(), to=d.to_email)
@@ -101,11 +94,9 @@ async def draft_comment(req: DraftRequest):
     loc = geo.resolve(req.address or req.neighborhood or "", req.neighborhood)
     if config.USE_CACHED_DEMO:
         return _to_response(fallback.template_draft(req.card, loc, req.sender_name, req.language, req.stance))
-    stance = _STANCES.get(req.stance, req.stance)
-    if req.tone:
-        stance += f"; tone: {_TONES.get(req.tone, req.tone)}"
     try:
-        return _to_response(await claude.draft_comment(req.card, loc, req.sender_name, stance, req.language))
+        return _to_response(await claude.draft_comment(req.card, loc, req.sender_name, req.stance, req.language,
+                                                            tone=req.tone, address=req.address))
     except Exception as exc:
         log.warning("Claude draft failed, using template: %s", exc)
         return _to_response(fallback.template_draft(req.card, loc, req.sender_name, req.language, req.stance))

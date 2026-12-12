@@ -51,8 +51,8 @@ Hackathon-Claude-Seattle/
 ├── ai/
 │   ├── schemas/card.json          # FROZEN shared JSON schema
 │   └── prompts/
-│       ├── cards.md               # card writer (rules from extract_brief.md folded in: 8th grade, es, 10-block impact)
-│       ├── comment.md             # drafter (<160 words, project number in subject + first line, stance + tone)
+│       ├── extract_brief.md       # Danny: brief/card writer, used by the backend (backend/services/claude.py)
+│       ├── draft_comment.md       # Danny: comment drafter (SDCI / agency / council routing), used by the backend
 │       ├── translate.md           # other languages (vi, zh, so, ...) preserving numbers/dates/addresses
 │       └── glossary.md            # "Explain like I'm new here"
 ├── data/
@@ -125,8 +125,11 @@ Required keys (never rename):
 ---
 
 ## 6. Backend integration log (2026-12-12)
-- Merged the frontend MVP's contract with the official-data backend: the backend now returns `ai/schemas/card.json` cards (category, council_email, glossary, es, "Ongoing", "N/A") and serves `data/ballard_demo.json` in cached mode.
-- The previous `backend/routes/brief.py`, `services/{tavily,claude}_service.py` and `district_map.py` were replaced by the modules above; `ai/prompts/{extract_brief,draft_comment}.md` were folded into `cards.md` / `comment.md`.
+- Merged the frontend MVP's contract with the official-data backend: the backend returns `ai/schemas/card.json` cards (category incl. "Other", council_email, glossary, es; `""` for a deadline or project number no source states) and serves `data/ballard_demo.json` in cached mode.
+- Alexey's `backend/routes/brief.py`, `services/tavily_service.py` and `district_map.py` were replaced by the modules above.
+- **Danny's AI layer is the source of truth:** the backend sends `ai/prompts/extract_brief.md` and `draft_comment.md` verbatim as system prompts, with the same message header as `ai/test_prompts.mjs` (Today / Address / Neighborhood / District / Council Member / Council Email / Schema / Tavily Results). The backend adds neighborhood context, resident interests and source tiers to the message, then re-checks in code: sources must be inputs, deadlines and project numbers must appear in a cited source, council member comes from GIS, and a draft's recipient email must be on the card. `backend/services/claude_service.py` is kept for Danny but the API routes use `backend/services/claude.py`.
+- `data/ballard_tavily_raw.json` is Danny's prompt-test fixture (plain Tavily format); the backend's full pipeline dump is `data/ballard_pipeline_raw.json`.
 - **Data fixes:** District 2 = Eddie Lin (verified); district assignments of 5 neighborhoods corrected from the official GIS layer (Crown Hill D5, Green Lake D6, Eastlake D3, Magnolia D6, Georgetown/SoDo D1).
-- **Open item for Person D:** `data/ballard_demo.json` uses three non-official project numbers (`ST-BLE-DEIS-2026`, `SDOT-BGT-ML-60`, `SDCI-904-MARKET`); the sources guide says never to invent them. Replace with the official numbers or "N/A".
+- **Open item for Person D:** `data/ballard_demo.json` uses three non-official project numbers (`ST-BLE-DEIS-2026`, `SDOT-BGT-ML-60`, `SDCI-904-MARKET`); the sources guide says never to invent them. Replace with the official numbers or `""`.
+- **Open item for Creator:** with `project_number: ""` the card shows a bare `#`; hide the badge when it is empty.
 - **Open item:** Legistar Web API returns 403 without a token; request one from the City Clerk and set `LEGISTAR_TOKEN`.

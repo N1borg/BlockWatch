@@ -8,11 +8,12 @@ Goal: pick a neighborhood and get 3-6 grounded cards (deadline, official project
 - Official GIS: council districts 2024 + Neighborhood Map Atlas; per-project council member; 5 district corrections.
 - Tier 2/3: Sound Transit / King County, Parks / OPCD / Neighborhoods added; PDF extract; locality, freshness and listing filters.
 - Claude: inline Spanish + glossary, 8th-grade wording, interests, drafts under 160 words, grounding for dates, numbers and recipients.
+- Backend uses Danny's `extract_brief.md` / `draft_comment.md` verbatim, with code-side grounding checks.
 - Council roster verified against seattle.gov/council/members (D2 Eddie Lin, D5 Nilu Jenks).
 
 ## P0: before the demo
-1. **First live Claude run.** Set `ANTHROPIC_API_KEY`, call `/api/brief` for Ballard, and review the cards against `data/ballard_tavily_raw.json`.
-2. **Fix the fixture's invented project numbers** (Person D): `ST-BLE-DEIS-2026`, `SDOT-BGT-ML-60`, `SDCI-904-MARKET` → official numbers or "N/A".
+1. **First live Claude run.** Set `ANTHROPIC_API_KEY`, call `/api/brief` for Ballard, and review the cards against `data/ballard_pipeline_raw.json` (the exact payload). Danny can also run `node ai/test_prompts.mjs`.
+2. **Fix the fixture's invented project numbers** (Person D): `ST-BLE-DEIS-2026`, `SDOT-BGT-ML-60`, `SDCI-904-MARKET` → official numbers or `""`. Frontend: hide the `#` badge when `project_number` is empty.
 3. **Frontend neighborhood dropdown** (Person A): `GET /api/neighborhoods`, send `{neighborhood: id}`. Optional interest chips mapped to `interests`.
 4. **Frontend timeout:** a cold live brief takes ~6 s (data + search) plus the Claude call. Raise the 15 s timeout in `frontend/src/app/api/brief/route.ts`, or pre-warm with one call before going on stage.
 5. **Run `python -m backend.ingest` before the demo** and schedule it (cron, twice daily).

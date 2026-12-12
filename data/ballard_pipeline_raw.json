@@ -1,0 +1,1672 @@
+{
+  "generated_at": "2026-12-12T12:37:42-0800",
+  "input": "ballard",
+  "location": {
+    "address": "Ballard",
+    "neighborhood": "Ballard",
+    "neighborhood_id": "ballard",
+    "district": "6",
+    "council_member": "District 6 — Dan Strauss",
+    "council_email": "dan.strauss@seattle.gov",
+    "council_salutation": "Councilmember Dan Strauss",
+    "district_shares": {
+      "6": 1.0
+    }
+  },
+  "timing_seconds": {
+    "official_and_searches_parallel": 5.73,
+    "per_search": {
+      "sdot": 0.19,
+      "transit": 0.18,
+      "parks_planning": 0.18,
+      "council": 0.19,
+      "news": 5.72
+    },
+    "extract": 0.44
+  },
+  "counts": {
+    "official": 20,
+    "web_raw": 30,
+    "web_kept": 13,
+    "web_dropped": 17
+  },
+  "official": [
+    {
+      "category": "sdci_notice",
+      "source_tier": 1,
+      "title": "Director's Analysis and Decision: 1447 NW 65TH ST (3036782-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3036782-LU",
+      "published_date": "2026-12-07",
+      "content": "SDCI Land Use Information Bulletin (December 07, 2026): Director's Analysis and Decision for project 3036782-LU at 1447 NW 65TH ST. Status: Published. Land Use application to allow a 5-story, 60-unit apartment building with retail. Parking for 29 vehicles proposed. Existing structure to be demolished. Early Design Guidance conducted under 3024352-EG. Notice: 2026-12-07. Appeals must be submitted by: 2026-12-21 (to the Seattle Hearing Examiner).",
+      "project_number": "3036782-LU",
+      "address": "1447 NW 65TH ST",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": "2026-12-21",
+      "meeting_date": null,
+      "routine": false,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "West Woodland"
+      ],
+      "score": 1.0
+    },
+    {
+      "category": "sdci_permit",
+      "source_tier": 1,
+      "title": "6400 8TH AVE NW (3044422-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3044422-LU",
+      "published_date": "2026-10-26",
+      "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3044422-LU at 6400 8TH AVE NW. Status: Reviews In Process. Council Land Use Action to allow a contract rezone for a parcel of land from Neighborhood Commercial 2 with a 40-foot height limit and Mandatory Housing Affordability overlay (NC2P-40 (M) and Lowrise 1 with a Mandatory Housing Affordability overlay (LR1 (M)) to Neighborhood Commercial 2 with a 65-foot height limit and Mandatory Housing Affordability overlay (NC2P-65 (M10)). Pedestrian overlay to remain. Project includes future construction of a 6-story, 300-unit apartment building with retail. Parking for 274 vehicles proposed. Existing building to be demolished. Applied: 2026-10-26. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+      "project_number": "3044422-LU",
+      "address": "6400 8TH AVE NW",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": null,
+      "meeting_date": null,
+      "routine": false,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "West Woodland"
+      ],
+      "score": 1.0
+    },
+    {
+      "category": "sdci_permit",
+      "source_tier": 1,
+      "title": "7001 SEAVIEW AVE NW (3044424-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3044424-LU",
+      "published_date": "2026-09-03",
+      "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3044424-LU at 7001 SEAVIEW AVE NW. Status: Reviews In Process. Shoreline Substantial Development application to allow installation of an electrical vehicle charger and associated infrastructure for Port of Seattle Waterfront Fleet assets (Shilshole Bay Marina). Applied: 2026-09-03. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+      "project_number": "3044424-LU",
+      "address": "7001 SEAVIEW AVE NW",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": null,
+      "meeting_date": null,
+      "routine": false,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "Sunset Hill"
+      ],
+      "score": 1.0
+    },
+    {
+      "category": "sdci_permit",
+      "source_tier": 1,
+      "title": "7034 15TH AVE NW (3041140-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3041140-LU",
+      "published_date": "2025-06-02",
+      "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3041140-LU at 7034 15TH AVE NW. Status: Issued. Land use application to allow a 5-story, 16-unit apartment building with restaurant. Parking for 6 vehicles proposed. Early Design Guidance conducted under 3041387-EG. Applied: 2025-06-02. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+      "project_number": "3041140-LU",
+      "address": "7034 15TH AVE NW",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": null,
+      "meeting_date": null,
+      "routine": false,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "Whittier Heights"
+      ],
+      "score": 1.0
+    },
+    {
+      "category": "sdci_permit",
+      "source_tier": 1,
+      "title": "3046 NW 64TH ST (3043825-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043825-LU",
+      "published_date": "2026-09-21",
+      "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043825-LU at 3046 NW 64TH ST. Status: Ready for Publication. Land Use Application to subdivide one development site into four unit lots. The construction of residential units is under Project #7125875-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-09-21. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+      "project_number": "3043825-LU",
+      "address": "3046 NW 64TH ST",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": null,
+      "meeting_date": null,
+      "routine": true,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "Ballard"
+      ],
+      "score": 1.0
+    },
+    {
+      "category": "sdci_permit",
+      "source_tier": 1,
+      "title": "1740 NW MARKET ST (3044533-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3044533-LU",
+      "published_date": "2026-09-15",
+      "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3044533-LU at 1740 NW MARKET ST. Status: Reviews In Process. Land Use Application to allow modification to the Mandatory Housing Affordability (MHA) payment. Applied: 2026-09-15. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+      "project_number": "3044533-LU",
+      "address": "1740 NW MARKET ST",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": null,
+      "meeting_date": null,
+      "routine": true,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "Ballard"
+      ],
+      "score": 1.0
+    },
+    {
+      "category": "sdci_permit",
+      "source_tier": 1,
+      "title": "7012 13TH AVE NW (3044385-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3044385-LU",
+      "published_date": "2026-09-11",
+      "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3044385-LU at 7012 13TH AVE NW. Status: Corrections Required. Land Use Application to subdivide one development site into three unit lots. The construction of residential units is under Project #7078249-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-09-11. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+      "project_number": "3044385-LU",
+      "address": "7012 13TH AVE NW",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": null,
+      "meeting_date": null,
+      "routine": true,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "Whittier Heights"
+      ],
+      "score": 1.0
+    },
+    {
+      "category": "sdci_permit",
+      "source_tier": 1,
+      "title": "6712 14TH AVE NW (3043194-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043194-LU",
+      "published_date": "2026-09-10",
+      "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043194-LU at 6712 14TH AVE NW. Status: Ready for Publication. Land Use Application to subdivide one development site into four unit lots. The construction of residential units is under Project #7099413-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-09-10. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+      "project_number": "3043194-LU",
+      "address": "6712 14TH AVE NW",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": null,
+      "meeting_date": null,
+      "routine": true,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "Whittier Heights"
+      ],
+      "score": 1.0
+    },
+    {
+      "category": "sdci_permit",
+      "source_tier": 1,
+      "title": "942 NW 58TH ST (3044119-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3044119-LU",
+      "published_date": "2026-08-17",
+      "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3044119-LU at 942 NW 58TH ST. Status: Corrections Required. Land Use Application to subdivide one development site into three unit lots. The construction of residential units is under Project #7112365-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-08-17. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+      "project_number": "3044119-LU",
+      "address": "942 NW 58TH ST",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": null,
+      "meeting_date": null,
+      "routine": true,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "West Woodland"
+      ],
+      "score": 1.0
+    },
+    {
+      "category": "sdci_permit",
+      "source_tier": 1,
+      "title": "3021 NW 62ND ST (3043261-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043261-LU",
+      "published_date": "2026-07-16",
+      "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043261-LU at 3021 NW 62ND ST. Status: Final Reviews Completed. Land Use Application to subdivide one development site into two unit lots. The construction of residential units is under Project #7102188-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-07-16. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+      "project_number": "3043261-LU",
+      "address": "3021 NW 62ND ST",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": null,
+      "meeting_date": null,
+      "routine": true,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "Ballard"
+      ],
+      "score": 1.0
+    },
+    {
+      "category": "sdci_permit",
+      "source_tier": 1,
+      "title": "7324 27TH AVE NW (3043322-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043322-LU",
+      "published_date": "2026-07-01",
+      "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043322-LU at 7324 27TH AVE NW. Status: Reviews In Process. Land Use Application to subdivide one development site into three unit lots. The construction of residential units is under Project #7105086-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-07-01. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+      "project_number": "3043322-LU",
+      "address": "7324 27TH AVE NW",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": null,
+      "meeting_date": null,
+      "routine": true,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "Loyal Heights"
+      ],
+      "score": 1.0
+    },
+    {
+      "category": "sdci_permit",
+      "source_tier": 1,
+      "title": "7711 15TH AVE NW (3044190-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3044190-LU",
+      "published_date": "2026-05-24",
+      "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3044190-LU at 7711 15TH AVE NW. Status: Corrections Required. Land Use Application to subdivide one development site into four unit lots. The construction of residential units is under Project #7080341-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-05-24. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+      "project_number": "3044190-LU",
+      "address": "7711 15TH AVE NW",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": null,
+      "meeting_date": null,
+      "routine": true,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "Loyal Heights"
+      ],
+      "score": 1.0
+    },
+    {
+      "category": "sdci_permit",
+      "source_tier": 1,
+      "title": "7709 15TH AVE NW (3044189-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3044189-LU",
+      "published_date": "2026-05-24",
+      "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3044189-LU at 7709 15TH AVE NW. Status: Corrections Required. Land Use Application to subdivide one development site into four unit lots. The construction of residential units is under Project #7078156-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-05-24. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+      "project_number": "3044189-LU",
+      "address": "7709 15TH AVE NW",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": null,
+      "meeting_date": null,
+      "routine": true,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "Loyal Heights"
+      ],
+      "score": 1.0
+    },
+    {
+      "category": "sdci_permit",
+      "source_tier": 1,
+      "title": "7017 20TH AVE NW (3043758-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043758-LU",
+      "published_date": "2026-05-20",
+      "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043758-LU at 7017 20TH AVE NW. Status: Ready for Publication. Land Use Application to subdivide one development site into four unit lots. The construction of residential units is under Project #7122636-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-05-20. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+      "project_number": "3043758-LU",
+      "address": "7017 20TH AVE NW",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": null,
+      "meeting_date": null,
+      "routine": true,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "Loyal Heights"
+      ],
+      "score": 1.0
+    },
+    {
+      "category": "sdci_permit",
+      "source_tier": 1,
+      "title": "3002 NW 66TH ST (3043414-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043414-LU",
+      "published_date": "2026-05-01",
+      "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043414-LU at 3002 NW 66TH ST. Status: Corrections Required. Land Use Application to subdivide one development site into four unit lots. The construction of residential units is under Project #7109888-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-05-01. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+      "project_number": "3043414-LU",
+      "address": "3002 NW 66TH ST",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": null,
+      "meeting_date": null,
+      "routine": true,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "Sunset Hill"
+      ],
+      "score": 1.0
+    },
+    {
+      "category": "sdci_permit",
+      "source_tier": 1,
+      "title": "8352 29TH AVE NW (3043620-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043620-LU",
+      "published_date": "2026-04-28",
+      "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043620-LU at 8352 29TH AVE NW. Status: Published. Land Use Application to subdivide one development site into four unit lots. The construction of residential units is under Project #7069442-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-04-28. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+      "project_number": "3043620-LU",
+      "address": "8352 29TH AVE NW",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": null,
+      "meeting_date": null,
+      "routine": true,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "Sunset Hill"
+      ],
+      "score": 1.0
+    },
+    {
+      "category": "sdci_permit",
+      "source_tier": 1,
+      "title": "7754 21ST AVE NW (3043861-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043861-LU",
+      "published_date": "2026-02-12",
+      "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043861-LU at 7754 21ST AVE NW. Status: Published. Land Use Application to subdivide one development site into three unit lots. The construction of residential units is under Project #7081133-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-02-12. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+      "project_number": "3043861-LU",
+      "address": "7754 21ST AVE NW",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": null,
+      "meeting_date": null,
+      "routine": true,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "Loyal Heights"
+      ],
+      "score": 1.0
+    },
+    {
+      "category": "sdci_permit",
+      "source_tier": 1,
+      "title": "7760 21ST AVE NW (3043831-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043831-LU",
+      "published_date": "2026-02-05",
+      "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043831-LU at 7760 21ST AVE NW. Status: Published. Land Use Application to subdivide one development site into three unit lots. The construction of residential units is under Project #7077917-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-02-05. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+      "project_number": "3043831-LU",
+      "address": "7760 21ST AVE NW",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": null,
+      "meeting_date": null,
+      "routine": true,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "Loyal Heights"
+      ],
+      "score": 1.0
+    },
+    {
+      "category": "sdci_permit",
+      "source_tier": 1,
+      "title": "7750 21ST AVE NW (3043830-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043830-LU",
+      "published_date": "2026-02-05",
+      "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043830-LU at 7750 21ST AVE NW. Status: Published. Land Use Application to subdivide one development site into three unit lots. The construction of residential units is under Project #7081134-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-02-05. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+      "project_number": "3043830-LU",
+      "address": "7750 21ST AVE NW",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": null,
+      "meeting_date": null,
+      "routine": true,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "Loyal Heights"
+      ],
+      "score": 1.0
+    },
+    {
+      "category": "sdci_permit",
+      "source_tier": 1,
+      "title": "2201 NW 62ND ST (3042125-LU)",
+      "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3042125-LU",
+      "published_date": "2024-08-21",
+      "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3042125-LU at 2201 NW 62ND ST. Status: Published. Land Use Application to subdivide one development site into three unit lots. The construction of residential units is under Project #6925638-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2024-08-21. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+      "project_number": "3042125-LU",
+      "address": "2201 NW 62ND ST",
+      "council_district": "6",
+      "comment_deadline": null,
+      "appeal_deadline": null,
+      "meeting_date": null,
+      "routine": true,
+      "located_by": "coordinates",
+      "local_mentions": [
+        "Ballard"
+      ],
+      "score": 1.0
+    }
+  ],
+  "searches": [
+    {
+      "label": "sdot",
+      "tier": 2,
+      "query": "SDOT project Ballard Sunset Hill Loyal Heights Whittier Heights NW Market St public comment construction",
+      "params": {
+        "search_depth": "advanced",
+        "max_results": 6,
+        "include_domains": [
+          "seattle.gov",
+          "seattle.legistar.com",
+          "web.seattle.gov",
+          "council.seattle.gov"
+        ],
+        "time_range": "year"
+      },
+      "seconds": 0.19,
+      "error": null,
+      "response": {
+        "query": "SDOT project Ballard Sunset Hill Loyal Heights Whittier Heights NW Market St public comment construction",
+        "follow_up_questions": null,
+        "answer": null,
+        "images": [],
+        "results": [
+          {
+            "url": "https://www.seattle.gov/documents/Departments/SDOT/BikeProgram/BGT/TechC.pdf",
+            "title": "https://www.seattle.gov/documents/Departments/SDOT/BikeProgram/BGT/TechC.pdf",
+            "score": 0.44845647,
+            "content": "However, it is assumed that SDOT would implement parking mitigation within one-quarter mile of the light rail station, similar to actions taken around Central Link stations in southeast Seattle and U-Link in Capitol Hill. In those instances, SDOT agreed to manage all parking within one-quarter mile of the light rail stations to limit parking impacts on surrounding areas. Management of parking near a potential light rail station at 15th Ave NW and NW Market St would reduce impacts on utilization of parking within the study area. Light Rail Downtown Seattle to Ballard (Market Street Vicinity). There are several alternative projects that would build light rail from downtown Seattle to Ballard’s Market Street area. [...] Management of parking near a potential light rail station at 15th Ave NW and NW Market St would reduce impacts on parking utilization within the study area. SDOT Move Seattle Transportation Strategy 7.2.4 There are two projects in Move Seattle that overlap with the study area: the Ballard to Downtown Enhanced Transit Corridor and Market/45th Transit Improvement Project. Both these projects are proposed to be implemented by 2024. Ballard to Downtown Enhanced Transit Corridor. [...] 41725 Ballard Edge 7/15/2015 Ballard (Edge Subarea) N NW MARKET ST BETWEEN 24TH AVE NW AND 26TH AVEPaid Parking 4 No 4 No No No 41726_Ballard Turnover 41726 Ballard Edge 7/15/2015 Ballard (Edge Subarea) S NW MARKET ST BETWEEN 24TH AVE NW AND 26TH AVEPaid Parking 4 No 21 No No No 47613_Ballard Turnover 47613 Ballard Unpaid 7/15/2015 Ballard (Unpaid Subarea) W 17TH AVE NW BETWEEN NW 53RD ST AND BARNES AVEUnrestricted Parking 0 No 1 No No No 47621_Ballard Turnover 47621 Ballard Unpaid 7/15/2015 Ballard (Unpaid Subarea) W 17TH AVE NW BETWEEN NW 54TH ST AND NW MARKETTime Limited Parking 2 No 8 No No No 1 of 6 Code Count Type Elmntkey Study_Area Sub_Area Study Date Area_Sub Side Unitdesc Parking_Category Parking_Limit Peak_Hour Peak Hour Total Spaces Construction Event Const_Event 47622_Ballard",
+            "raw_content": null,
+            "id": "1035f6-00"
+          },
+          {
+            "url": "https://council.seattle.gov/2026/07/31/sound-transit-announces-timeline-for-building-light-rail-to-ballard",
+            "title": "Sound Transit announces timeline for building light rail to Ballard - Seattle City Council Blog",
+            "content": "Sound Transit announced today that the Ballard Light Rail Extension could begin service to Market Street in Ballard by 2042 if it is able to close the project’s funding gap by 2033.\n\n“As a board and an agency, we are united in our commitment to deliver the full Ballard Light Rail Extension and all voter-approved ST3 projects,” said King County Executive Girmay Zahilay (Sound Transit Board Member). “The information provided by Sound Transit today shows we can deliver light rail to Market Street in 2042 if we stay focused over the next 7 years on finding cost savings and additional financial capacity. I’m ready to do everything in my capacity as a board member and regional leader to make this happen.” [...] Sound Transit’s North King County Board Members, including King County Executive Girmay Zahilay, Seattle Mayor Katie Wilson, King County Councilmember Teresa Mosqueda, and Seattle City Councilmember Dan Strauss pushed for changes to that plan in support of Ballard light rail. One of those was an amendment, sponsored by Councilmember Strauss, that required Sound Transit to provide the public with a date range for building light rail to Ballard by August 1, as they have now done.\n\nBallard Link Extension Timeline\n\nThe full Ballard Link Extension from Chinatown-International District to Market Street in Ballard could open as soon as 2042 if Sound Transit further reduces project costs, increases financial capacity, and secures the remaining construction funding. [...] “We appreciate that Sound Transit has identified the tools and pathway forward to bring light rail to Ballard by 2042. If we’ve learned anything over the years of public debate, it is that the Ballard community is unified in its desire for light rail service, there is consensus around the Ballard station to be located at NW Market Street and 15th Avenue NW, and the ridership will be the highest among any segment within the Link system. It’s time for Sound Transit to use these tools and get the job done by 2042,” said Ballard Alliance Executive Director Mike Stewart.\n\n\\# # #",
+            "score": 0.42607203750453226,
+            "raw_content": null,
+            "id": "59122b-01"
+          },
+          {
+            "url": "https://www.seattle.gov/documents/Departments/SDOT/About/Funding/Levy/Reports/2026%20Seattle%20Transportation%20Levy%20Delivery%20Plan.pdf",
+            "title": "2026 Seattle Transportation Levy Delivery Plan",
+            "content": "• Strengthening Communities and Supporting Regional Growth: From activating public spaces to preparing for – and remaining flexible in response to – the 2026 FIFA World Cup™, we will connect neighborhoods and invest in infrastructure that enhances travel options. We will also coordinate with partners like WSDOT and Sound Transit on transformative projects, including Revive I-5 and the West Seattle and Ballard Link extensions. • Expanding Transit Access and Key Projects: We will advance construction on critical projects like paving projects on Roosevelt Ave NE, launch numerous projects in Southeast Seattle and South Park, and expand transit access and safety through targeted improvements, including near Link light rail stations. [...] process include: • 15th Ave NE: Pinehurst Way NE to NE 145th St • Pinehurst Way NE: Roosevelt Way NE to 15th Ave NE • NE 65th St: 2nd Ave NE to 35th Ave NE • NW Market St: 15th Ave NW to 24th Ave NW • 23rd Ave E/24th Ave E: E John St to Lake Washington Blvd • Elliott Ave/Western Ave: Bell St to Thomas St • James St: 3rd Ave to Broadway (2.1) MAJOR CORRIDORS REPAVED Start construction: • Pinehurst Way NE from Roosevelt Way NE to 15th Ave NE • Roosevelt Way NE from NE 92nd St to Pinehurst Way NE Advance design: • N 130th St from 1st Ave NW to I-5 • Beacon Ave S from S Spokane St to S Graham St • Beacon Ave/12th Ave S/14th Ave S/Massachusetts Project: o 12th Ave S from S Massachusetts St to Golf Dr S/Jose Rizal Bridge S Approach o 14th Ave S from Beacon Ave S to Golf Dr S and S Massachusetts [...] to bike lanes, paths, and neighborhood greenways; and maintain and upgrade existing bike lanes Program Cumulative Estimated Levy Investments 2026 Estimated Levy Investments Complete the Burke-Gilman Trail Missing Link (7.1) Support design and construct completing the Burke-Gilman Trail Missing Link along NW Market St and Leary Way NW (7.1) BURKE-GILMAN TRAIL MISSING LINK Advance design: Continue to coordinate with stakeholders and adjacent property owners Neighborhood Greenways (7.2) Create bicycle connections for all ages and abilities with at least 5 new neighborhood greenways on residential streets with a focus on K-8 public schools and south Seattle connections.",
+            "score": 0.4225401751169273,
+            "raw_content": null,
+            "id": "11cdc8-02"
+          },
+          {
+            "url": "https://www.seattle.gov/documents/Departments/SDOT/About/Funding/Levy/2025_SDOT_Transportation_Levy%20Delivery_Plan.pdf",
+            "title": "[PDF] 2025 Annual Delivery Plan - Seattle.gov",
+            "score": 0.3872895083897622,
+            "content": "to select new sidewalk projects for the first four years of the levy • Conduct outreach and scope new sidewalks, develop an accelerated sidewalk delivery team, and develop methods to increase sidewalk repair Bridges and Structures • Issue Requests for Proposals and begin design of mechanical and electrical repair packages for Fremont, University and Ballard bridges, program crew-delivered bridge repairs, and initiate Project Readiness bridge studies Maintenance and Modernization • Start design on major corridor maintenance and modernization projects, with early focus on corridors with secured grant funding such as Roosevelt Way NE, Pinehurst Way NE, and E Marginal Way Downtown Activation • Continue Downtown Activation and People Streets and Public Spaces investments on 3rd Avenue, Fortson [...] NE: NE 92nd St to Pinehurst Way NE • E Marginal Way S: 1st Ave S to 16th Ave S • Rainier Ave S: S Walden St to S Jackson St Additional corridors that will be evaluated for specific paving extents through a design process include: • 15th Ave NE: Pinehurst Way NE to NE 145th St • Pinehurst Way NE: Roosevelt Way NE to 15th Ave NE • NE 65th St: 2nd Ave NE to 35th Ave NE • NW Market St: 15th Ave NW to 24th Ave NW • 23rd Ave E/24th Ave E: E John St to Lake Washington Blvd • Elliott Ave/Western Ave: Bell St to Thomas St • James St: 3rd Ave to Broadway (2.1) MAJOR CORRIDORS REPAVED Start Design: • E Marginal Way S: 1st Ave S to 16th Ave • N 130th St: 1st Ave NW to I-5 • Pinehurst Way NE: Roosevelt Way NE to 15th Ave NE • Roosevelt Way NE: NE 92nd St to Pinehurst Way NE Start Planning: • Beacon [...] design and construct completing the Burke-Gilman Trail Missing Link along NW Market St and Leary Way NW (7.1) BURKE-GILMAN TRAIL MISSING LINK Continue Design: • “Missing Link” Bike Route on NW Market St - Leary Ave NW Neighborhood Greenways (7.2) Create bicycle connections for all ages and abilities with at least 5 new neighborhood greenways on residential streets with a focus on K-8 public schools and south Seattle connections.",
+            "raw_content": null,
+            "id": "e1b85f-03"
+          },
+          {
+            "url": "https://www.seattle.gov/documents/departments/opcd/ongoinginitiatives/industrialmaritimestrategy/opcddraftbinmanufacturingindustrialcentersubareaplan.pdf",
+            "title": "[PDF] Ballard Interbay Northend Manufacturing and Industrial ... - Seattle.gov",
+            "content": "• Ballard uplands and future light rail: A planned light rail station in the vicinity of 15th Ave NW and NW Market St will directly abut the BINMIC land. This light rail station proximity will advance transportation mode split goals for the BINMIC and policies elsewhere in this plan propose last mile bike and pedestrian infrastructure. Once the final station location is determined, Sound Transit has expressed interest in potential changes to the BINMIC boundaries to advance transit-oriented development adjacent to the station. • Residential encroachment: Residential encroachment on industrial land and resulting conflicts between industrial activity and nearby residents the BINMIC is an ongoing issue. [...] Dravus St., and 15th Ave./NW and NW Market St. Service is currently estimated to start in approximately 2039. The construction of the BLE and the eventual expanded light rail transit service to the BINMIC area are important factors addressed in this subarea plan. Active Transportation Network and Safety The active transportation network consists of pedestrian and bicycle facilities. The Seattle Transportation Plan finds that while there are adequate active transportation facilities near and adjacent to the BINMIC, within the BINMIC some gaps exist. A map of the active transportation network is on the following page. [...] 13 NW Market St / Leary Reconstruct and make operational/ITS improvements to Leary Way NW corridor to facilitate freight movement. This project 62 Way NW / N 36th St Improvements would coordinate specific truck operational improvements with the BINMIC Truck Route Improvements. 14 Mobility improvements along NW Market St between 8th Ave NW and Stone Way N Restrict left turns at non-critical intersections to improve east/west mobility for freight. 16 Intersection Improvements at 4th Ave N, Westlake Ave N, Dexter Ave N, and Nickerson St Evaluate the intersection of 4th Ave N, Westlake Ave N, Dexter Ave N, and Nickerson St to improve freight mobility.",
+            "score": 0.3863521062324857,
+            "raw_content": null,
+            "id": "6d5d04-04"
+          },
+          {
+            "url": "https://seattle.legistar.com/LegislationDetail.aspx?ID=8212586&GUID=CD045E0B-B67A-4727-A95D-268965BD94B8&Options=&Search=&ref=theurbanist.org&FullText=1",
+            "title": "SEATTLE CITY COUNCIL - Record No: CB 121296",
+            "score": 0.30850779325861694,
+            "content": "SDOT values its partnership with counterparts within King County and the State of Washington, which ensures the coordination of efforts to make highways, paths and trails safe for all users.\n\nThe City Council values proactive relationships with county and state transportation partners to guide construction of new and ongoing projects.\n\nSDOT is required to obtain written feedback from the Washington State Department of Transportation (WSDOT) on proposed changes that impact WSDOT right-of-way or assets. The City requests that WSDOT strive to complete these reviews within a reasonable amount of time, ideally within 180 days, if possible. [...] The Seattle Municipal Code authorizes the Transportation Director and the City Traffic Engineer to undertake studies, develop designs, and inform the construction of the City’s transportation network, elements of which include signals, signs, crosswalk markings, traffic flow, and speeds.\n\nSDOT’s post-collision actions are intended to protect the traveling public.\n\nSidewalks are essential infrastructure for protecting vulnerable road users, providing safe, accessible, and predictable space for people walking, rolling, and using mobility devices, and gaps in the sidewalk network disproportionately increase exposure to high-risk traffic conditions and limit equitable mobility across Seattle. [...] G. The City Traffic Engineer will review the design of capital improvement projects that materially change the configuration or operation of the public way to identify applicable traffic safety needs and appropriate safety treatments informed by a Vision Zero Plan. The project may incorporate safety treatments identified through that review when the City Traffic Engineer determines, in the exercise of professional engineering judgment, that they are appropriate and reasonably feasible.\n\nSection 13. Within one year of the effective date of this ordinance, the City Traffic Engineer shall update: (i) the Traffic Control Manual for In-street Work; and (ii) all relevant SDOT policies to implement this ordinance.",
+            "raw_content": null,
+            "id": "cf7498-05"
+          }
+        ],
+        "response_time": 0.01,
+        "request_id": "bde1bf66-df62-4118-8292-b4131bdfd108"
+      }
+    },
+    {
+      "label": "transit",
+      "tier": 2,
+      "query": "Ballard Sound Transit light rail King County Metro project public comment open house",
+      "params": {
+        "search_depth": "advanced",
+        "max_results": 6,
+        "include_domains": [
+          "soundtransit.org",
+          "kingcounty.gov",
+          "seattleschools.org"
+        ],
+        "time_range": "year"
+      },
+      "seconds": 0.18,
+      "error": null,
+      "response": {
+        "query": "Ballard Sound Transit light rail King County Metro project public comment open house",
+        "follow_up_questions": null,
+        "answer": null,
+        "images": [],
+        "results": [
+          {
+            "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/sound-transit-announces-public-meetings-during-ballard",
+            "title": "Sound Transit announces public meetings during Ballard Link Extension public comment period | Sound Transit",
+            "content": "# Members of the public will be able to review and comment on the Draft EIS from Dec. 11, 2026, through Feb. 9, 2027\nThe Ballard Link Extension will add 7.7 miles of light rail from SODO to the Ballard neighborhood, including a new 3.3-mile rail-only tunnel. Construction from SODO to Seattle Center is fully funded under the updated ST3 System Plan. That section of the extension is expected to open in 2042.\n\nWhile construction funding from Seattle Center to Ballard is not yet secured, the Draft EIS includes the entire alignment to Market Street in Ballard and advances the full extension through the next step of environmental review. Sound Transit is committed to reducing project costs, increasing financial capacity, and securing the remaining construction funding to be able to open the full extension at the same time. [...] “With the publication of the Ballard Link Extension Draft EIS, now it’s the public's turn to officially weigh in and make your voice heard by commenting on this document,” said Sound Transit Board Member and Seattle Mayor Katie Wilson. “Sound Transit made a promise to voters to deliver light rail from the CID to Ballard, and this neighborhood has been vocal in their support of more transit. Together, we can keep this project moving and ensure it gets built for the good of the city and greater region.” [...] “This is a major step toward bringing light rail to Ballard. While we still have a lot of work to do to deliver the Ballard Link Extension as fast as possible, this moment marks a major milestone for the project. Thousands of people have already voiced their support for this project through town halls, public comments, and letter campaigns. Now, I encourage everyone to bring that same energy to providing public input on the Draft EIS to help us create the best possible system that will serve our community for generations to come,” said Seattle City Council member and Sound Transit Board member Dan Strauss.\n\nVirtual meeting/hearing:\n\nJan. 26, 2027, 5-6:30 p.m.\n\nOnline via Zoom\n\nIn-person meetings/hearings:\n\nJan. 6, 4-6:30 p.m.  \nUnion Station, 401 S Jackson St, Seattle, WA 98104",
+            "score": 0.76699245,
+            "raw_content": null,
+            "id": "4ff8dc-00"
+          },
+          {
+            "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/open-houses-start-tomorrow-west-seattle-ballard-light-rail",
+            "title": "Open houses start tomorrow for West Seattle, Ballard light rail extensions | Sound Transit",
+            "content": "# Open houses start tomorrow for West Seattle, Ballard light rail extensions\nMembers of the public unable to attend the open houses can comment online at \n\nComments should be submitted by March 5.\n\nThe early scoping process kicks off project development and the environmental process for light rail extensions opening in West Seattle in 2030 and Ballard in 2035. As part of early scoping, members of the public are invited to comment on the representative project in the Sound Transit 3 (ST3) Plan approved by voters, the project purpose and need, other alternatives, and the transportation and community impacts and benefits to consider. [...] Identifying a preferred alternative earlier in the EIS process will jump-start public conversations about project decisions, reveal areas of broad agreement, and help focus project leadership on areas needing problem-solving and consensus building. This streamlined process is also intended to reduce overall project delivery time by reaching early public consensus on the preferred alternative and reducing the risk of new alternatives being introduced late in the environmental review process or after the environmental process is complete. The Sound Transit Board will make a final decision on the project to build after completion of the environmental review. [...] Public input during the development of the Sound Transit 3 plan emphasized a strong interest in placing new light rail extensions in service as fast as possible. Accordingly, when adopting the final plan in the fall of 2016, the Sound Transit Board took action to speed up both the West Seattle and Ballard extensions by three years. A partnering agreement between Sound Transit and the city of Seattle will support meeting these aggressive schedules and explore the possibility of further expediting the extension to Ballard, which includes the technically complex construction of a new light rail tunnel through downtown Seattle and South Lake Union that will include six underground stations.",
+            "score": 0.7616257383695961,
+            "raw_content": null,
+            "id": "cf6ef9-01"
+          },
+          {
+            "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/comment-period-begins-draft-environmental-impact-statement",
+            "title": "Comment period begins on Draft Environmental Impact Statement for extending light rail to West Seattle and Ballard | Sound Transit",
+            "content": "Title: Comment period begins on Draft Environmental Impact Statement for extending light rail to West Seattle and Ballard | Sound Transit\nWest Seattle and Ballard Link Extensions West Seattle Link Extension Ballard Link Extension. # Comment period begins on Draft Environmental Impact Statement for extending light rail to West Seattle and Ballard. ### The public can comment on route and station options in a variety of ways. Sound Transit and the Federal Transit Administration have published the Draft Environmental Impact Statement (EIS) for the West Seattle and Ballard Link Extensions project, kicking off a 90-day comment period. Members of the public can comment on the Draft EIS analysis and share their thoughts on routes and station alternatives through April 28. The Draft EIS, prepared in compliance with the National Environmental Policy Act (NEPA) and the State Environmental Policy Act (SEPA), evaluates potential impacts and benefits of project alternatives to inform the public, Tribes, government agencies and decision makers. The West Seattle Link Extension would be about 4.7 miles and includes stations at SODO, Delridge, Avalon, and Alaska Junction. The Ballard Link Extension would be about 7.1 miles from Downtown Seattle to Ballard's Northwest Market Street area and includes a new 3.3-mile rail-only tunnel from Chinatown-International District to South Lake Union and SeattleCenter/Uptown. Members of the public are invited to attend an online open house at https://wsblink.participate.online, where they can review alternatives and station options, and submit formal responses. * **Tuesday, March 15, 5:30 – 7:30 p.m.** (Interbay/Ballard focused). * **Tuesday, March 22, 5:30 – 7:30 p.m.** (Downtown focused). * **Thursday, March 24, 5:30 – 7:30 p.m.** (CID/SODO focused). * **Wednesday, March 30, 5:30 – 7:30 p.m.** (West Seattle focused). **If public health guidance permits, an in-person open house is scheduled for Thursday, March 17 at Union Station from 12 – 7 p.m.** This event may transition to virtual in accordance with public health recommendations. More information on attending the public meetings is available by visiting the online open house site. The Draft EIS is available for review at the online open house. A list of locations is available on the open house site. After publication of the Final EIS, the Board will make a final decision on the project to be built.",
+            "score": 0.752091077126397,
+            "raw_content": null,
+            "id": "4f1a7e-02"
+          },
+          {
+            "url": "https://www.soundtransit.org/blog/platform/whats-latest-light-rail-expansion-to-ballard",
+            "title": "What’s the latest on light rail expansion to Ballard? | Sound Transit",
+            "content": "# What’s the latest on light rail expansion to Ballard?\n## What we heard: Light rail to Ballard is crucial\nAudience members queued up to ask questions and panel members answered their questions for more than an hour.\n\nSome people offered cost-saving ideas and wanted to know whether Sound Transit had considered them. Others were skeptical or critical of the agency’s work or simply wanted to better understand the process. The number and range of questions reflected how closely the community has been following this project and the importance of bringing light rail to Ballard.\n\nQuestions generally fell into several categories:\n\n“Have you considered new ways to deliver the project?”\n- “Why isn’t Sound Transit building an elevated guideway through downtown Seattle instead of a tunnel?”\n<!--THE END--> [...] “What’s one concrete action that each person in this room can do to make light rail to Ballard a reality?”\n\nThe final question of the evening was posed to each of the panel members, who offered their takes on ways people can help move the project forward, including:\n- Engage in the upcoming state legislative session. Passing a 75-year borrowing bill will be critical for further advancing Ballard Link and other ST3 projects that don’t yet have guaranteed construction funding.\n<!--THE END-->\n- Be persistent in advocating for the project. You can do this by commenting on the Draft EIS when it’s published and by providing public comment at Board meetings and future community forums.\n<!--THE END-->\n- Share what you learn with your neighbors. [...] \n## What happens next\nYou can expect several project updates and opportunities to engage with the project team in the months to come, including:\n- Publishing the project’s Draft Environmental Impact Statement: Sound Transit staff will publish the Draft EIS on Dec. 11, with a 60-day public comment period. Learn more about what a Draft EIS includes and how Sound Transit gathers public feedback.\n- More community forums and open houses: Commenters at the Nordic Center forum asked for more opportunities to learn and provide comment, and we’re already working to get future forums scheduled. We’re also planning several open houses and hearings during the Draft EIS comment period, and we expect to be able to announce those dates soon.",
+            "score": 0.7163272970256485,
+            "raw_content": null,
+            "id": "d2f9c3-03"
+          },
+          {
+            "url": "https://www.soundtransit.org/sites/default/files/documents/Ballard-Link-fact-sheet-EN.pdf",
+            "title": "Ballard Link Extension project overview - Sound Transit",
+            "content": "ARE HERE PUBLIC INVOLVEMENT Project timeline N Ballard Link Extension Preferred alternative Other EIS alternatives Route profiles Elevated route Tunnel route Surface route Link light rail Current and future light rail service Station location July 2023: This map shows routes and station locations to be studied as part of ongoing environmental review as identified by the Sound Transit Board. Routes and station locations are subject to refinements based on ongoing planning and design activities. The Sound Transit Board identified the preferred alternative for Ballard Link Extension in March 2023. Service from SODO to Seattle Center Station is scheduled to open in 2042. [...] Questions?\nContact the Community Engagement team: ballardlink@soundtransit.org or 206-903-7223.\nHow did we get here?\nSince 2017, we have been collecting feedback to help shape the Ballard Link Extension (BLE). We published a Draft Environmental Impact Statement (EIS) and held a public comment period for the West Seattle and Ballard Link Extensions in 2022. Since then, the projects have moved onto separate timelines. Because of feedback received during the 2022 Draft EIS comment period, the Sound Transit Board directed further study and additional community engagement. Following this work, the Board identified additional alternatives to be studied in the upcoming BLE Draft EIS. [...] What’s next for Ballard Link? The next major milestone in this phase is publication of the Draft EIS followed by a public comment period. The analysis in the Draft EIS and public feedback will help the Sound Transit Board understand community priorities for route and station locations. It will also help inform the Board’s decision on modifying or confirming the preferred alternative for the project.\nThe challenge ahead Like many agencies nationwide, Sound Transit faces rapidly escalating costs in nearly every area of its work. In Sound Transit’s recent ST3 System Plan update, light rail construction from SODO to Seattle Center is fully funded, with an anticipated opening date in 2042.",
+            "score": 0.6081519740936496,
+            "raw_content": null,
+            "id": "15ac6e-04"
+          },
+          {
+            "url": "https://www.soundtransit.org/sites/default/files/documents/System-Expansion-Monthly-Status-Report-August2026.pdf",
+            "title": "System Expansion Monthly Status Report - Sound Transit",
+            "content": "Project descriptions Link light rail program Ballard Link Extension: This project includes 7.7 miles of light rail from downtown Seattle to Ballard’s Market Street area, adding up to nine new stations. The route will include a new downtown Seattle rail-only tunnel, a mix of elevated and tunnel guideway, and a new crossing across Salmon Bay. Under Resolution R2026-11, the initial segment from Chinatown-International District to the Seattle Center Station is affordable within existing resources through construction. The segment from Seattle Center to Market Street is funded through final design. Boeing Access Road Infill Station: This project would add a new light rail infill station in Tukwila on the west side of East Marginal Way S, north of S 112th Street.",
+            "score": 0.5846105054979291,
+            "raw_content": null,
+            "id": "7d3aeb-05"
+          }
+        ],
+        "response_time": 0.01,
+        "request_id": "bc1cd554-6e83-4c17-a108-b24db4bdcead"
+      }
+    },
+    {
+      "label": "parks_planning",
+      "tier": 2,
+      "query": "Ballard Sunset Hill Loyal Heights Whittier Heights Seattle Parks OPCD planning Department of Neighborhoods community meeting",
+      "params": {
+        "search_depth": "advanced",
+        "max_results": 6,
+        "include_domains": [
+          "seattle.gov"
+        ],
+        "time_range": "year"
+      },
+      "seconds": 0.18,
+      "error": null,
+      "response": {
+        "query": "Ballard Sunset Hill Loyal Heights Whittier Heights Seattle Parks OPCD planning Department of Neighborhoods community meeting",
+        "follow_up_questions": null,
+        "answer": null,
+        "images": [],
+        "results": [
+          {
+            "url": "https://dailyplanit.seattle.gov/annual-seattle-comprehensive-plan-amendment-package-signed",
+            "title": "Annual Seattle Comprehensive Plan Amendment Package Signed - The Daily Plan It Blog",
+            "score": 0.42435238,
+            "content": "Legislation provides a local vision and plan for the Northgate Regional Center as well as Seattle’s Manufacturing and Industrial Centers.\n\nMedia Contact: Sarah Graves  \nOffice of Planning & Community Development Phone: 206-643-2106 Email: sarah.graves@seattle.gov\n\nSEATTLE — Mayor Katie Wilson has signed the 2026 Comprehensive Plan annual amendments package, CB 121268. In this year’s package, the Office of Planning and Community Development (OPCD) delivered plans for the Northgate Regional Center and Seattle’s two Manufacturing and Industrial Centers (MICs) – The Ballard-Interbay-Northend and Greater Duwamish MICs. [...] “Adopting this year’s package of subarea plans brings us a few steps closer to meeting our city’s economic development, affordability, and livability needs. I want to thank the Mayor’s Office, the Office of Planning & Community Development, the City Attorney’s Office, and Council Central Staff for their partnership with Council to complete and adopt these plans this year. Every neighborhood has a part to play in shaping Seattle’s future. I look forward to continuing the discussion with my Council colleagues next year, as we consider the next package of subarea plans.” said Councilmember Eddie Lin. [...] \n\n# What’s Next\nOPCD will work with the community, City Council, City departments, and external partners to implement the policies and programs detailed in the Northgate Regional Center and MIC plans.\n\nIn 2027, OPCD will transmit five additional Regional Center plans to City Council. These plans will address community development in the Downtown, First Hill-Capitol Hill, South Lake Union, Uptown, and University District Regional Centers.\n\nIn 2028, OPCD will transmit the Ballard Regional Center Plan. Please sign up for updates and to learn how to be involved in the planning process.\n\nTo explore Seattle’s Comprehensive Plan, visit Seattle.gov/opcd/one-seattle-plan, and to read this year’s annual amendment package visit SEATTLE CITY COUNCIL – Record No: CB 121268.\n\n\\###",
+            "raw_content": null,
+            "id": "b180e2-00"
+          },
+          {
+            "url": "https://frontporch.seattle.gov/2026/01/25/everybody-deserves-to-feel-safe-how-the-city-of-seattle-is-investing-in-collaborative-solutions-to-community-safety",
+            "title": "Everybody Deserves to Feel Safe: How the City of Seattle is Investing in Collaborative Solutions to Community Safety  - Front Porch",
+            "score": 0.4093235094220437,
+            "content": "# Find Posts By Topic\nHome / Community Planning\n\nPreviousNext\n\n# Everybody Deserves to Feel Safe: How the City of Seattle is Investing in Collaborative Solutions to Community Safety\n\nby SEA\\_Neighborhoods on April 9, 2026\n\nA group of people sitting at a round table having a conversation. Additional tables of people are pictured in the background.\n\n### UPCOMING COMMUNITY MEETING\n\nCommunity members are invited to join the Seattle Police Department and Seattle Department of Neighbors for the next Our City, Our Safety meeting of 2026.\n\nJune 10, 2026  \n6:00-7:30 pm  \nRainier Beach Community Center [...] In 2025, the Seattle Department of Neighborhoods (DON) brought on Denise Colvin as Community Capacity and Safety Manager, a new position centered on accountability and culturally responsive services. Denise oversees contracts between DON and neighborhood organizations that fund community-led approaches to safety in Chinatown International District, South Park, Ballard, and Capitol Hill.  She works closely with organizational leaders to learn more about safety concerns in their neighborhoods and ensure that community voices are integrated into the City’s public safety framework.\n\nA woman with dark skin and long brown hair wearing a floral jacket smiling in front of \n\nDenise Colvin, DON Community Capacity and Safety Manager [...] This fall, DON Staff joined the Seattle Police Department (SPD) at the Filipino Community Center in South Seattle for the new Community SeaStat series, Our City Our Safety. This kickoff event was the result of an ongoing collaboration between the Department of Neighborhoods and Seattle Police Department. Community members in attendance engaged in dialogue with City staff regarding safety in their neighborhood and how community partnerships can help resolve crime and safety issues. Community feedback will be incorporated into SPD’s Seattle-centric policing plan, and DON and SPD plan to hold these meetings once per month in each of SPD’s five precincts moving forward.",
+            "raw_content": null,
+            "id": "e2a23d-01"
+          },
+          {
+            "url": "https://frontporch.seattle.gov/2026/10/28/current-and-former-department-of-neighborhoods-staff-gather-to-celebrate-35-years-of-serving-community",
+            "title": "Current and Former Department of Neighborhoods Staff Gather to Celebrate 35 Years of Serving Community  - Front Porch",
+            "score": 0.361195570974804,
+            "content": "# Current and Former Department of Neighborhoods Staff Gather to Celebrate 35 Years of Serving Community\nOn October 20, 2026, DON’s first director Jim Diers and our current director Quynh Pham welcomed nearly 50 guests spanning 35 years of community-led action and community building both outside and inside the Department.\n\nIn 1988, three years before Mayor Norm Rice established the Department of Neighborhoods, it got its start as the Office of Neighborhoods. Back then, Jim wasn’t so sure they would survive more than a year or two—they had to show results quickly. The Department quickly grew, creating the Neighborhood Matching Fund, then adding Little City Halls, Historic Preservation, P-Patch Community Gardening, Neighborhood Planning, and more until there was a staff of 100. [...] > “As we celebrate the Department of Neighborhoods’ 35th Anniversary, I’ve been thinking about all the people who have carried this department forward over the years. The people who believed government could be something different. Better. Something closer to the people. Our neighbors. Something that listens, that shows up, that makes room for communities to shape their own future. What I love about this work is that it reminds us that a city isn’t just buildings or streets or the decisions made inside City Hall. A city is its people. It’s the relationships we build, the trust we earn, and the moments when someone feels that they belong here.”  \n> -Quynh Pham, DON Director [...] To this day, the Department of Neighborhoods is a model in the nation for community engagement, civic engagement, and our Neighborhood Matching Fund and the P-Patch Community Gardening Program.\n\nJim said it best during the event, “We need to keep the focus on supporting the community to do what it does best. If we do, the community will have our backs, and we’ll be around for many more years.”\n\nThank you for the care you bring to this work, and for the ways you continue to show up for Seattle and for one another. Happy 35th Anniversary Department of Neighborhoods Staff and Alumni! Here’s to the next 35!\n\nFiled Under: Events, Meet Our Team Tagged With: Capitol Hill, DON 35th Anniversary, Events, Seattle Department of Neighborhoods\n\nPrevious",
+            "raw_content": null,
+            "id": "0d356f-02"
+          },
+          {
+            "url": "https://parkways.seattle.gov/2026/07/29/seattle-parks-and-recreation-invites-community-to-learn-more-about-loyal-heights-community-center-renovation-join-us-at-tasty-tunes",
+            "title": "Seattle Parks and Recreation Invites Community To Learn More About Loyal Heights Community Center Renovation - Join Us at Tasty Tunes! - Parkways",
+            "score": 0.2864259988754277,
+            "content": "Seattle Parks and Recreation invites the community to learn more about the Loyal Heights Community Center Renovation Project during the Tasty Tunes festival on Saturday, August 8, 2026, from 1 to 5 pm. Please join us and find our booth at Loyal Heights Community Center, 2101 NW 77th St, Seattle WA 98117.\n\nAt the event, SPR staff will share the schematic designs for the Loyal Heights Community Center Renovation Project and gather your input.\n\nThe renovation project will upgrade aging building structures, convert building mechanical systems from fossil fuels to electric, improve accessibility, and renovate several interior programming spaces to ensure that the center will continue serving the Loyal Heights community for decades to come. [...] If you are unable to join us at the Tasty Tunes event, please visit the engagement hub website after August 8 to review the schematic designs and provide feedback online.\n\nFor more information, visit  or contact Ben Johnson at Ben.Johnson@seattle.gov.",
+            "raw_content": null,
+            "id": "5eb393-03"
+          },
+          {
+            "url": "https://www.seattle.gov/planning-and-community-development/regional-centers-planning/ballard",
+            "title": "Ballard - Planning and Community Development | seattle.gov",
+            "content": "# Ballard\nThe Ballard Regional Center is the newest of Seattle’s seven designated Regional Centers, as outlined in Seattle’s Comprehensive Plan. Ballard is home to a vibrant retail scene, local historic district, and many regional destinations, including music venues, Ballard Locks, and the National Nordic Museum. The Regional Center is also adjacent to an active Manufacturing and Industrial Center (MIC).\n\nKey issues that will be addressed in the Ballard Regional Center Plan include planning for growth by addressing residential compatibility that is adjacent to, but not within, the MIC, connecting people living, working, and visiting the neighborhood, support for small businesses, and accessible and affordable housing. [...] \n\n## Get Involved\nSubscribe for email updates to stay informed on the project’s progress and learn about opportunities to provide input and feedback on the plan, including surveys and events.",
+            "score": 0.26636869707567884,
+            "raw_content": null,
+            "id": "99fdfd-04"
+          },
+          {
+            "url": "https://www.seattle.gov/planning-and-community-development/station-area-planning",
+            "title": "Station Area Planning - Planning and Community Development | seattle.gov",
+            "content": "# Station Area Planning\n## What's Happening Now?\n#### Host Us at Your Event or Meeting\n\nIf your organization would like to host a small group discussion, walking tour, or is hosting an event City staff could attend to share information, please email Katy.Haima@Seattle.gov.\n\n## Upcoming Planning Areas\n\n#### South Downtown Hub\n\nThe City of Seattle, Sound Transit, and King County have been partnering with the community to coordinate planning for multiple projects and explore opportunities to support and grow the legacy of these communities. Learn more about the South Downtown Hub.\n\n#### Ballard Link Extension Station Areas\n\nPlanning for station areas along the Ballard Link Extension will start after station locations are finalized. Learn more about Sound Transit's Ballard Link Extension. [...] \n## Creating a Shared Vision and Action Plans\nDuring this process, we will work with community to plan develop a shared vision, goals, and priorities that address the unique opportunities and needs of each neighborhood.\n\nCity staff learn from and collaborate with residents through surveys, meetings, focus groups, one on one discussion, walking tours, and other events to develop action plans that identify priorities and opportunities specific to each neighborhood for the following topics: Land use, Housing, Transportation, Parks and open space, Community amenities, Environmental health, Arts and culture, and Local businesses.\n\nWe build on input from community members, partners, and past plans to confirm and refine the neighborhood vision. [...] \n## Frequently Asked Questions\n#### How do Station Area/Community Action Plans relate to the Comprehensive Plan?\n\nSeattle's Comprehensive Plan lays out a 20-year vision and roadmap for Seattle's future. The plan guides decisions about where housing and jobs are located, and how the City invests in transportation, utilities, parks, and other public assets. Station Area and Neighborhood Action Plans put the Comprehensive Plan into action at the neighborhood level. Station Area Plans outline detailed action items, policies, projects, and other improvements specific to the needs and context of the unique area. These plans focus on improvements that enhance mobility, access, and livability based on a smaller area around a light rail station.",
+            "score": 0.2124939011598675,
+            "raw_content": null,
+            "id": "7a0338-05"
+          }
+        ],
+        "response_time": 0.01,
+        "request_id": "614b596f-7cf4-49c5-b239-aa00d0ddece5"
+      }
+    },
+    {
+      "label": "council",
+      "tier": 2,
+      "query": "Seattle City Council Ballard Ballard regional center vote public hearing District 6",
+      "params": {
+        "search_depth": "advanced",
+        "max_results": 6,
+        "include_domains": [
+          "seattle.gov",
+          "seattle.legistar.com",
+          "web.seattle.gov",
+          "council.seattle.gov"
+        ],
+        "time_range": "month"
+      },
+      "seconds": 0.19,
+      "error": null,
+      "response": {
+        "query": "Seattle City Council Ballard Ballard regional center vote public hearing District 6",
+        "follow_up_questions": null,
+        "answer": null,
+        "images": [],
+        "results": [
+          {
+            "url": "https://council.seattle.gov/2026/11/19/city-council-moves-balanced-budget-forward-boosting-support-for-public-safety-and-affordability",
+            "title": "City Council moves balanced budget forward, boosting ...",
+            "content": "The Seattle City Council's budget committee, chaired by Councilmember Dan Strauss (District 6), approved the city's 2027-2028 budget today.",
+            "score": 0.14199378,
+            "raw_content": null,
+            "id": "e8229e-00"
+          },
+          {
+            "url": "https://www.seattle.gov/council/members/nilu-jenks/about-nilu",
+            "title": "About Councilmember Nilu Jenks - Council | seattle.gov",
+            "content": "Select Committee on the Families, Education, Preschool, and Promise (FEPP) Levy 6-Year Implementation and Evaluation Plan Select Committee on Federal Administration and Policy Changes Select Committee on the Comprehensive Plan Select Committee on the Library Levy Finance, Native Communities & Tribal Governments Housing, Arts, & Civil Rights Human Services, Labor, & Economic Development Land Use & Sustainability Libraries, Education & Neighborhoods Governance & Utilities Public Safety Parks & City Light Transportation, Waterfront, & Seattle Center Select Labor Committee for 2025-26 2026 Select Budget Committee Select Committee on Seattle Transportation Benefit District Public Comment Tips on Giving Public Comment Visiting City Hall Visitor Sign-in Data Topics News & Media Press Kit [...] Newsletter Signup Legislation & Research Legislative Department Public Records Requests Calendar Elected Officials City Departments News.Seattle.Gov Events Calendar Councilmembers See overviews, staff info, links, and other details about Seattle City Councilmembers Find Your Councilmembers Find your Seattle City Council district and the Councilmembers who represent you Rob Saka District 1 (West Seattle, South Park, Georgetown, and Pioneer Square) Eddie Lin District 2 (South Seattle, Yesler Terrace to Rainier Beach) Joy Hollingsworth District 3 (Central Seattle) Maritza Rivera District 4 (Northeast Seattle) Nilu Jenks District 5 (North Seattle) Dan Strauss District 6 (Northwest Seattle) Bob Kettle District 7 (Downtown to Magnolia, [...] including Queen Anne, Uptown, Westlake, Interbay, Eastlake, South Lake Union, and Belltown) Alexis Mercedes Rinck Position 8 (Citywide, Representing All of Seattle) Dionne Foster Position 9 (Citywide, Representing All of Seattle) Council Meetings View information about Seattle City Council committees and meeting agendas Watch Council Meetings Watch all the Seattle Channel programming of regularly scheduled City Council Meetings Committees and Agendas Find schedules and agendas for the standing and select committees of the council Comment at a Public Meeting Sign up to make public comment for items appear on Seattle City Council agendas Public Comment Tips Learn about recommendations for effective written and verbal communication with",
+            "score": 0.13880617668418602,
+            "raw_content": null,
+            "id": "4bf7fc-01"
+          },
+          {
+            "url": "https://www.seattle.gov/council/members/nilu-jenks",
+            "title": "Nilu Jenks - Council | seattle.gov",
+            "content": "It is a great honor to serve as your District 5 representative on the Seattle City Council.\n\nPlease contact me and my office at any time at Nilu.Jenks@seattle.gov.",
+            "score": 0.08260869312861467,
+            "raw_content": null,
+            "id": "3df82d-02"
+          },
+          {
+            "url": "https://www.seattle.gov/parks/volunteer/volunteer-calendar?trumbaEmbed=view%3Devent%26eventid%3D215230356",
+            "title": "Volunteer Calendar - Parks | seattle.gov",
+            "content": "Community Center Miller Community Center Montlake Community Center Yesler Community Center Northeast Centers Lake City Community Center Laurelhurst Community Center Magnuson Community Center Meadowbrook Community Center Northgate Community Center Ravenna-Eckstein Community Center Northwest Centers Ballard Community Center Bitter Lake Community Center Green Lake Community Center Loyal Heights Community Center Magnolia Community Center Queen Anne Community Center Southeast Centers Jefferson Community Center Rainier Community Center Rainier Beach Community Center Van Asselt Community Center Southwest Centers Alki Community Center (Limited Use Site) Delridge Community Center Hiawatha Community Center High Point Community Center South Park Community Center Pools Pool Fees & Program [...] Descriptions Ballard Pool Colman Pool (West Seattle, summer only) Evans Pool (Green Lake) Helene Madison Pool (Haller Lake) Meadowbrook Pool (Lake City) Medgar Evers Pool (Central District) Mounger Pool (Magnolia, summer only) Queen Anne Pool Rainier Beach Pool Southwest Pool Swim Seattle Wading Pools and Sprayparks Recreation Boating and Fishing Dog Off-Leash Areas & Map Environmental Education & Outdoor Learning for All Ages Environmental Learning Centers Calendar Events & Attractions Museums & Attractions Events, Public Meeting & Volunteer Calendar Park Activation Unit Programming and Events Fitness Rooms and Outdoor Fitness Zones Lifelong Recreation for Adults 50+ Outdoor Recreation 50+ Dementia Friendly Recreation Recreation for [...] Central Community Centers Garfield, International District/Chinatown, Miller, Montlake, Yesler Northeast Community Centers Lake City, Laurelhurst, Magnuson, Meadowbrook, Northgate, Ravenna-Eckstein Northwest Community Centers Ballard, Bitter Lake, Green Lake, Loyal Heights, Magnolia, Queen Anne Southeast Community Centers Jefferson, Rainier, Rainier Beach, Van Asselt Southwest Community Centers Delridge, Hiawatha, High Point, South Park Pools Find and contact your local pool. See schedules, amenities, program descriptions, and fees. Ballard Pool Adjacent to Ballard High School. Features a 25-yard indoor pool with water slide, low dive, rope swing and warm water spa. Colman Pool (West Seattle) A 50-meter, 8-lane Olympic sized heated saltwater pool in West Seattle’s Lincoln Park.",
+            "score": 0.03655946613484068,
+            "raw_content": null,
+            "id": "cff556-03"
+          },
+          {
+            "url": "https://www.seattle.gov/parks/about-us/projects/lake-city-community-center-redevelopment",
+            "title": "Lake City Community Center Redevelopment and Affordable Housing Co-Location - Parks | seattle.gov",
+            "content": "# Lake City Community Center Redevelopment and Affordable Housing Co-Location\nUpdated: November 25, 2026\n\n## Fall 2026\n\nThis project will redevelop the community center at street level and include affordable rental homes on the upper floors. For the latest updates on this project, including progress, timelines, and upcoming events, please visit our engagement hub:",
+            "score": 0.027258056810938933,
+            "raw_content": null,
+            "id": "7f3599-04"
+          },
+          {
+            "url": "https://www.seattle.gov/parks/about-us/contracts-and-partnerships/partnership-opportunities/community-grant-programs/recreation-for-all-grant",
+            "title": "Recreation For All Grant - Parks | seattle.gov",
+            "content": "# Recreation For All Grant\n## 2026 Grant Information\n### Information Sessions Available\nMicrosoft Teams\n\nClick here to join the virtual meeting on 1/14/2026 @ 6:30PM PST\n\nMeeting ID: 243 623 244 386 98\n\nPasscode: 6eL7cE38\n\nDownload Teams | Join on the web\n- January 22 from 6:00pm-8:00pm at Garfield Community Center: 2323 E Cherry St, Seattle, WA 98122\n<!--THE END-->\n- January 28 from 12:30pm-1:30pm. This will be a Virtual Session held on Microsoft Teams:\nMicrosoft Teams\n\nClick here to join the virtual meeting on 1/28/2026 @ 12:30PM PST\n\nMeeting ID: 263 858 021 988 5\n\nPasscode: BP2ns9LL\n\nDownload Teams | Join on the web\n- February 7 from 10:00am-12:00pm at Jefferson Community Center: 3801 Beacon Ave S, Seattle, WA 98108 [...] \n\n## About the Recreation for All Grant\nThe Recreation for All Grant provides financial support to local nonprofit organizations, small businesses, community groups, and individuals to provide culturally relevant programs and events throughout the City of Seattle. Programs or events must be held in City of Seattle Parks and Recreation community centers, parks, or facilities in neighborhoods where health and enrichment disparities are prevalent and serve the funds priority populations and communities including people of color, Indigenous communities, immigrant and refugee populations, persons with disabilities, LGBTQIA+, and intergenerational programs. [...] \n\n### Recreation For All projects must:\n- Take place in a City of Seattle Community Center, Park, or Facility (such as Pool or Environmental Learning Center),\n- Provide recreation classes, projects, programs, or events to underserved communities,\n- Be free to the public.\n### Who can apply?\n- Individuals\n- Local community groups\n- Small businesses working within the identified neighborhoods\n- Non-profit and Not-for-profit organizations\n\\Small businesses and non-profits must be under $150,000 in revenue.\n\nAn adult with three preteens in a paddleboat on a lake, all wearing life jackets. | a boy and a girl crouch on an indoor basketball court, preparing to do drills",
+            "score": 0.02147825493031122,
+            "raw_content": null,
+            "id": "8fa589-05"
+          }
+        ],
+        "response_time": 0.01,
+        "request_id": "1939ce0c-36de-41fd-a650-557ae926ab76"
+      }
+    },
+    {
+      "label": "news",
+      "tier": 3,
+      "query": "Ballard Sunset Hill Loyal Heights Whittier Heights Seattle development proposal city council SDOT",
+      "params": {
+        "search_depth": "advanced",
+        "max_results": 6,
+        "include_domains": [
+          "myballard.com",
+          "seattletimes.com",
+          "mynorthwest.com",
+          "kuow.org",
+          "publicola.com",
+          "theurbanist.org",
+          "king5.com",
+          "kiro7.com",
+          "komonews.com",
+          "southseattleemerald.com"
+        ],
+        "topic": "news",
+        "time_range": "month"
+      },
+      "seconds": 5.72,
+      "error": null,
+      "response": {
+        "query": "Ballard Sunset Hill Loyal Heights Whittier Heights Seattle development proposal city council SDOT",
+        "follow_up_questions": null,
+        "answer": null,
+        "images": [],
+        "results": [
+          {
+            "url": "https://komonews.com/news/local/seattle-seeks-new-jackson-park-name-citing-presidents-forced-removal-of-native-peoples-mayot-katie-wilson-andrew-jackson-public-golf-course-community-trail-of-tears-reservation-history",
+            "title": "Seattle to rename Jackson Park, citing former president’s forced removal of Native peoples - KOMO",
+            "score": 0.0,
+            "published_date": "Sun, 15 Nov 2026 22:04:54 GMT",
+            "content": "Community members may submit proposed names in writing by Dec. 14.\n\nThe Parks Naming Committee will review suggestions and recommend a name to the parks superintendent, who will make the final decision.\n\nProposals should include a brief explanation of how the name fits the city’s criteria, which include the land’s history, natural or geological features, location, and historical or cultural significance. Parks may also be named for people who have been deceased for at least three years and made a significant contribution to local parks, recreation or culture.\n\nThe city encouraged suggestions that reflect the area’s Indigenous history and connections to the land. [...] #### topics:\n* Seattle\n* Jackson Park\n* Andrew Jackson\n* Native American\n* Indian Removal Act\n* Parks Naming Committee\n* Community process\n* Renaming\nSEATTLE (KOMO) — Seattle Mayor Katie Wilson has directed Seattle Parks and Recreation to begin a community process to rename Jackson Park after ongoing concerns about the legacy of its namesake, former president Andrew Jackson.\n\nThe city said the effort follows renewed community interest in a name that better reflects the land’s history and cultural significance, as well as Seattle’s values.\n\nSEE ALSO | Seattle to remove César Chávez name from public park amid sexual abuse allegations [...] \"Jackson Park was named for former President Andrew Jackson, whose legacy includes policies that forcibly displaced Native American peoples from their ancestral lands. Community members have raised concerns about continuing to honor this history through the name of a public park and have called for a name that is more culturally appropriate and reflective of Seattle’s values,\" a press release issued by the mayor reads.\n\nJackson signed the Indian Removal Act of 1830 into law, which forcibly removed numerous tribes from their ancestral lands and resulted in the deaths of thousands of people and subjugation of tens of thousands more.\n\nSeattle's Jackson Park is at 1000 NE 135th St. in north Seattle and includes natural areas, trails and the Jackson Park Golf Course.",
+            "raw_content": null,
+            "id": "93eeae-00"
+          },
+          {
+            "url": "https://www.seattletimes.com/seattle-news/law-justice/police-investigate-shooting-in-ballard/",
+            "title": "Ballard shooting leaves man with gunshot wound to chest - The Seattle Times",
+            "score": 0.0,
+            "published_date": "Tue, 24 Nov 2026 02:33:33 GMT",
+            "content": "# Ballard shooting leaves man with gunshot wound to chest\n\nBy \n\nShauna Sowersby\n\nSeattle Times state politics reporter\n\nA man was in serious condition Monday evening after a shooting in Ballard left him with a gunshot wound to the chest, Seattle police said.\n\nSee more Seattle Times content on Google\n## Most Read Local Stories\n* Sea-Tac officials 'outraged' by ICE ambush as passengers boarded plane  WATCH\n* Lawyer: Father, daughter arrested by ICE at Sea-Tac were going to baptism  WATCH\n* Seattle forecast: Thanksgiving week serves up storms, coastal flooding\n* Sea-Tac ICE arrest: What we know\n* Homeless people now stay in WA shelters for months. Are they tenants? [...] Skip to content\n\nSkip Ad\n\nLaw & Justice\n* Law & Justice\n* Local News\n* Northwest [...] The Seattle Times closes comments on particularly sensitive stories. If you would like to share your thoughts or experiences in relation to this story, please email the reporter or submit a letter to be considered for publication in our Opinion section. You can read more about our community policies here.\n\nRecommended in\n\nAdvertising\n\nSkip Ad Skip Ad Skip Ad\n\nSkip Ad\n\nSkip Ad\n\nGo to homepage\n\n### Black Friday sale! Get 3 months of unlimited digital access for 50¢\n\nSubscribe now\n\nCancel anytime\n\nLooking for a print subscription?View more offers\n\nAlready a subscriber?Log in",
+            "raw_content": null,
+            "id": "abccf9-01"
+          },
+          {
+            "url": "https://www.kuow.org/law/2026-12-03/seattle-public-schools-students-walk-out-in-protest-of-i-638",
+            "title": "Seattle Public Schools students walk out in protest of law banning trans girls from girls’ sports - KUOW",
+            "score": 0.0,
+            "published_date": "Thu, 03 Dec 2026 20:22:46 GMT",
+            "content": "9 of 11  — MF\\_I638WalkoutRally11.jpg\n\nChristopher Hanson, a music teacher at Roosevelt High School, arrives to a student rally in protest of Initiative 638, on Thursday, December 3, 2026, at City Hall Park in Seattle.\n\nKUOW Photo/Megan Farmer\n\n10 of 11  — MF\\_I638WalkoutRally08.jpg\n\nSeattle Public School students gather for a rally after walking out of class in protest of Initiative 638, on Thursday, December 3, 2026, at City Hall Park in Seattle.\n\nKUOW Photo/Megan Farmer\n\n11 of 11  — MF\\_I638WalkoutRally15.jpg\n\nSeattle Public Schools students gather for a rally after walking out of class in protest of Initiative 638, on Thursday, December 3, 2026, at City Hall Park in Seattle.\n\nKUOW Photo/Megan Farmer [...] KUOW Photo/Megan Farmer\n\n4 of 11  — MF\\_I638WalkoutRally17.jpg\n\nA Seattle Public Schools student holds a handmade sign reading ‘Why do you want to see kids genitals, Perv?’ during a rally in protest of Initiative 638 on Thursday, December 3, 2026, at City Hall Park in Seattle.\n\nKUOW Photo/Megan Farmer\n\n5 of 11  — MF\\_I638WalkoutRally04.jpg\n\nA large crowd of Seattle Public Schools students walked out of class in protest of Initiative 368, gathering for a rally on Thursday, December 3, 2026, at City Hall Park in Seattle.\n\nKUOW Photo/Megan Farmer\n\n6 of 11  — MF\\_I638WalkoutRally14.jpg\n\nSeattle Public Schools students cheer for a speaker after walking out of class in protest of Initiative 368, on Thursday, December 3, 2026, at a rally at City Hall Park in Seattle.\n\nKUOW Photo/Megan Farmer [...] 1 of 11  — MF\\_I638WalkoutRally02.jpg\n\nRobin, a sophomore at Ingraham High School, leads a chant as Seattle Public Schools students gathered in protest of Initiative 638 after walking out school, on Thursday, December 3, 2026, at City Hall Park in Seattle.\n\nKUOW Photo/Megan Farmer\n\n2 of 11  — MF\\_I638WalkoutRally03.jpg\n\nCharlotte, a senior at Ingraham High School, speaks to a large crowd of Seattle Public Schools students on Thursday, December 3, 2026, at City Hall Park in Seattle. Students walked out of class in protest of Initiative 638.\n\nKUOW Photo/Megan Farmer\n\n3 of 11  — MF\\_I638WalkoutRally06.jpg\n\nSeattle Public Schools students cheer for a speaker after walking out of class in protest of Initiative 638, on Thursday, December 3, 2026, at City Hall Park in Seattle.",
+            "raw_content": null,
+            "id": "020368-02"
+          },
+          {
+            "url": "https://www.seattletimes.com/seattle-news/law-justice/suspicious-package-disrupts-light-rail-in-shoreline/",
+            "title": "Suspicious package disrupts light rail in Shoreline - The Seattle Times",
+            "score": 0.0,
+            "published_date": "Sat, 28 Nov 2026 05:00:51 GMT",
+            "content": "See more Seattle Times content on Google [...] Skip to content\n\nLaw & Justice\n* Law & Justice\n* Local News",
+            "raw_content": null,
+            "id": "80cb6c-03"
+          },
+          {
+            "url": "https://mynorthwest.com/chokepoints/revive-i-5-seattle-wsdot/4306562",
+            "title": "WSDOT releases Revive I-5 schedule, reducing southbound lanes in Seattle for much of 2027 - MyNorthwest.com",
+            "score": 0.0,
+            "published_date": "Tue, 01 Dec 2026 21:57:56 GMT",
+            "content": "CHOKEPOINTS\n\n# WSDOT releases Revive I-5 schedule, reducing southbound lanes in Seattle for much of 2027\n\nDec 1, 2026, 1:57 PM | Updated: 3:04 pm\n\nRevive I-5 in progress in Seattle. (Photo: Chris Sullivan, KIRO Newsradio)\n\n(Photo: Chris Sullivan, KIRO Newsradio)\n\nBY CHRIS SULLIVAN AND JASON SUTICH\n\n  \n\nMyNorthwest.com\n\nWe now know what life on I-5 in Seattle will look like in 2027.\n\nThe Washington State Department of Transportation (WSDOT) will close two lanes of southbound I-5 across the Ship Canal Bridge for most of next year. The closures are expected to start between February 26 and March 1, 2027. [...] Advanced notice will be provided for each ramp closure as WSDOT’s construction schedule is finalized.\n\nThis is only the next phase of Revive I-5.\n\nAfter this work on the Ship Canal Bridge, WSDOT will turn its attention to repairing I-5 between the bridge and Northgate. That’s expected to take several more years.\n\nWSDOT advised all travelers to anticipate long-term impacts to travel. Drivers may need to seek alternate routes, alter departure times, or use other methods of transportation such as transit, if possible.\n\n“Southbound construction will have similar traffic impacts as northbound construction had in 2026 but will vary in intensity and time,” the department stated. [...] To finish off the year, a final weekend-long full closure of southbound I-5 will take place on a date yet to be confirmed. The work will allow crews to remove the work zone and finish up its major preservation work on the Ship Canal Bridge.\n\n“The schedule represents WSDOT’s current construction plan,” WSDOT stated. “Weather, conditions discovered beneath the bridge deck overlay, and other construction-related challenges may affect these milestones. WSDOT will continue to provide updates as construction progresses.”\n\n### I-5 ramp closures:\n\nThere will also be several necessary ramp closures during the Revive I-5 construction.\n\nThe closures include:",
+            "raw_content": null,
+            "id": "1321c6-04"
+          },
+          {
+            "url": "https://www.theurbanist.org/harborview-injury-center-recommends-nightly-e-scooter-curfew/",
+            "title": "Harborview Injury Center Recommends Nightly E-Scooter Curfew - The Urbanist",
+            "score": 0.0,
+            "published_date": "Fri, 27 Nov 2026 21:53:59 GMT",
+            "content": "###### Manion Task Force Calls for Changes to Involuntary Treatment\n* Next Article\n###### Washington Senate Consolidates Land Use Committees Under Pro-Housing Chair\n\n###### Ryan Packer\n\nRyan Packer has written for The Urbanist since 2015 and is now reporting full-time as Contributing Editor. They cover transportation, land use, public space, traffic safety, and community meetings. They live in Seattle's Capitol Hill neighborhood.\n#### Recent Posts\n\n###### Washington Senate Consolidates Land Use Committees Under Pro-Housing Chair\n* Ryan Packer\nNovember 28, 2026\n###### Manion Task Force Calls for Changes to Involuntary Treatment\n* Amy Sundberg\nNovember 27, 2026\n###### Op-Ed: Emerald City Trail Is an Ideal Guide to Seattle’s Olmsted History\n* Valentina Vaneeva\nNovember 26, 2026 [...] A curfew, especially one starting as early as 9pm, would be a dramatic change, and one that several members of the King County Board of Health pushed back on.\n\n\"Nine o'clock seems very early to eliminate the accessibility of these devices for people who are commuting. So I'd like your body of of experts to consider moving that curfew to a later time,\" said Katherine Gudgel, Director of Community Programs at HealthPoint, in comments that were echoed by Seattle Councilmember Dionne Foster.\n\n\"I think there's a lot of folks that work late that may use this, [I'm] especially thinking about folks in the hospitality industry,\" Burien Councilmember Hugo Garcia said.\n\nUnsurprisingly, Lime isn't on board with the idea either. [...] Unsurprisingly, Lime isn't on board with the idea either.\n\n\"We don’t think a blanket 9 p.m. to 5 a.m. curfew is the right approach for Seattle. That’s an eight-hour restriction that would affect evening and early-morning commutes, including people working shifts that don’t fit a nine-to-five schedule,\" Parker Dawson, Lime's Senior Regional Lead of Government Relations for the Pacific Northwest, told The Urbanist. \"Before taking away a transportation option for those hours, we need to understand who relies on it and what alternatives they actually have.\"\n\nIn a letter sent this week in response to the Board of Health presentation, Dawson noted that its incident rate per one million Lime rides in Seattle declined 26.6% between 2024 and 2025.",
+            "raw_content": null,
+            "id": "cceeed-05"
+          }
+        ],
+        "response_time": 5.55,
+        "request_id": "5b98c820-a6b0-4852-ab24-c73beda1cb5e"
+      }
+    }
+  ],
+  "web_dropped": [
+    {
+      "url": "https://www.seattle.gov/documents/Departments/SDOT/BikeProgram/BGT/TechC.pdf",
+      "title": "https://www.seattle.gov/documents/Departments/SDOT/BikeProgram/BGT/TechC.pdf",
+      "category": "sdot",
+      "drop_reason": "stale",
+      "dates_found": [
+        "2015-07-15"
+      ],
+      "local_mentions": [
+        "NW Market St",
+        "15th Ave NW",
+        "24th Ave NW",
+        "Ballard"
+      ]
+    },
+    {
+      "url": "https://www.seattle.gov/documents/Departments/SDOT/About/Funding/Levy/Reports/2026%20Seattle%20Transportation%20Levy%20Delivery%20Plan.pdf",
+      "title": "2026 Seattle Transportation Levy Delivery Plan",
+      "category": "sdot",
+      "drop_reason": "not local",
+      "dates_found": [],
+      "local_mentions": [
+        "NW Market St",
+        "15th Ave NW",
+        "24th Ave NW",
+        "Ballard"
+      ]
+    },
+    {
+      "url": "https://www.seattle.gov/documents/Departments/SDOT/About/Funding/Levy/2025_SDOT_Transportation_Levy%20Delivery_Plan.pdf",
+      "title": "[PDF] 2025 Annual Delivery Plan - Seattle.gov",
+      "category": "sdot",
+      "drop_reason": "not local",
+      "dates_found": [],
+      "local_mentions": [
+        "NW Market St",
+        "15th Ave NW",
+        "24th Ave NW",
+        "Ballard"
+      ]
+    },
+    {
+      "url": "https://seattle.legistar.com/LegislationDetail.aspx?ID=8212586&GUID=CD045E0B-B67A-4727-A95D-268965BD94B8&Options=&Search=&ref=theurbanist.org&FullText=1",
+      "title": "SEATTLE CITY COUNCIL - Record No: CB 121296",
+      "category": "sdot",
+      "drop_reason": "not local",
+      "dates_found": [],
+      "local_mentions": []
+    },
+    {
+      "url": "https://frontporch.seattle.gov/2026/01/25/everybody-deserves-to-feel-safe-how-the-city-of-seattle-is-investing-in-collaborative-solutions-to-community-safety",
+      "title": "Everybody Deserves to Feel Safe: How the City of Seattle is Investing in Collaborative Solutions to Community Safety  - Front Porch",
+      "category": "parks_planning",
+      "drop_reason": "stale",
+      "dates_found": [
+        "2026-04-09",
+        "2026-06-10"
+      ],
+      "local_mentions": [
+        "Ballard"
+      ]
+    },
+    {
+      "url": "https://frontporch.seattle.gov/2026/10/28/current-and-former-department-of-neighborhoods-staff-gather-to-celebrate-35-years-of-serving-community",
+      "title": "Current and Former Department of Neighborhoods Staff Gather to Celebrate 35 Years of Serving Community  - Front Porch",
+      "category": "parks_planning",
+      "drop_reason": "not local",
+      "dates_found": [
+        "2026-10-20"
+      ],
+      "local_mentions": []
+    },
+    {
+      "url": "https://council.seattle.gov/2026/11/19/city-council-moves-balanced-budget-forward-boosting-support-for-public-safety-and-affordability",
+      "title": "City Council moves balanced budget forward, boosting ...",
+      "category": "council",
+      "drop_reason": "not local",
+      "dates_found": [],
+      "local_mentions": []
+    },
+    {
+      "url": "https://www.seattle.gov/council/members/nilu-jenks/about-nilu",
+      "title": "About Councilmember Nilu Jenks - Council | seattle.gov",
+      "category": "council",
+      "drop_reason": "not local",
+      "dates_found": [],
+      "local_mentions": []
+    },
+    {
+      "url": "https://www.seattle.gov/council/members/nilu-jenks",
+      "title": "Nilu Jenks - Council | seattle.gov",
+      "category": "council",
+      "drop_reason": "not local",
+      "dates_found": [],
+      "local_mentions": []
+    },
+    {
+      "url": "https://www.seattle.gov/parks/volunteer/volunteer-calendar?trumbaEmbed=view%3Devent%26eventid%3D215230356",
+      "title": "Volunteer Calendar - Parks | seattle.gov",
+      "category": "council",
+      "drop_reason": "not local",
+      "dates_found": [],
+      "local_mentions": [
+        "Loyal Heights",
+        "Ballard"
+      ]
+    },
+    {
+      "url": "https://www.seattle.gov/parks/about-us/projects/lake-city-community-center-redevelopment",
+      "title": "Lake City Community Center Redevelopment and Affordable Housing Co-Location - Parks | seattle.gov",
+      "category": "council",
+      "drop_reason": "not local",
+      "dates_found": [
+        "2026-11-25"
+      ],
+      "local_mentions": []
+    },
+    {
+      "url": "https://www.seattle.gov/parks/about-us/contracts-and-partnerships/partnership-opportunities/community-grant-programs/recreation-for-all-grant",
+      "title": "Recreation For All Grant - Parks | seattle.gov",
+      "category": "council",
+      "drop_reason": "not local",
+      "dates_found": [
+        "2026-01-14",
+        "2026-01-28",
+        "2027-01-22",
+        "2027-01-28",
+        "2027-02-07"
+      ],
+      "local_mentions": []
+    },
+    {
+      "url": "https://komonews.com/news/local/seattle-seeks-new-jackson-park-name-citing-presidents-forced-removal-of-native-peoples-mayot-katie-wilson-andrew-jackson-public-golf-course-community-trail-of-tears-reservation-history",
+      "title": "Seattle to rename Jackson Park, citing former president’s forced removal of Native peoples - KOMO",
+      "category": "news",
+      "drop_reason": "not local",
+      "dates_found": [
+        "2026-11-15",
+        "2026-12-14"
+      ],
+      "local_mentions": []
+    },
+    {
+      "url": "https://www.kuow.org/law/2026-12-03/seattle-public-schools-students-walk-out-in-protest-of-i-638",
+      "title": "Seattle Public Schools students walk out in protest of law banning trans girls from girls’ sports - KUOW",
+      "category": "news",
+      "drop_reason": "not local",
+      "dates_found": [
+        "2026-12-03"
+      ],
+      "local_mentions": []
+    },
+    {
+      "url": "https://www.seattletimes.com/seattle-news/law-justice/suspicious-package-disrupts-light-rail-in-shoreline/",
+      "title": "Suspicious package disrupts light rail in Shoreline - The Seattle Times",
+      "category": "news",
+      "drop_reason": "not local",
+      "dates_found": [
+        "2026-11-28"
+      ],
+      "local_mentions": []
+    },
+    {
+      "url": "https://mynorthwest.com/chokepoints/revive-i-5-seattle-wsdot/4306562",
+      "title": "WSDOT releases Revive I-5 schedule, reducing southbound lanes in Seattle for much of 2027 - MyNorthwest.com",
+      "category": "news",
+      "drop_reason": "not local",
+      "dates_found": [
+        "2026-12-01",
+        "2027-02-26",
+        "2027-03-01"
+      ],
+      "local_mentions": []
+    },
+    {
+      "url": "https://www.theurbanist.org/harborview-injury-center-recommends-nightly-e-scooter-curfew/",
+      "title": "Harborview Injury Center Recommends Nightly E-Scooter Curfew - The Urbanist",
+      "category": "news",
+      "drop_reason": "not local",
+      "dates_found": [
+        "2026-11-26",
+        "2026-11-27",
+        "2026-11-28"
+      ],
+      "local_mentions": []
+    }
+  ],
+  "claude_input": {
+    "today": "2026-12-12",
+    "resident": {
+      "neighborhood_id": "ballard",
+      "address": "Ballard",
+      "neighborhood": "Ballard",
+      "council_district": "6",
+      "council_member": "District 6 — Dan Strauss",
+      "neighborhood_council_districts": {
+        "6": 1.0
+      }
+    },
+    "neighborhood_context": {
+      "sub_neighborhoods": [
+        "Sunset Hill",
+        "Loyal Heights",
+        "Whittier Heights",
+        "Adams",
+        "West Woodland",
+        "Salmon Bay",
+        "Shilshole"
+      ],
+      "streets": [
+        "NW Market St",
+        "Ballard Ave NW",
+        "Leary Ave NW",
+        "Leary Way NW",
+        "15th Ave NW",
+        "24th Ave NW",
+        "NW 65th St",
+        "Shilshole Ave NW",
+        "NW 56th St",
+        "20th Ave NW"
+      ],
+      "landmarks": [
+        "Ballard Locks",
+        "Ballard Commons Park",
+        "Ballard Bridge",
+        "Ballard Link Extension",
+        "Ballard Library",
+        "Golden Gardens"
+      ],
+      "zips": [
+        "98107",
+        "98117"
+      ],
+      "plan_center": [
+        "Ballard regional center",
+        "Ballard Hub Urban Village",
+        "Ballard-Interbay"
+      ],
+      "design_review_board": "Northwest"
+    },
+    "search_results": [
+      {
+        "category": "sdci_notice",
+        "source_tier": 1,
+        "title": "Director's Analysis and Decision: 1447 NW 65TH ST (3036782-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3036782-LU",
+        "published_date": "2026-12-07",
+        "content": "SDCI Land Use Information Bulletin (December 07, 2026): Director's Analysis and Decision for project 3036782-LU at 1447 NW 65TH ST. Status: Published. Land Use application to allow a 5-story, 60-unit apartment building with retail. Parking for 29 vehicles proposed. Existing structure to be demolished. Early Design Guidance conducted under 3024352-EG. Notice: 2026-12-07. Appeals must be submitted by: 2026-12-21 (to the Seattle Hearing Examiner).",
+        "project_number": "3036782-LU",
+        "address": "1447 NW 65TH ST",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": "2026-12-21",
+        "meeting_date": null,
+        "routine": false,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "West Woodland"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdci_permit",
+        "source_tier": 1,
+        "title": "6400 8TH AVE NW (3044422-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3044422-LU",
+        "published_date": "2026-10-26",
+        "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3044422-LU at 6400 8TH AVE NW. Status: Reviews In Process. Council Land Use Action to allow a contract rezone for a parcel of land from Neighborhood Commercial 2 with a 40-foot height limit and Mandatory Housing Affordability overlay (NC2P-40 (M) and Lowrise 1 with a Mandatory Housing Affordability overlay (LR1 (M)) to Neighborhood Commercial 2 with a 65-foot height limit and Mandatory Housing Affordability overlay (NC2P-65 (M10)). Pedestrian overlay to remain. Project includes future construction of a 6-story, 300-unit apartment building with retail. Parking for 274 vehicles proposed. Existing building to be demolished. Applied: 2026-10-26. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+        "project_number": "3044422-LU",
+        "address": "6400 8TH AVE NW",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": null,
+        "meeting_date": null,
+        "routine": false,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "West Woodland"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdci_permit",
+        "source_tier": 1,
+        "title": "7001 SEAVIEW AVE NW (3044424-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3044424-LU",
+        "published_date": "2026-09-03",
+        "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3044424-LU at 7001 SEAVIEW AVE NW. Status: Reviews In Process. Shoreline Substantial Development application to allow installation of an electrical vehicle charger and associated infrastructure for Port of Seattle Waterfront Fleet assets (Shilshole Bay Marina). Applied: 2026-09-03. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+        "project_number": "3044424-LU",
+        "address": "7001 SEAVIEW AVE NW",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": null,
+        "meeting_date": null,
+        "routine": false,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "Sunset Hill"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdci_permit",
+        "source_tier": 1,
+        "title": "7034 15TH AVE NW (3041140-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3041140-LU",
+        "published_date": "2025-06-02",
+        "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3041140-LU at 7034 15TH AVE NW. Status: Issued. Land use application to allow a 5-story, 16-unit apartment building with restaurant. Parking for 6 vehicles proposed. Early Design Guidance conducted under 3041387-EG. Applied: 2025-06-02. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+        "project_number": "3041140-LU",
+        "address": "7034 15TH AVE NW",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": null,
+        "meeting_date": null,
+        "routine": false,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "Whittier Heights"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdci_permit",
+        "source_tier": 1,
+        "title": "3046 NW 64TH ST (3043825-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043825-LU",
+        "published_date": "2026-09-21",
+        "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043825-LU at 3046 NW 64TH ST. Status: Ready for Publication. Land Use Application to subdivide one development site into four unit lots. The construction of residential units is under Project #7125875-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-09-21. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+        "project_number": "3043825-LU",
+        "address": "3046 NW 64TH ST",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": null,
+        "meeting_date": null,
+        "routine": true,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "Ballard"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdci_permit",
+        "source_tier": 1,
+        "title": "1740 NW MARKET ST (3044533-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3044533-LU",
+        "published_date": "2026-09-15",
+        "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3044533-LU at 1740 NW MARKET ST. Status: Reviews In Process. Land Use Application to allow modification to the Mandatory Housing Affordability (MHA) payment. Applied: 2026-09-15. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+        "project_number": "3044533-LU",
+        "address": "1740 NW MARKET ST",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": null,
+        "meeting_date": null,
+        "routine": true,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "Ballard"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdci_permit",
+        "source_tier": 1,
+        "title": "7012 13TH AVE NW (3044385-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3044385-LU",
+        "published_date": "2026-09-11",
+        "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3044385-LU at 7012 13TH AVE NW. Status: Corrections Required. Land Use Application to subdivide one development site into three unit lots. The construction of residential units is under Project #7078249-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-09-11. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+        "project_number": "3044385-LU",
+        "address": "7012 13TH AVE NW",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": null,
+        "meeting_date": null,
+        "routine": true,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "Whittier Heights"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdci_permit",
+        "source_tier": 1,
+        "title": "6712 14TH AVE NW (3043194-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043194-LU",
+        "published_date": "2026-09-10",
+        "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043194-LU at 6712 14TH AVE NW. Status: Ready for Publication. Land Use Application to subdivide one development site into four unit lots. The construction of residential units is under Project #7099413-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-09-10. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+        "project_number": "3043194-LU",
+        "address": "6712 14TH AVE NW",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": null,
+        "meeting_date": null,
+        "routine": true,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "Whittier Heights"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdci_permit",
+        "source_tier": 1,
+        "title": "942 NW 58TH ST (3044119-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3044119-LU",
+        "published_date": "2026-08-17",
+        "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3044119-LU at 942 NW 58TH ST. Status: Corrections Required. Land Use Application to subdivide one development site into three unit lots. The construction of residential units is under Project #7112365-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-08-17. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+        "project_number": "3044119-LU",
+        "address": "942 NW 58TH ST",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": null,
+        "meeting_date": null,
+        "routine": true,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "West Woodland"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdci_permit",
+        "source_tier": 1,
+        "title": "3021 NW 62ND ST (3043261-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043261-LU",
+        "published_date": "2026-07-16",
+        "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043261-LU at 3021 NW 62ND ST. Status: Final Reviews Completed. Land Use Application to subdivide one development site into two unit lots. The construction of residential units is under Project #7102188-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-07-16. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+        "project_number": "3043261-LU",
+        "address": "3021 NW 62ND ST",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": null,
+        "meeting_date": null,
+        "routine": true,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "Ballard"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdci_permit",
+        "source_tier": 1,
+        "title": "7324 27TH AVE NW (3043322-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043322-LU",
+        "published_date": "2026-07-01",
+        "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043322-LU at 7324 27TH AVE NW. Status: Reviews In Process. Land Use Application to subdivide one development site into three unit lots. The construction of residential units is under Project #7105086-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-07-01. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+        "project_number": "3043322-LU",
+        "address": "7324 27TH AVE NW",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": null,
+        "meeting_date": null,
+        "routine": true,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "Loyal Heights"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdci_permit",
+        "source_tier": 1,
+        "title": "7711 15TH AVE NW (3044190-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3044190-LU",
+        "published_date": "2026-05-24",
+        "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3044190-LU at 7711 15TH AVE NW. Status: Corrections Required. Land Use Application to subdivide one development site into four unit lots. The construction of residential units is under Project #7080341-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-05-24. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+        "project_number": "3044190-LU",
+        "address": "7711 15TH AVE NW",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": null,
+        "meeting_date": null,
+        "routine": true,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "Loyal Heights"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdci_permit",
+        "source_tier": 1,
+        "title": "7709 15TH AVE NW (3044189-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3044189-LU",
+        "published_date": "2026-05-24",
+        "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3044189-LU at 7709 15TH AVE NW. Status: Corrections Required. Land Use Application to subdivide one development site into four unit lots. The construction of residential units is under Project #7078156-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-05-24. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+        "project_number": "3044189-LU",
+        "address": "7709 15TH AVE NW",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": null,
+        "meeting_date": null,
+        "routine": true,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "Loyal Heights"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdci_permit",
+        "source_tier": 1,
+        "title": "7017 20TH AVE NW (3043758-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043758-LU",
+        "published_date": "2026-05-20",
+        "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043758-LU at 7017 20TH AVE NW. Status: Ready for Publication. Land Use Application to subdivide one development site into four unit lots. The construction of residential units is under Project #7122636-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-05-20. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+        "project_number": "3043758-LU",
+        "address": "7017 20TH AVE NW",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": null,
+        "meeting_date": null,
+        "routine": true,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "Loyal Heights"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdci_permit",
+        "source_tier": 1,
+        "title": "3002 NW 66TH ST (3043414-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043414-LU",
+        "published_date": "2026-05-01",
+        "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043414-LU at 3002 NW 66TH ST. Status: Corrections Required. Land Use Application to subdivide one development site into four unit lots. The construction of residential units is under Project #7109888-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-05-01. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+        "project_number": "3043414-LU",
+        "address": "3002 NW 66TH ST",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": null,
+        "meeting_date": null,
+        "routine": true,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "Sunset Hill"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdci_permit",
+        "source_tier": 1,
+        "title": "8352 29TH AVE NW (3043620-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043620-LU",
+        "published_date": "2026-04-28",
+        "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043620-LU at 8352 29TH AVE NW. Status: Published. Land Use Application to subdivide one development site into four unit lots. The construction of residential units is under Project #7069442-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-04-28. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+        "project_number": "3043620-LU",
+        "address": "8352 29TH AVE NW",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": null,
+        "meeting_date": null,
+        "routine": true,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "Sunset Hill"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdci_permit",
+        "source_tier": 1,
+        "title": "7754 21ST AVE NW (3043861-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043861-LU",
+        "published_date": "2026-02-12",
+        "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043861-LU at 7754 21ST AVE NW. Status: Published. Land Use Application to subdivide one development site into three unit lots. The construction of residential units is under Project #7081133-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-02-12. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+        "project_number": "3043861-LU",
+        "address": "7754 21ST AVE NW",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": null,
+        "meeting_date": null,
+        "routine": true,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "Loyal Heights"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdci_permit",
+        "source_tier": 1,
+        "title": "7760 21ST AVE NW (3043831-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043831-LU",
+        "published_date": "2026-02-05",
+        "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043831-LU at 7760 21ST AVE NW. Status: Published. Land Use Application to subdivide one development site into three unit lots. The construction of residential units is under Project #7077917-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-02-05. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+        "project_number": "3043831-LU",
+        "address": "7760 21ST AVE NW",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": null,
+        "meeting_date": null,
+        "routine": true,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "Loyal Heights"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdci_permit",
+        "source_tier": 1,
+        "title": "7750 21ST AVE NW (3043830-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3043830-LU",
+        "published_date": "2026-02-05",
+        "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3043830-LU at 7750 21ST AVE NW. Status: Published. Land Use Application to subdivide one development site into three unit lots. The construction of residential units is under Project #7081134-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2026-02-05. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+        "project_number": "3043830-LU",
+        "address": "7750 21ST AVE NW",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": null,
+        "meeting_date": null,
+        "routine": true,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "Loyal Heights"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdci_permit",
+        "source_tier": 1,
+        "title": "2201 NW 62ND ST (3042125-LU)",
+        "url": "https://web.seattle.gov/sdci/ShapingSeattle/buildings/Details/3042125-LU",
+        "published_date": "2024-08-21",
+        "content": "Seattle Open Data: Land Use Permits (ht3q-kdvx): Master Use Permit for project 3042125-LU at 2201 NW 62ND ST. Status: Published. Land Use Application to subdivide one development site into three unit lots. The construction of residential units is under Project #6925638-CN. This subdivision of property is only for the purpose of allowing sale or lease of the unit lots. Development standards will be applied to the original parcel and not to each of the new unit lots. Applied: 2024-08-21. No public comment deadline is published yet; neighbors can comment on the project page before SDCI decides.",
+        "project_number": "3042125-LU",
+        "address": "2201 NW 62ND ST",
+        "council_district": "6",
+        "comment_deadline": null,
+        "appeal_deadline": null,
+        "meeting_date": null,
+        "routine": true,
+        "located_by": "coordinates",
+        "local_mentions": [
+          "Ballard"
+        ],
+        "score": 1.0
+      },
+      {
+        "category": "sdot",
+        "source_tier": 2,
+        "title": "Sound Transit announces timeline for building light rail to Ballard - Seattle City Council Blog",
+        "url": "https://council.seattle.gov/2026/07/31/sound-transit-announces-timeline-for-building-light-rail-to-ballard",
+        "published_date": null,
+        "content": "Sound Transit announced today that the Ballard Light Rail Extension could begin service to Market Street in Ballard by 2042 if it is able to close the project’s funding gap by 2033.\n\n“As a board and an agency, we are united in our commitment to deliver the full Ballard Light Rail Extension and all voter-approved ST3 projects,” said King County Executive Girmay Zahilay (Sound Transit Board Member). “The information provided by Sound Transit today shows we can deliver light rail to Market Street in 2042 if we stay focused over the next 7 years on finding cost savings and additional financial capacity. I’m ready to do everything in my capacity as a board member and regional leader to make this happen.” [...] Sound Transit’s North King County Board Members, including King County Executive Girmay Zahilay, Seattle Mayor Katie Wilson, King County Councilmember Teresa Mosqueda, and Seattle City Councilmember Dan Strauss pushed for changes to that plan in support of Ballard light rail. One of those was an amendment, sponsored by Councilmember Strauss, that required Sound Transit to provide the public with a date range for building light rail to Ballard by August 1, as they have now done.\n\nBallard Link Extension Timeline\n\nThe full Ballard Link Extension from Chinatown-International District to Market Street in Ballard could open as soon as 2042 if Sound Transit further reduces project costs, increases financial capacity, and secures the remaining construction funding. [...] “We appreci",
+        "score": 0.42607203750453226,
+        "local_mentions": [
+          "Ballard Link Extension",
+          "Ballard"
+        ],
+        "dates_found": [
+          "2026-08-01"
+        ]
+      },
+      {
+        "category": "sdot",
+        "source_tier": 2,
+        "title": "[PDF] Ballard Interbay Northend Manufacturing and Industrial ... - Seattle.gov",
+        "url": "https://www.seattle.gov/documents/departments/opcd/ongoinginitiatives/industrialmaritimestrategy/opcddraftbinmanufacturingindustrialcentersubareaplan.pdf",
+        "published_date": null,
+        "content": " of the BINMIC sits on Elliott Bay - a partially enclosed saltwater embayment on Puget Sound. The BINMIC is approximately 1,458 acres in size. It includes the lowlands along 15th/Elliot Ave Wand rail tracks stretching from the north side of Elliott Bay (Terminal 91) to Salmon Bay and Fisherman’s Terminal (including the grain terminal, the Balmer Yard, and the Ballard Terminal Shortline Railway). The BINMIC includes shoreline lands along the Lake Washington Ship Canal and uplands adjacent to the Ballard Regional Center. Uplands portions of the BINMIC contain legacy industrial uses, an emerging cluster of breweries and food processors, makers, and sales and services that support maritime uses. The BINMIC also includes technology companies and other office-based uses. This subarea plan for the BINMIC complements broader citywide Comprehensive Plan land use policies for industrial areas with specific geographic guidance tailored to the BINMIC's unique characteristics. Informed by the City’s 2023 Industrial and Maritime Strategy (see discussion below), this plan aims to sustain and enhance the industrial vitality of the BINMIC, ensuring its ongoing significance as a key economic asset to the city and region. Citywide Industrial and Maritime Strategy In 2019, the City began a planning process that led to the creation of the Industrial and Maritime Strategy. The process culminated in July of 2023 when the City Council adopted a set of new and amended policies in the Comprehensive Pl",
+        "score": 0.3863521062324857,
+        "local_mentions": [
+          "Leary Way NW",
+          "NW Market St",
+          "15th Ave NW",
+          "Ballard"
+        ],
+        "dates_found": [],
+        "extracted": true
+      },
+      {
+        "category": "transit",
+        "source_tier": 2,
+        "title": "Sound Transit announces public meetings during Ballard Link Extension public comment period | Sound Transit",
+        "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/sound-transit-announces-public-meetings-during-ballard",
+        "published_date": null,
+        "content": "# Members of the public will be able to review and comment on the Draft EIS from Dec. 11, 2026, through Feb. 9, 2027\nThe Ballard Link Extension will add 7.7 miles of light rail from SODO to the Ballard neighborhood, including a new 3.3-mile rail-only tunnel. Construction from SODO to Seattle Center is fully funded under the updated ST3 System Plan. That section of the extension is expected to open in 2042.\n\nWhile construction funding from Seattle Center to Ballard is not yet secured, the Draft EIS includes the entire alignment to Market Street in Ballard and advances the full extension through the next step of environmental review. Sound Transit is committed to reducing project costs, increasing financial capacity, and securing the remaining construction funding to be able to open the full extension at the same time. [...] “With the publication of the Ballard Link Extension Draft EIS, now it’s the public's turn to officially weigh in and make your voice heard by commenting on this document,” said Sound Transit Board Member and Seattle Mayor Katie Wilson. “Sound Transit made a promise to voters to deliver light rail from the CID to Ballard, and this neighborhood has been vocal in their support of more transit. Together, we can keep this project moving and ensure it gets built for the good of the city and greater region.” [...] “This is a major step toward bringing light rail to Ballard. While we still have a lot of work to do to deliver the Ballard Link Extension as fast as po",
+        "score": 0.76699245,
+        "local_mentions": [
+          "Ballard Link Extension",
+          "Ballard"
+        ],
+        "dates_found": [
+          "2026-12-11",
+          "2027-02-09"
+        ]
+      },
+      {
+        "category": "transit",
+        "source_tier": 2,
+        "title": "Open houses start tomorrow for West Seattle, Ballard light rail extensions | Sound Transit",
+        "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/open-houses-start-tomorrow-west-seattle-ballard-light-rail",
+        "published_date": null,
+        "content": "# Open houses start tomorrow for West Seattle, Ballard light rail extensions\nMembers of the public unable to attend the open houses can comment online at \n\nComments should be submitted by March 5.\n\nThe early scoping process kicks off project development and the environmental process for light rail extensions opening in West Seattle in 2030 and Ballard in 2035. As part of early scoping, members of the public are invited to comment on the representative project in the Sound Transit 3 (ST3) Plan approved by voters, the project purpose and need, other alternatives, and the transportation and community impacts and benefits to consider. [...] Identifying a preferred alternative earlier in the EIS process will jump-start public conversations about project decisions, reveal areas of broad agreement, and help focus project leadership on areas needing problem-solving and consensus building. This streamlined process is also intended to reduce overall project delivery time by reaching early public consensus on the preferred alternative and reducing the risk of new alternatives being introduced late in the environmental review process or after the environmental process is complete. The Sound Transit Board will make a final decision on the project to build after completion of the environmental review. [...] Public input during the development of the Sound Transit 3 plan emphasized a strong interest in placing new light rail extensions in service as fast as possible. Accordingly, when adopt",
+        "score": 0.7616257383695961,
+        "local_mentions": [
+          "Ballard"
+        ],
+        "dates_found": [
+          "2027-03-05"
+        ]
+      },
+      {
+        "category": "transit",
+        "source_tier": 2,
+        "title": "Comment period begins on Draft Environmental Impact Statement for extending light rail to West Seattle and Ballard | Sound Transit",
+        "url": "https://www.soundtransit.org/get-to-know-us/news-events/news-releases/comment-period-begins-draft-environmental-impact-statement",
+        "published_date": null,
+        "content": "Title: Comment period begins on Draft Environmental Impact Statement for extending light rail to West Seattle and Ballard | Sound Transit\nWest Seattle and Ballard Link Extensions West Seattle Link Extension Ballard Link Extension. # Comment period begins on Draft Environmental Impact Statement for extending light rail to West Seattle and Ballard. ### The public can comment on route and station options in a variety of ways. Sound Transit and the Federal Transit Administration have published the Draft Environmental Impact Statement (EIS) for the West Seattle and Ballard Link Extensions project, kicking off a 90-day comment period. Members of the public can comment on the Draft EIS analysis and share their thoughts on routes and station alternatives through April 28. The Draft EIS, prepared in compliance with the National Environmental Policy Act (NEPA) and the State Environmental Policy Act (SEPA), evaluates potential impacts and benefits of project alternatives to inform the public, Tribes, government agencies and decision makers. The West Seattle Link Extension would be about 4.7 miles and includes stations at SODO, Delridge, Avalon, and Alaska Junction. The Ballard Link Extension would be about 7.1 miles from Downtown Seattle to Ballard's Northwest Market Street area and includes a new 3.3-mile rail-only tunnel from Chinatown-International District to South Lake Union and SeattleCenter/Uptown. Members of the public are invited to attend an online open house at https://wsblin",
+        "score": 0.752091077126397,
+        "local_mentions": [
+          "Ballard Link Extension",
+          "NW Market St",
+          "Ballard"
+        ],
+        "dates_found": [
+          "2027-04-28"
+        ]
+      },
+      {
+        "category": "transit",
+        "source_tier": 2,
+        "title": "What’s the latest on light rail expansion to Ballard? | Sound Transit",
+        "url": "https://www.soundtransit.org/blog/platform/whats-latest-light-rail-expansion-to-ballard",
+        "published_date": null,
+        "content": "Your express stop for the latest Sound Transit news\nAn aerial view of the Interbay area of Seattle, with Elliott Bay on the right and downtown in the distant left\nWhat’s the latest on light rail expansion to Ballard?\nFind out what we shared at our recent community forum in Ballard, what we heard from attendees, and how we’re working to deliver light rail service to Market Street by 2042.\nIt wasn’t just locals who crowded into the National Nordic Museum for a town hall meeting about the Ballard Link Extension on Monday night, Oct. 19.\nPeople from across the region convened to hear the latest project updates, ask questions of Sound Transit staff and local and state elected officials, and share their opinions, ideas and frustrations.\nAs diverse as the crowd was, everyone was united in their enthusiasm for transit and expanding Link light rail all the way to Ballard.\nWhat we shared: The path forward\nA panel of speakers including Sound Transit Board members and other elected officials welcomed attendees by affirming their commitment to helping deliver light rail to Ballard, and each representative shared actions they’re taking to accomplish that goal.\nSound Transit CEO Dow Constantine kicked off a presentation by Ballard Link Extension project leadership by reinforcing the agency’s commitment to deliver light rail service all the way to Market Street.\n“We’ve identified a path to deliver the entire Ballard Link Extension by 2042,” he told the crowd of more than 325 att",
+        "score": 0.7163272970256485,
+        "local_mentions": [
+          "Ballard"
+        ],
+        "dates_found": [
+          "2026-10-19"
+        ],
+        "extracted": true
+      },
+      {
+        "category": "transit",
+        "source_tier": 2,
+        "title": "Ballard Link Extension project overview - Sound Transit",
+        "url": "https://www.soundtransit.org/sites/default/files/documents/Ballard-Link-fact-sheet-EN.pdf",
+        "published_date": null,
+        "content": " TTY: 711 | main@soundtransit.org | soundtransit.org Puget Sound Lake Union Madison St Yesler Way S Holgate St Elliott Ave W NW Market St 15th Ave NW 14th Ave NW W Dravus St Magnolia Bridge BNSF 1st Ave N W Prospect St W Galer St Denny Way Pine St Pike St S Jackson St S Dearborn St Harrison St Harrison St Republican St Republican St Mercer St Mercer St Ballard Interbay Smith Cove Seattle Center Denny Westlake Midtown Stadium Int’l District/ Chinatown South Lake Union West Seattle Link Extension Ballard Link Extension To Tacoma VOTER APPROVAL SERVICE STARTS CONSTRUCTION 2032-2042 DESIGN 2028-2032 PUBLIC INVOLVEMENT PUBLIC INVOLVEMENT PLANNING 2017-2028 ST3 APPROVED 2016 2042 WE ARE HERE PUBLIC INVOLVEMENT Project timeline N Ballard Link Extension Preferred alternative Other EIS alternatives Route profiles Elevated route Tunnel route Surface route Link light rail Current and future light rail service Station location July 2023: This map shows routes and station locations to be studied as part of ongoing environmental review as identified by the Sound Transit Board. Routes and station locations are subject to refinements based on ongoing planning and design activities. The Sound Transit Board identified the preferred alternative for Ballard Link Extension in March 2023. Service from SODO to Seattle Center Station is scheduled to open in 2042. Construction from Seattle Center Ballard Link Extension August 2026 to Ballard is currently not affordable but could open at the same time",
+        "score": 0.6081519740936496,
+        "local_mentions": [
+          "Ballard Link Extension",
+          "Ballard"
+        ],
+        "dates_found": [],
+        "extracted": true
+      },
+      {
+        "category": "transit",
+        "source_tier": 2,
+        "title": "System Expansion Monthly Status Report - Sound Transit",
+        "url": "https://www.soundtransit.org/sites/default/files/documents/System-Expansion-Monthly-Status-Report-August2026.pdf",
+        "published_date": null,
+        "content": "Project descriptions Link light rail program Ballard Link Extension: This project includes 7.7 miles of light rail from downtown Seattle to Ballard’s Market Street area, adding up to nine new stations. The route will include a new downtown Seattle rail-only tunnel, a mix of elevated and tunnel guideway, and a new crossing across Salmon Bay. Under Resolution R2026-11, the initial segment from Chinatown-International District to the Seattle Center Station is affordable within existing resources through construction. The segment from Seattle Center to Market Street is funded through final design. Boeing Access Road Infill Station: This project would add a new light rail infill station in Tukwila on the west side of East Marginal Way S, north of S 112th Street.",
+        "score": 0.5846105054979291,
+        "local_mentions": [
+          "Ballard Link Extension",
+          "Salmon Bay",
+          "Ballard"
+        ],
+        "dates_found": []
+      },
+      {
+        "category": "parks_planning",
+        "source_tier": 2,
+        "title": "Annual Seattle Comprehensive Plan Amendment Package Signed - The Daily Plan It Blog",
+        "url": "https://dailyplanit.seattle.gov/annual-seattle-comprehensive-plan-amendment-package-signed",
+        "published_date": null,
+        "content": "Legislation provides a local vision and plan for the Northgate Regional Center as well as Seattle’s Manufacturing and Industrial Centers.\n\nMedia Contact: Sarah Graves  \nOffice of Planning & Community Development Phone: 206-643-2106 Email: sarah.graves@seattle.gov\n\nSEATTLE — Mayor Katie Wilson has signed the 2026 Comprehensive Plan annual amendments package, CB 121268. In this year’s package, the Office of Planning and Community Development (OPCD) delivered plans for the Northgate Regional Center and Seattle’s two Manufacturing and Industrial Centers (MICs) – The Ballard-Interbay-Northend and Greater Duwamish MICs. [...] “Adopting this year’s package of subarea plans brings us a few steps closer to meeting our city’s economic development, affordability, and livability needs. I want to thank the Mayor’s Office, the Office of Planning & Community Development, the City Attorney’s Office, and Council Central Staff for their partnership with Council to complete and adopt these plans this year. Every neighborhood has a part to play in shaping Seattle’s future. I look forward to continuing the discussion with my Council colleagues next year, as we consider the next package of subarea plans.” said Councilmember Eddie Lin. [...] \n\n# What’s Next\nOPCD will work with the community, City Council, City departments, and external partners to implement the policies and programs detailed in the Northgate Regional Center and MIC plans.\n\nIn 2027, OPCD will transmit five additional Regional Center",
+        "score": 0.42435238,
+        "local_mentions": [
+          "Ballard-Interbay",
+          "Ballard"
+        ],
+        "dates_found": []
+      },
+      {
+        "category": "parks_planning",
+        "source_tier": 2,
+        "title": "Seattle Parks and Recreation Invites Community To Learn More About Loyal Heights Community Center Renovation - Join Us at Tasty Tunes! - Parkways",
+        "url": "https://parkways.seattle.gov/2026/07/29/seattle-parks-and-recreation-invites-community-to-learn-more-about-loyal-heights-community-center-renovation-join-us-at-tasty-tunes",
+        "published_date": null,
+        "content": "Seattle Parks and Recreation invites the community to learn more about the Loyal Heights Community Center Renovation Project during the Tasty Tunes festival on Saturday, August 8, 2026, from 1 to 5 pm. Please join us and find our booth at Loyal Heights Community Center, 2101 NW 77th St, Seattle WA 98117.\n\nAt the event, SPR staff will share the schematic designs for the Loyal Heights Community Center Renovation Project and gather your input.\n\nThe renovation project will upgrade aging building structures, convert building mechanical systems from fossil fuels to electric, improve accessibility, and renovate several interior programming spaces to ensure that the center will continue serving the Loyal Heights community for decades to come. [...] If you are unable to join us at the Tasty Tunes event, please visit the engagement hub website after August 8 to review the schematic designs and provide feedback online.\n\nFor more information, visit  or contact Ben Johnson at Ben.Johnson@seattle.gov.",
+        "score": 0.2864259988754277,
+        "local_mentions": [
+          "Loyal Heights",
+          "98117"
+        ],
+        "dates_found": [
+          "2026-08-08"
+        ]
+      },
+      {
+        "category": "parks_planning",
+        "source_tier": 2,
+        "title": "Ballard - Planning and Community Development | seattle.gov",
+        "url": "https://www.seattle.gov/planning-and-community-development/regional-centers-planning/ballard",
+        "published_date": null,
+        "content": "# Ballard\nThe Ballard Regional Center is the newest of Seattle’s seven designated Regional Centers, as outlined in Seattle’s Comprehensive Plan. Ballard is home to a vibrant retail scene, local historic district, and many regional destinations, including music venues, Ballard Locks, and the National Nordic Museum. The Regional Center is also adjacent to an active Manufacturing and Industrial Center (MIC).\n\nKey issues that will be addressed in the Ballard Regional Center Plan include planning for growth by addressing residential compatibility that is adjacent to, but not within, the MIC, connecting people living, working, and visiting the neighborhood, support for small businesses, and accessible and affordable housing. [...] \n\n## Get Involved\nSubscribe for email updates to stay informed on the project’s progress and learn about opportunities to provide input and feedback on the plan, including surveys and events.",
+        "score": 0.26636869707567884,
+        "local_mentions": [
+          "Ballard regional center",
+          "Ballard Locks",
+          "Ballard"
+        ],
+        "dates_found": []
+      },
+      {
+        "category": "parks_planning",
+        "source_tier": 2,
+        "title": "Station Area Planning - Planning and Community Development | seattle.gov",
+        "url": "https://www.seattle.gov/planning-and-community-development/station-area-planning",
+        "published_date": null,
+        "content": "# Station Area Planning\n## What's Happening Now?\n#### Host Us at Your Event or Meeting\n\nIf your organization would like to host a small group discussion, walking tour, or is hosting an event City staff could attend to share information, please email Katy.Haima@Seattle.gov.\n\n## Upcoming Planning Areas\n\n#### South Downtown Hub\n\nThe City of Seattle, Sound Transit, and King County have been partnering with the community to coordinate planning for multiple projects and explore opportunities to support and grow the legacy of these communities. Learn more about the South Downtown Hub.\n\n#### Ballard Link Extension Station Areas\n\nPlanning for station areas along the Ballard Link Extension will start after station locations are finalized. Learn more about Sound Transit's Ballard Link Extension. [...] \n## Creating a Shared Vision and Action Plans\nDuring this process, we will work with community to plan develop a shared vision, goals, and priorities that address the unique opportunities and needs of each neighborhood.\n\nCity staff learn from and collaborate with residents through surveys, meetings, focus groups, one on one discussion, walking tours, and other events to develop action plans that identify priorities and opportunities specific to each neighborhood for the following topics: Land use, Housing, Transportation, Parks and open space, Community amenities, Environmental health, Arts and culture, and Local businesses.\n\nWe build on input from community members, partners, and past pla",
+        "score": 0.2124939011598675,
+        "local_mentions": [
+          "Ballard Link Extension",
+          "Ballard"
+        ],
+        "dates_found": []
+      },
+      {
+        "category": "news",
+        "source_tier": 3,
+        "title": "Ballard shooting leaves man with gunshot wound to chest - The Seattle Times",
+        "url": "https://www.seattletimes.com/seattle-news/law-justice/police-investigate-shooting-in-ballard/",
+        "published_date": "Tue, 24 Nov 2026 02:33:33 GMT",
+        "content": "# Ballard shooting leaves man with gunshot wound to chest\n\nBy \n\nShauna Sowersby\n\nSeattle Times state politics reporter\n\nA man was in serious condition Monday evening after a shooting in Ballard left him with a gunshot wound to the chest, Seattle police said.\n\nSee more Seattle Times content on Google\n## Most Read Local Stories\n* Sea-Tac officials 'outraged' by ICE ambush as passengers boarded plane  WATCH\n* Lawyer: Father, daughter arrested by ICE at Sea-Tac were going to baptism  WATCH\n* Seattle forecast: Thanksgiving week serves up storms, coastal flooding\n* Sea-Tac ICE arrest: What we know\n* Homeless people now stay in WA shelters for months. Are they tenants? [...] Skip to content\n\nSkip Ad\n\nLaw & Justice\n* Law & Justice\n* Local News\n* Northwest [...] The Seattle Times closes comments on particularly sensitive stories. If you would like to share your thoughts or experiences in relation to this story, please email the reporter or submit a letter to be considered for publication in our Opinion section. You can read more about our community policies here.\n\nRecommended in\n\nAdvertising\n\nSkip Ad Skip Ad Skip Ad\n\nSkip Ad\n\nSkip Ad\n\nGo to homepage\n\n### Black Friday sale! Get 3 months of unlimited digital access for 50¢\n\nSubscribe now\n\nCancel anytime\n\nLooking for a print subscription?View more offers\n\nAlready a subscriber?Log in",
+        "score": 0.0,
+        "local_mentions": [
+          "Ballard"
+        ],
+        "dates_found": [
+          "2026-11-24"
+        ]
+      }
+    ]
+  }
+}

@@ -28,9 +28,9 @@ Local government decisions—light rail station hearings, 8-story building permi
   - **Official City GIS** (`backend/gis/`, `services/gis.py`): 2024 council district polygons + Neighborhood Map Atlas; every project is placed by its coordinates, so each card is addressed to the council member of the project's own district.
   - **26 neighborhood profiles** (`services/neighborhoods.json`, `GET /api/neighborhoods`): sub-neighborhoods, streets, landmarks, zips, atlas areas, district shares.
   - **Tier 2/3 Tavily search** (`services/search.py`): SDOT, Sound Transit/King County, Parks/OPCD/Neighborhoods, council, local news; then locality, freshness and listing-page filters, plus Tavily extract for PDFs.
-  - **Claude** (`services/claude.py`, `claude-opus-5-5`, structured output): cards in the frozen contract with inline Spanish (`es`) and glossary, 8th-grade wording, interest filters; drafting under 160 words; grounding checks (sources, deadlines, project numbers, council member never generated).
+  - **Claude** (`services/claude.py`, `claude-opus-5-5`, structured output) runs Danny's `ai/prompts/extract_brief.md` and `draft_comment.md` verbatim: cards in the frozen contract with inline Spanish (`es`) and glossary; drafts routed to SDCI, the agency or the council member. Code re-checks grounding (sources, deadlines, project numbers, recipient emails; council member never generated).
   - Verified council roster (2026-12-12, seattle.gov/council/members): Rob Saka, Eddie Lin, Joy Hollingsworth, Maritza Rivera, Nilu Jenks, Dan Strauss, Robert Kettle; at-large Alexis Mercedes Rinck, Dionne Foster.
-- `ai/` — Frozen JSON Schema (`ai/schemas/card.json`) and Claude system prompts.
+- `ai/` — Frozen JSON Schema (`ai/schemas/card.json`), Claude system prompts, and `test_prompts.mjs` (`node ai/test_prompts.mjs` against `data/ballard_tavily_raw.json`).
 - `data/ballard_demo.json` — Up-to-date December 2026 Ballard fixture (Ballard Link DEIS opened Dec 11, 2026; `2401 NW Market St` `#3039108-LU`; Burke-Gilman Missing Link 60% design; `904 NW Market St` MFTE housing).
 - `docs/demo-script.md` — Timed 90-second stage script.
 

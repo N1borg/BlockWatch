@@ -8,9 +8,9 @@ from typing import Dict, List, Optional, Type, TypeVar
 import anthropic
 from pydantic import BaseModel
 
-from backend.config import ANTHROPIC_API_KEY, CLAUDE_MODEL, MAX_CARDS, PROMPTS_DIR
-from backend.models import (CATEGORIES, INTERESTS, NO_DEADLINE, NO_PROJECT, Brief, Card, ClaudeBrief, Draft,
-                            GlossaryEntry)
+from backend.config import ANTHROPIC_API_KEY, CLAUDE_MODEL, MAX_CARDS, PROMPTS_DIR, ROOT
+from backend.models import (CATEGORIES, INTERESTS, NO_DEADLINE, NO_PROJECT, Brief, Card, ClaudeBrief, ClaudeDraft,
+                            Draft, GlossaryEntry)
 from backend.services.dates import find_dates
 from backend.services.geo import Location, council_for
 
@@ -33,7 +33,11 @@ def language_name(code: str) -> str:
 
 
 def _prompt(name: str, **kw) -> str:
-    return (PROMPTS_DIR / f"{name}.md").read_text().format(**kw)
+    text = (PROMPTS_DIR / f"{name}.md").read_text(encoding="utf-8")
+    return text.format(**kw) if kw else text  # Danny's prompts are used verbatim (no placeholders)
+
+
+SCHEMA_PATH = ROOT / "ai" / "schemas" / "card.json"
 
 
 def client() -> anthropic.AsyncAnthropic:
@@ -103,8 +107,8 @@ def _to_contract(brief: ClaudeBrief, loc: Location, results: List[Dict]) -> Brie
     """Enforce grounding, then convert Claude's cards to the frontend contract.
 
     - sources must be inputs; cards with none are dropped
-    - deadline must appear in one of the card's sources, else "Ongoing"
-    - project_number must be an official number from the inputs (or appear verbatim in a source), else "N/A"
+    - deadline must appear in one of the card's sources, else ""
+    - project_number must be an official number from the inputs (or appear verbatim in a source), else ""
     - council member/email come from the project's location (GIS) or the neighborhood, never from Claude
     - glossary terms must appear in the card text
     """
@@ -128,7 +132,7 @@ def _to_contract(brief: ClaudeBrief, loc: Location, results: List[Dict]) -> Brie
         body = f"{c.title} {c.whats_happening} {c.why_it_matters} {c.how_to_act}".lower()
         glossary = [g for g in c.glossary if g.term.lower() in body]
         cards.append(Card(
-            id=c.id, title=c.title, category=c.category if c.category in CATEGORIES else "City Policy",
+            id=c.id, title=c.title, category=c.category if c.category in CATEGORIES else "Other",
             whats_happening=c.whats_happening, why_it_matters=c.why_it_matters, deadline=deadline or NO_DEADLINE,
             how_to_act=c.how_to_act, council_member=member, council_email=email, project_number=pn or NO_PROJECT,
             sources=sources, glossary=glossary, es=c.es,
@@ -137,23 +141,34 @@ def _to_contract(brief: ClaudeBrief, loc: Location, results: List[Dict]) -> Brie
     return Brief(neighborhood=loc.neighborhood, cards=cards[:MAX_CARDS])
 
 
+def _brief_message(loc: Location, results: List[Dict], interests: Optional[List[str]], today: date) -> str:
+    """User message in the format ai/prompts/extract_brief.md expects (same header as ai/test_prompts.mjs)."""
+    focus = [INTERESTS.get(i.lower(), i) for i in (interests or [])]
+    context = {k: loc.profile.get(k) for k in
+               ("sub_neighborhoods", "streets", "landmarks", "zips", "plan_center", "design_review_board")}
+    return (
+        f"Today: {today.isoformat()}\n"
+        f"Address: {loc.address or loc.neighborhood + ', Seattle, WA'}\n"
+        f"Neighborhood: {loc.neighborhood}\n"
+        f"District: District {loc.district}\n"
+        f"Council Member: {loc.council_member}\n"
+        f"Council Email: {loc.council_email}\n"
+        f"Neighborhood Context (names and streets that count as local): {json.dumps(context, ensure_ascii=False)}\n"
+        + (f"Resident Interests (prefer these categories when choosing among qualifying items): {', '.join(focus)}\n"
+           if focus else "")
+        + "Source Tiers: 1 = official City data feeds (SDCI notices, permits, council agendas), "
+          "2 = official agency sites, 3 = local news. Prefer the lowest tier for the same item.\n\n"
+        f"Schema:\n{SCHEMA_PATH.read_text(encoding='utf-8')}\n\n"
+        f"Tavily Results:\n{json.dumps(results, ensure_ascii=False, indent=2)}\n\n"
+        "Return ONLY valid JSON matching the schema (no markdown fences, no commentary)."
+    )
+
+
 async def build_cards(loc: Location, results: List[Dict], interests: Optional[List[str]] = None,
                       today: Optional[date] = None) -> Brief:
-    today = today or date.today()
-    focus = [INTERESTS.get(i.lower(), i) for i in (interests or [])]
-    system = _prompt("cards", max_cards=MAX_CARDS, categories="; ".join(CATEGORIES),
-                     interests=", ".join(focus) if focus else "none (cover the most important items)")
-    payload = {
-        "today": today.isoformat(),
-        "resident": {"address": loc.address, "neighborhood": loc.neighborhood,
-                     "council_district": loc.district, "council_member": loc.council_member,
-                     "neighborhood_council_districts": loc.district_shares},
-        "neighborhood_context": {k: loc.profile.get(k) for k in
-                                 ("sub_neighborhoods", "streets", "landmarks", "zips", "plan_center", "design_review_board")},
-        "search_results": results,
-    }
-    user = "Build this resident's BlockWatch brief from these inputs.\n\n" + json.dumps(payload, ensure_ascii=False, indent=1)
-    brief = await _parse(system, user, ClaudeBrief, effort="medium", max_tokens=20000)
+    """System prompt: ai/prompts/extract_brief.md (Danny). Structured output + _to_contract enforce grounding."""
+    user = _brief_message(loc, results, interests, today or date.today())
+    brief = await _parse(_prompt("extract_brief"), user, ClaudeBrief, effort="medium", max_tokens=20000)
     return _to_contract(brief, loc, results)
 
 
@@ -168,17 +183,30 @@ def recipient(card: Card, loc: Location):
     return loc.council_member, loc.council_email
 
 
-async def draft_comment(card: Card, loc: Location, sender_name: Optional[str], stance: str, language: str = "en") -> Draft:
-    to_name, to_email = recipient(card, loc)
-    system = _prompt("comment", language=language_name(language), stance=stance)
-    user = json.dumps({
-        "card": card.model_dump(),
-        "resident": {"address": loc.address, "neighborhood": loc.neighborhood, "sender_name": sender_name},
-        "recipient": {"name": to_name, "email": to_email},
-    }, ensure_ascii=False, indent=1)
-    draft = await _parse(system, "Draft the comment for this card.\n\n" + user, Draft, effort="low", max_tokens=4000)
-    draft.to_name, draft.to_email = to_name, to_email  # looked up, never generated
-    return draft
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+
+
+async def draft_comment(card: Card, loc: Location, sender_name: Optional[str], stance: str, language: str = "en",
+                        tone: Optional[str] = None, address: Optional[str] = None) -> Draft:
+    """System prompt: ai/prompts/draft_comment.md (Danny). Claude picks SDCI / agency / council routing;
+    the recipient email is accepted only if it appears on the card, never generated."""
+    user = (
+        f"Card:\n{json.dumps(card.model_dump(), indent=2, ensure_ascii=False)}\n\n"
+        f"Resident Address/Block: {address or loc.address or loc.neighborhood}\n"
+        f"Stance: {stance}\n"
+        f"Tone: {tone or 'neighbor'}\n"
+        f"Language: {'es' if language.lower().startswith('es') else 'en'}\n\n"
+        "Return ONLY valid JSON with keys: to, subject, body."
+    )
+    out = await _parse(_prompt("draft_comment"), user, ClaudeDraft, effort="low", max_tokens=4000)
+    allowed = {e.lower() for e in _EMAIL.findall(card.model_dump_json())}
+    to_email = out.to.strip() if out.to.strip().lower() in allowed else ""
+    if out.to.strip() and not to_email:
+        log.info("draft recipient %s is not on the card; leaving it empty", out.to)
+    to_name = (card.council_member if to_email and to_email == card.council_email and to_email.endswith("@seattle.gov")
+               else to_email or "Official comment form (see the card's How to act)")
+    body = out.body.replace("[Your name]", sender_name) if sender_name else out.body
+    return Draft(to_name=to_name, to_email=to_email, subject=out.subject, body=body)
 
 
 # ---- 3. Translation (languages beyond the inline Spanish) ---------------------

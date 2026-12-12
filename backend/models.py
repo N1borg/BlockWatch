@@ -11,11 +11,11 @@ from typing import List, Optional
 from pydantic import BaseModel, Field
 
 CATEGORIES = ["Housing & Zoning", "Transit & Rail", "Streets & Trails", "Transit & Streets",
-              "Parks & Public Space", "Safety & Utilities", "City Policy"]
+              "Parks & Public Space", "Safety & Utilities", "City Policy", "Other"]
 INTERESTS = {"housing": "Housing & Zoning", "traffic": "Transit & Streets", "transit": "Transit & Rail",
              "parks": "Parks & Public Space", "safety": "Safety & Utilities"}
-NO_DEADLINE = "Ongoing"
-NO_PROJECT = "N/A"
+NO_DEADLINE = ""   # ai/schemas/card.json: "" when no source states a cutoff ("Ongoing" only in demo data)
+NO_PROJECT = ""    # ai/schemas/card.json: "" when no source states an identifier
 
 
 class Source(BaseModel):
@@ -66,7 +66,7 @@ class Card(BaseModel):
     category: Optional[str] = None
     whats_happening: str
     why_it_matters: str
-    deadline: str = NO_DEADLINE            # ISO date or "Ongoing"
+    deadline: str = NO_DEADLINE            # ISO date, "" (or "Ongoing" in demo data)
     how_to_act: str
     council_member: str
     council_email: Optional[str] = None
@@ -115,6 +115,13 @@ class DraftRequest(BaseModel):
 class Draft(BaseModel):
     to_name: str
     to_email: str
+    subject: str
+    body: str
+
+
+class ClaudeDraft(BaseModel):
+    """Output of ai/prompts/draft_comment.md."""
+    to: str
     subject: str
     body: str
 

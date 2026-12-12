@@ -84,7 +84,7 @@ def test_to_contract_grounding():
     assert set(out) == {"a", "b", "d"}
     assert out["a"].deadline == "2026-12-21" and out["a"].project_number == "3036782-LU"
     assert [g.term for g in out["a"].glossary] == ["design review"]          # SEPA not in card text
-    assert out["b"].deadline == "Ongoing" and out["b"].project_number == "N/A" and out["b"].category == "City Policy"
+    assert out["b"].deadline == "" and out["b"].project_number == "" and out["b"].category == "Other"
     assert out["a"].council_member == "District 6 — Dan Strauss"
     assert out["d"].council_member == "District 5 — Nilu Jenks"               # project's own district (GIS)
     assert out["d"].council_email == "nilu.jenks@seattle.gov"

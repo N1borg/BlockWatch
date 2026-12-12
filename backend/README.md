@@ -14,10 +14,11 @@ neighborhood (GET /api/neighborhoods picker; or inferred from an address)
    │     → Tavily extract for kept PDFs / undated pages
    ▼
 Claude (claude-opus-5-5, structured output, server-side refusal fallbacks)
-   cards with inline Spanish (es) + glossary, 8th-grade wording, optional interests
+   system prompt = ai/prompts/extract_brief.md (Danny, verbatim); message header as in ai/test_prompts.mjs
+   + neighborhood context, interests, source tiers → cards with inline Spanish (es) + glossary
    ▼
-Grounding: source URL must be an input · deadline must appear in that source (else "Ongoing")
-           · project number must be official/in the source (else "N/A")
+Grounding: source URL must be an input · deadline must appear in that source (else "")
+           · project number must be official/in the source (else "")
            · council member + email from the project's GIS district (else the neighborhood's), never from Claude
 ```
 
@@ -64,9 +65,20 @@ Location order: coordinates → GIS (council district + atlas area) → zip → 
 
 Every route degrades instead of failing: live brief → cached fixture; Claude draft → stance-aware template.
 
+## Prompts
+
+| File | Owner | Used for |
+|---|---|---|
+| `ai/prompts/extract_brief.md` | Danny | `/api/brief` card writing (system prompt, verbatim) |
+| `ai/prompts/draft_comment.md` | Danny | `/api/draft`: Claude picks SDCI / agency / council; email accepted only if on the card |
+| `ai/prompts/translate.md` | backend | `/api/translate` (languages beyond inline Spanish) |
+| `ai/prompts/glossary.md` | backend | `/api/glossary` |
+
+`ai/test_prompts.mjs` (Danny) tests the prompts directly against `data/ballard_tavily_raw.json`.
+
 ## Debug / prompt testing
 
-`python -m backend.scripts.dump_tavily_raw ballard` → `data/ballard_tavily_raw.json` with Tier 1 records, every raw Tavily response, the web results dropped and why, timings, and the exact Claude payload.
+`python -m backend.scripts.dump_tavily_raw ballard` → `data/ballard_pipeline_raw.json` with Tier 1 records, every raw Tavily response, the web results dropped and why, timings, and the exact Claude payload.
 
 Tests (offline): `PYTHONPATH=. pytest -q backend/tests`.
 
