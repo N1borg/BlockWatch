@@ -62,6 +62,10 @@ Refresh official data (SDCI permits + bulletin, council agendas): `python -m bac
 Set `WARM_INTERVAL_MINUTES=360` and the API keeps all 26 neighborhood briefs pre-generated (older briefs are served instantly while a fresh one is made). Or pre-generate by hand: `python -m backend.ingest --warm all` (~40 s per neighborhood, ~15 min for all 26; then ~0.1 s per request for 6 h). A neighborhood that isn't pre-generated still works: it takes ~40 s, the UI shows a "can take up to a minute" hint, and the frontend waits up to 90 s (`BACKEND_TIMEOUT_MS`).
 Offline tests: `PYTHONPATH=. pytest -q backend/tests`.
 
+## Deploy publicly (free)
+
+See **[docs/deploy-vercel.md](docs/deploy-vercel.md)**. Vercel (Root Directory `frontend`) serves pre-generated briefs from `frontend/src/data/snapshot.json`, with no backend or keys needed. Refresh the snapshot with `python -m backend.scripts.export_snapshot` or the **Refresh neighborhood briefs** GitHub Action.
+
 ## Team
 - **Creator** — Frontend & UX
 - **Alexey** — Backend (Tavily & Seattle District Mapping)

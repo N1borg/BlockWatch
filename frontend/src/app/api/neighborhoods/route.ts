@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { isSnapshotMode, snapshotNeighborhoods } from "@/lib/snapshot";
 
 type Option = { id: string; name: string };
 
 // Neighborhood list for the picker: from the FastAPI backend, else straight from its profile file.
 export async function GET() {
+  if (isSnapshotMode()) return NextResponse.json(snapshotNeighborhoods());
   const backendUrl = process.env.BACKEND_URL || "http://localhost:8000";
   try {
     const res = await fetch(`${backendUrl}/api/neighborhoods`, { signal: AbortSignal.timeout(3000) });

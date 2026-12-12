@@ -1,0 +1,55 @@
+# Regenerates every neighborhood's brief and commits frontend/src/data/snapshot.json.
+# Vercel redeploys automatically on the push.
+#
+# Needs repository secrets ANTHROPIC_API_KEY and TAVILY_API_KEY (Settings → Secrets and variables → Actions).
+# Cost per run: ~26 Claude calls (≈ $5 at Opus 5.5 prices) + ~130 Tavily searches; ~20 minutes.
+# Runs only when started by hand. To refresh automatically, uncomment the schedule
+# (SDCI publishes its notice bulletin on Mondays and Thursdays).
+name: Refresh neighborhood briefs
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "0 15 * * 1,4"   # Mon + Thu, 07:00 Seattle (PST)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-briefs
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install backend
+        run: pip install -r backend/requirements.txt
+
+      - name: Ingest official data and generate all briefs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          USE_CACHED_DEMO: "false"
+        run: python -m backend.ingest --warm all
+
+      - name: Export snapshot
+        run: python -m backend.scripts.export_snapshot
+
+      - name: Commit snapshot
+        run: |
+          git config user.name "blockwatch-bot"
+          git config user.email "blockwatch-bot@users.noreply.github.com"
+          git add frontend/src/data/snapshot.json
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Refresh neighborhood briefs snapshot"
+          git push

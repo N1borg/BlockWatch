@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { CivicCard, CommentStance, CommentTone, DraftedComment, Language } from "@/types/brief";
 import { runLiveClaudeDraft } from "@/lib/liveClients";
+import { isSnapshotMode } from "@/lib/snapshot";
 
 interface DraftBody {
   card: CivicCard;
@@ -45,11 +46,11 @@ function buildDeterministicDraft({
 
     return {
       to: recipientEmail,
-      subject: `Comentario público — Proyecto #${projectNumber} (${titleEs})`,
+      subject: projectNumber ? `Comentario público — Proyecto #${projectNumber} (${titleEs})` : `Comentario público — ${titleEs}`,
       body: [
         `Estimado/a representante (${recipientName}):`,
         "",
-        `Le escribo como residente cerca de ${blockLine} respecto al Proyecto #${projectNumber}: ${titleEs} (fecha límite: ${card.deadline}).`,
+        `Le escribo como residente cerca de ${blockLine} respecto a ${projectNumber ? `Proyecto #${projectNumber}: ` : ""}${titleEs}${card.deadline ? ` (fecha límite: ${card.deadline})` : ""}.`,
         "",
         stanceSentenceEs[stance],
         "",
@@ -79,11 +80,11 @@ function buildDeterministicDraft({
 
   return {
     to: recipientEmail,
-    subject: `Public Comment — Project #${projectNumber} (${card.title})`,
+    subject: projectNumber ? `Public Comment — Project #${projectNumber} (${card.title})` : `Public Comment — ${card.title}`,
     body: [
       `Dear ${recipientName},`,
       "",
-      `I am writing as a resident near ${blockLine} regarding Project #${projectNumber}: ${card.title} (public comment deadline: ${card.deadline}).`,
+      `I am writing as a resident near ${blockLine} regarding ${projectNumber ? `Project #${projectNumber}: ` : ""}${card.title}${card.deadline ? ` (public comment deadline: ${card.deadline})` : ""}.`,
       "",
       stanceSentenceEn[stance],
       "",
@@ -104,6 +105,19 @@ export async function POST(req: NextRequest) {
   const defaultLive = (process.env.USE_CACHED_DEMO ?? "true").toLowerCase() === "false";
   const shouldTryLive = payload.mode ? payload.mode === "live" : defaultLive;
   const backendUrl = process.env.BACKEND_URL || "http://localhost:8000";
+
+  if (shouldTryLive && isSnapshotMode()) {
+    // No backend when hosted statically: Claude only if ANTHROPIC_API_KEY is set, else the free template.
+    if (process.env.ANTHROPIC_API_KEY) {
+      try {
+        const directDraft = await runLiveClaudeDraft(payload);
+        if (directDraft) return NextResponse.json(directDraft);
+      } catch {
+        // template below
+      }
+    }
+    return NextResponse.json(buildDeterministicDraft(payload));
+  }
 
   if (shouldTryLive) {
     try {

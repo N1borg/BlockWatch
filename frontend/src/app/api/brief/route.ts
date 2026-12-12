@@ -3,8 +3,10 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import type { BlockWatchBrief } from "@/types/brief";
 import { runLiveTavilyAndClaudeBrief } from "@/lib/liveClients";
+import { isSnapshotMode, matchNeighborhood, snapshotBrief, snapshotDemo } from "@/lib/snapshot";
 
 async function loadBallardDemo(): Promise<BlockWatchBrief> {
+  if (isSnapshotMode()) return snapshotDemo();
   const fixturePath = path.resolve(process.cwd(), "..", "data", "ballard_demo.json");
   const raw = await fs.readFile(fixturePath, "utf-8");
   const parsed = JSON.parse(raw) as BlockWatchBrief;
@@ -34,6 +36,17 @@ export async function POST(req: NextRequest) {
     // Allow empty POST body to fall back cleanly to Ballard demo
   }
   if (!address && !neighborhood) address = "2205 NW Market St, Seattle, WA 98107";
+
+  // Static hosting (e.g. Vercel free plan): serve the pre-generated briefs, no backend or API keys needed.
+  if (isSnapshotMode() && requestedMode !== "cached") {
+    const match = matchNeighborhood(neighborhood || address);
+    const brief = match && snapshotBrief(match.id, neighborhood ? undefined : address);
+    if (brief) return NextResponse.json(brief);
+    return NextResponse.json(
+      { error: "Couldn't match that to a Seattle neighborhood. Pick your neighborhood from the list, or try a ZIP code." },
+      { status: 422 }
+    );
+  }
 
   const defaultLive = (process.env.USE_CACHED_DEMO ?? "true").toLowerCase() === "false";
   const shouldTryLive = requestedMode ? requestedMode === "live" : defaultLive;
