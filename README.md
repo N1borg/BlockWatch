@@ -1,101 +1,62 @@
-# Main Street Radar
+# BlockWatch
 
-> A weekly local intelligence brief for Seattle's independent small businesses, powered by **Claude** + **Tavily**.
+> **City Hall, decoded for your address.** A hyperlocal, accessible Seattle civic brief and public-comment workspace powered by **Claude** + **Tavily**.
 
-Built in 2.5 hours at the **Claude Community Hackathon, Seattle** (December 2026).
-
----
-
-## The hackathon
-
-**Theme:** *Any local problem, as long as it uses Claude and Tavily.*
-
-Teams picked one of three tracks:
-
-| Track | Focus |
-|---|---|
-| 1. **City Hall Decoded** | Helping residents deal with local government |
-| 2. **Main Street** | Helping local businesses thrive and compete locally |
-| 3. **Ready for Anything** | Up-to-date, city-wide info on weather, disasters and emergencies |
-
-**Our track: 2. Main Street**
+Built at the **Claude Community Hackathon, Seattle** (December 2026) — **Track 1: City Hall Decoded**.
 
 ---
 
-## The problem
+## Why BlockWatch
 
-Chains have analysts, marketing teams and market data. The owner of an indie café in Fremont has none of that. Every week they miss:
+Local government decisions—light rail station hearings, 8-story building permits, protected bike trail designs, and workforce housing approvals—directly reshape residents' blocks, yet details live across SDCI portals, SDOT project pages, Sound Transit DEIS notices, and neighborhood blogs. BlockWatch makes those updates readable and actionable for **anyone**, regardless of age, language, or familiarity with city jargon.
 
-- **Nearby events** that bring foot traffic their way (games, street fairs, markets, concerts)
-- **Competitor moves**: a new shop opening three blocks away, a rival's promo
-- **Disruptions**: road closures and construction blocking their entrance
-- **Free money**: city, county and state grants that close before they hear about them
+## Key Features
 
-The information is public, but it's spread across dozens of news sites, event calendars and government pages. Nobody running a shop has time to read all of it.
+1. **Calm, single-column civic brief** — Plain-language cards showing *What is happening*, *Why it matters to your block*, project numbers, and human-friendly deadlines.
+2. **Inline plain-language glossary** — Underlined civic acronyms (`DEIS`, `SDCI`, `Master Use Permit`, `SDOT`, `MFTE`) expand right inside the card when clicked.
+3. **Slide-over public comment drawer** — One-click **Draft public comment** opens an accessible dialog pre-addressed to the right agency or Seattle City Council member (covering all 7 Seattle districts), with stance controls, collapsible tone options, copy, and `mailto:` export.
+4. **Accessible by default** — Full **English / Español** switching, keyboard-friendly menus and `Escape`-dismissible dialogs, `44px+` touch targets, WCAG AA+ contrast, and an **Options** menu with **Large text** and **High-contrast borders** toggles.
+5. **Hidden complexity via menus** — Secondary card actions (**Official sources**, **Explain city terms**, **Copy summary**) sit inside a clean **More** menu; presenter/backend switching (**Saved Ballard demo** vs. **Live search · Claude + Tavily**) sits inside the header **Options** menu.
 
-## The solution
+---
 
-Enter your business type and neighborhood. In under a minute, Main Street Radar gives you a **one-page weekly brief**:
+## What's already built in this repo
 
-1. **This week's opportunities**: local events with a concrete action for each ("open an hour early Saturday")
-2. **Watch out**: competitor openings, closures, construction
-3. **Free money & help**: grants and programs you may qualify for, with deadlines
-4. **Neighborhood buzz**: what locals are talking about
-5. **Ready-to-post social captions** tied to this week's local happenings
+- `frontend/` — **Next.js 15 + React 19 + Tailwind v4** app (`BlockWatchApp.tsx`, `BriefCard.tsx`, `ActionDrawer.tsx`, `i18n.ts`, `liveClients.ts`) with `/api/brief` and `/api/draft` routes supporting both FastAPI and direct Tavily + Claude API fallbacks.
+- `backend/` — **FastAPI** service (`main.py`, `routes/brief.py`) with:
+  - `services/tavily_service.py`: parallel domain-scoped **Tavily** search (`seattle.gov`, `cosaccela.seattle.gov`, `kingcounty.gov`, `myballard.com`, `theurbanist.org`, `capitolhillseattle.com`, `publicola.com`) + disk caching in `backend/cache/`.
+  - `services/claude_service.py`: **Anthropic Claude API** (`claude-sonnet-4-5`) structured brief extraction (`ai/prompts/extract_brief.md`) and bilingual comment drafting (`ai/prompts/draft_comment.md`).
+  - `services/district_map.py`: all 7 Seattle City Council districts (Rob Saka, Eddie Lin, Joy Hollingsworth, Maritza Rivera, Nilu Jenks, Dan Strauss, Bob Kettle).
+- `ai/` — Frozen JSON Schema (`ai/schemas/card.json`) and Claude system prompts.
+- `data/ballard_demo.json` — Up-to-date December 2026 Ballard fixture (Ballard Link DEIS opened Dec 11, 2026; `2401 NW Market St` `#3039108-LU`; Burke-Gilman Missing Link 60% design; `904 NW Market St` MFTE housing).
+- `docs/demo-script.md` — Timed 90-second stage script.
 
-Every item links to its source. No invented numbers.
-
-## How it works
-
-```
-Business type + neighborhood
-        │
-        ▼
- Tavily: 4 parallel live searches
- (events · competitors · grants · local news/closures)
-        │
-        ▼
- Claude: filters, reasons and synthesizes
- a structured, cited, action-oriented brief
-        │
-        ▼
- Web UI: brief cards + source chips + copy-ready posts
-```
-
-- **Tavily** supplies fresh, local, sourced web data (`time_range`, `include_domains` for `seattle.gov`, `kingcounty.gov`, etc.)
-- **Claude** (`claude-opus-5-5`, structured JSON output) turns the noisy results into decisions a business owner can act on.
-
-## Tech stack
-
-- Python 3.12+, FastAPI, `uv`
-- `anthropic` (official SDK) · `tavily-python`
-- Static `index.html` (vanilla JS, no build step)
+---
 
 ## Getting started
 
 ```bash
-cp .env.example .env        # add ANTHROPIC_API_KEY and TAVILY_API_KEY
-uv sync
-uv run uvicorn main:app --reload
+cp .env.example .env
+# Add TAVILY_API_KEY and ANTHROPIC_API_KEY
 ```
 
-Open http://localhost:8000. Add `?demo=1` to load the cached demo brief, which also works offline.
+**Frontend:**
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Open `http://localhost:3000`. Use **Options → Data source** in the header to switch between **Saved Ballard demo** and **Live search (Claude + Tavily)**.
 
-## Demo script (2 min)
-
-1. *"Sam runs an indie coffee shop in Fremont. No marketing team, no time."*
-2. Enter **indie coffee shop / Fremont, Seattle** and click **Scan my neighborhood**.
-3. Walk through the brief: a weekend event and the action to take, a competitor opening nearby, a grant with a deadline.
-4. Click **Copy** on a social post: *"Ready to publish in one click."*
-5. Close: *"Live local intelligence for every shop on Main Street."*
-
-## What's next
-
-- Weekly email digest (subscription model)
-- Draft grant applications from the business profile
-- Multilingual briefs for Seattle's immigrant-owned businesses
-- Expand beyond Seattle
+**Backend (FastAPI + Tavily + Claude):**
+```bash
+cd backend
+uv sync
+uv run uvicorn main:app --reload --port 8000
+```
 
 ## Team
-
-Built by a team of 5 at the Claude Community Hackathon, Seattle.
+- **Creator** — Frontend & UX
+- **Alexey** — Backend (Tavily & Seattle District Mapping)
+- **Danny** — AI Layer (Claude API & Prompts)
+- **Sahil** — Demo, Data Verification & Integration

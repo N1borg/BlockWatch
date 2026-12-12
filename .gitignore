@@ -1,0 +1,18 @@
+# Dependencies & build artifacts
+node_modules/
+frontend/.next/
+frontend/out/
+*.tsbuildinfo
+backend/.venv/
+backend/cache/
+__pycache__/
+*.pyc
+
+# Environment secrets
+.env
+.env.local
+frontend/.env.local
+backend/.env
+
+# OS files
+.DS_Store

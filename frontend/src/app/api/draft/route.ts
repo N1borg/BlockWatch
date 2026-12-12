@@ -19,7 +19,10 @@ function buildDeterministicDraft({
   language = "en",
 }: DraftBody): DraftedComment {
   const recipientEmail = card.council_email || "dan.strauss@seattle.gov";
-  const recipientName = card.council_member || "District 6";
+  const isSoundTransit = recipientEmail.includes("soundtransit.org");
+  const recipientName = isSoundTransit
+    ? `Sound Transit Ballard Link Team (cc: ${card.council_member || "District 6"})`
+    : card.council_member || "District 6";
   const projectNumber = card.project_number;
   const blockLine = address?.trim() || "Ballard";
 
