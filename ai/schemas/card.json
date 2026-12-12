@@ -86,13 +86,13 @@
             "properties": {
               "term": { "type": "string" },
               "plain_english": { "type": "string" },
-              "plain_spanish": { "type": "string", "description": "Legacy field in demo data. Not generated." }
+              "plain_spanish": { "type": "string", "description": "The same explanation in Spanish." }
             }
           }
         },
         "es": {
           "type": "object",
-          "description": "Legacy field in demo data. Not generated.",
+          "description": "Spanish translation of the card's text fields. Translate only; keep IDs, addresses, dates and URLs unchanged.",
           "properties": {
             "title": { "type": "string" },
             "category": { "type": "string" },

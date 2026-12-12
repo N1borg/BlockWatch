@@ -96,7 +96,7 @@ async function main() {
     },
     body: JSON.stringify({
       model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5",
-      max_tokens: 3000,
+      max_tokens: 6000,
       system,
       messages: [{ role: "user", content: userMessage(schemaText, results) }],
     }),
@@ -104,10 +104,12 @@ async function main() {
   }).catch(() => { throw new Error("Anthropic request failed or timed out"); });
   check(response.ok, `Anthropic returned HTTP ${response.status}`);
   const message = parse(await response.text(), "Anthropic response");
-  check(message.stop_reason !== "max_tokens", "Claude hit the 3000-token output limit");
+  check(message.stop_reason !== "max_tokens", "Claude hit the 6000-token output limit");
   const output = message.content?.filter(block => block.type === "text").map(block => block.text).join("");
   const brief = parse(output, "Claude output");
   validate(brief, results, schema);
+  const noSpanish = brief.cards.filter(card => !card.es?.title).map(card => card.id);
+  if (noSpanish.length) console.warn(`WARN: no Spanish (es) on ${noSpanish.join(", ")}`);
   console.log(`PASS: ${brief.cards.length} card(s) from ${results.length} results`);
   if (!brief.cards.length) console.warn("No items selected. The frontend will fall back to cached data.");
 }
