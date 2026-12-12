@@ -7,31 +7,52 @@ from tavily import AsyncTavilyClient
 
 from backend.cache import store
 from backend.config import TAVILY_API_KEY
+from backend.services import neighborhoods
 from backend.services.geo import Location
 
 log = logging.getLogger("blockwatch.search")
 
 CITY_DOMAINS = ["seattle.gov", "seattle.legistar.com", "web.seattle.gov", "cosweb.seattle.gov"]
-NEWS_DOMAINS = ["myballard.com", "seattletimes.com", "capitolhillseattle.com", "westseattleblog.com",
-                "kuow.org", "publicola.com", "theurbanist.org", "seattle.curbed.com", "kiro7.com", "king5.com"]
+NEWS_DOMAINS = ["seattletimes.com", "kuow.org", "publicola.com", "theurbanist.org", "kiro7.com", "king5.com",
+                "komonews.com", "axios.com", "mynorthwest.com", "southseattleemerald.com"]
 CONTENT_CHARS = 1500
+# Categories kept even without a local mention (citywide votes can still affect the block).
+CITYWIDE_OK = {"council"}
 
 
 def _queries(loc: Location) -> List[Dict]:
-    n = loc.neighborhood
-    district = f"District {loc.district}" if loc.district else ""
+    p = loc.profile
+    name = p["name"].split(" (")[0]
+    streets = " ".join(p["streets"][:3])
+    subs = " ".join(p["sub_neighborhoods"][:3])
+    center = p["plan_center"][0] if p["plan_center"] else name
+    news = p["news_domains"] + NEWS_DOMAINS
     return [
-        {"label": "permits", "query": f"{n} Seattle land use application public comment period SDCI notice",
-         "include_domains": CITY_DOMAINS, "time_range": "month"},
-        {"label": "design_review", "query": f"{n} Seattle design review board meeting proposed building",
-         "include_domains": CITY_DOMAINS, "time_range": "month"},
-        {"label": "sdot", "query": f"SDOT {n} Seattle street project construction closure",
-         "include_domains": CITY_DOMAINS, "time_range": "month"},
-        {"label": "council", "query": f"Seattle City Council {district} {n} public hearing vote legislation",
-         "include_domains": CITY_DOMAINS, "time_range": "month"},
-        {"label": "news", "query": f"{n} Seattle neighborhood development proposal city hall news",
-         "include_domains": NEWS_DOMAINS, "topic": "news", "time_range": "month"},
+        # SDCI pages name street addresses, not neighborhoods -> search by street and zip.
+        {"label": "permits", "query": f"SDCI land use application {streets} Seattle",
+         "include_domains": ["web.seattle.gov", "seattle.gov"]},
+        {"label": "permits_zip", "query": f"SDCI land use notice of application public comment {' '.join(p['zips'])} Seattle",
+         "include_domains": ["web.seattle.gov", "seattle.gov"]},
+        {"label": "design_review", "query": f"{p['design_review_board']} Design Review Board meeting {name} {p['streets'][0]}",
+         "include_domains": CITY_DOMAINS},
+        {"label": "sdot", "query": f"SDOT project {name} {subs} {p['streets'][0]} construction",
+         "include_domains": CITY_DOMAINS, "time_range": "year"},
+        {"label": "council", "query": f"Seattle City Council {name} {center} vote public hearing District {loc.district}",
+         "include_domains": CITY_DOMAINS + ["council.seattle.gov"], "time_range": "month"},
+        {"label": "news", "query": f"{name} {subs} Seattle development proposal city council SDOT",
+         "include_domains": news, "topic": "news", "time_range": "month"},
     ]
+
+
+def localize(loc: Location, results: List[Dict]) -> List[Dict]:
+    """Tag each result with the neighborhood terms it mentions; drop non-local ones (except citywide council items)."""
+    kept = []
+    for r in results:
+        hits = neighborhoods.mentions(loc.profile, f"{r['title']} {r['url']} {r['content']}")
+        r["local_mentions"] = hits[:8]
+        if hits or r["category"] in CITYWIDE_OK:
+            kept.append(r)
+    return kept
 
 
 async def _one(client: AsyncTavilyClient, q: Dict) -> List[Dict]:
@@ -56,7 +77,7 @@ async def _one(client: AsyncTavilyClient, q: Dict) -> List[Dict]:
 
 async def search_neighborhood(loc: Location, use_cache: bool = True) -> List[Dict]:
     """Run all civic searches in parallel; return de-duplicated results (by URL)."""
-    cache_key = f"{loc.neighborhood}|{loc.district}"
+    cache_key = f"v2|{loc.neighborhood_id}"
     if use_cache:
         cached = store.get("search", cache_key)
         if cached is not None:
@@ -72,6 +93,7 @@ async def search_neighborhood(loc: Location, use_cache: bool = True) -> List[Dic
         if r["url"] and r["url"] not in seen:
             seen.add(r["url"])
             results.append(r)
+    results = localize(loc, results)
 
     if results:
         store.put("search", cache_key, results)

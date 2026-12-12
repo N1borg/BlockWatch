@@ -8,7 +8,7 @@ from backend import config
 from backend.cache import store
 from backend.models import (Brief, BriefRequest, BriefResponse, Draft, DraftRequest, DraftResponse,
                             GlossaryEntry, GlossaryRequest, TranslateRequest)
-from backend.services import claude, fallback, geo, search
+from backend.services import claude, fallback, geo, neighborhoods, search
 
 log = logging.getLogger("blockwatch.api")
 router = APIRouter(prefix="/api")
@@ -25,6 +25,12 @@ async def health():
     }
 
 
+@router.get("/neighborhoods")
+async def list_neighborhoods():
+    """Selectable zones for the frontend dropdown."""
+    return neighborhoods.list_public()
+
+
 @router.get("/locate")
 async def locate(address: str):
     return geo.resolve(address).dict()
@@ -32,7 +38,7 @@ async def locate(address: str):
 
 async def _live_brief(req: BriefRequest) -> Brief:
     loc = geo.resolve(req.address, req.neighborhood)
-    key = f"{loc.neighborhood}|{loc.district}|{req.language}"
+    key = f"v2|{loc.neighborhood_id}|{req.language}"
     if not req.refresh:
         cached = store.get("brief", key)
         if cached:
@@ -42,7 +48,7 @@ async def _live_brief(req: BriefRequest) -> Brief:
     if not results:
         raise RuntimeError("Tavily returned no results")
     brief = await claude.build_cards(loc, results, language="en")
-    store.put("brief", f"{loc.neighborhood}|{loc.district}|en", brief.model_dump())
+    store.put("brief", f"v2|{loc.neighborhood_id}|en", brief.model_dump())
     if req.language != "en":
         brief = await claude.translate_brief(brief, req.language)
         store.put("brief", key, brief.model_dump())
@@ -52,7 +58,7 @@ async def _live_brief(req: BriefRequest) -> Brief:
 def _with_meta(b: Brief, req: BriefRequest, mode: str) -> BriefResponse:
     loc = geo.resolve(req.address, req.neighborhood)
     return BriefResponse(
-        **b.model_dump(), address=req.address, district=f"District {loc.district}" if loc.district else None,
+        **b.model_dump(), address=req.address or loc.neighborhood, district=f"District {loc.district}" if loc.district else None,
         council_member=loc.council_member, council_email=loc.council_email, mode=mode,
         generated_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
     )

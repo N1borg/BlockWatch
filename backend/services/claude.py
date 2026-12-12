@@ -101,6 +101,8 @@ async def build_cards(loc: Location, results: List[Dict], language: str = "en", 
         "today": today.isoformat(),
         "resident": {"address": loc.address, "neighborhood": loc.neighborhood,
                      "council_district": loc.district, "council_member": loc.council_member},
+        "neighborhood_context": {k: loc.profile.get(k) for k in
+                                 ("sub_neighborhoods", "streets", "landmarks", "zips", "plan_center", "design_review_board")},
         "search_results": results,
     }
     user = "Build this resident's BlockWatch brief from these search results.\n\n" + json.dumps(payload, ensure_ascii=False, indent=1)

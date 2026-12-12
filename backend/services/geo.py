@@ -1,64 +1,47 @@
-"""Address -> neighborhood + council district (offline, deterministic)."""
+"""Neighborhood (selected, or inferred from an address) -> search profile + council district."""
 import json
-import re
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Optional
+from typing import Dict, Optional
 
-_DATA = json.loads((Path(__file__).parent / "council_districts.json").read_text())
+from backend.services import neighborhoods
 
-# Street-name hints for addresses that omit the neighborhood and zip.
-_STREET_HINTS = {
-    "nw market": "Ballard", "ballard ave": "Ballard", "leary": "Ballard", "15th ave nw": "Ballard", "24th ave nw": "Ballard",
-    "n 36th": "Fremont", "fremont ave": "Fremont", "broadway e": "Capitol Hill", "e pike": "Capitol Hill",
-    "california ave sw": "West Seattle", "rainier ave": "Columbia City", "university way": "University District",
-}
-
+_COUNCIL = json.loads((Path(__file__).parent / "council_districts.json").read_text())["districts"]
 AT_LARGE = "Seattle City Council (at-large)"
+DEFAULT_ID = "ballard"
 
 
 @dataclass
 class Location:
     address: str
     neighborhood: str
+    neighborhood_id: str
     district: Optional[str]
     council_member: str
     council_email: str
     council_salutation: str
+    profile: Dict = field(repr=False, default_factory=dict)
 
     def dict(self):
-        return asdict(self)
+        d = asdict(self)
+        d.pop("profile")
+        return d
 
 
 def _council(district: Optional[str]):
-    d = _DATA["districts"].get(district or "")
+    d = _COUNCIL.get(district or "")
     if not d:
         return AT_LARGE, "council@seattle.gov", "Members of the Seattle City Council"
     return f"District {district} — {d['member']}", d["email"], f"Councilmember {d['member']}"
 
 
-def resolve(address: str, neighborhood_hint: Optional[str] = None) -> Location:
-    text = f"{neighborhood_hint or ''} {address}".lower()
-    neighborhood, district = None, None
-
-    for name, dist in sorted(_DATA["neighborhoods"].items(), key=lambda kv: -len(kv[0])):
-        if re.search(rf"\b{re.escape(name)}\b", text):
-            neighborhood, district = name.title(), dist
-            break
-
-    if not neighborhood:
-        m = re.search(r"\b(98\d{3})\b", text)
-        if m and m.group(1) in _DATA["zips"]:
-            neighborhood, district = _DATA["zips"][m.group(1)]
-
-    if not neighborhood:
-        for hint, name in _STREET_HINTS.items():
-            if hint in text:
-                neighborhood = name
-                district = _DATA["neighborhoods"].get(name.lower())
-                break
-
-    member, email, salutation = _council(district)
-    return Location(address=address, neighborhood=neighborhood or "Seattle", district=district,
-                    council_member=member, council_email=email,
-                    council_salutation=salutation)
+def resolve(address: Optional[str] = None, neighborhood: Optional[str] = None) -> Location:
+    """`neighborhood` may be a profile id ("ballard") or a name; otherwise infer from `address`."""
+    prof = neighborhoods.get(neighborhood or "") or (neighborhoods.match_address(neighborhood) if neighborhood else None)
+    if not prof and address:
+        prof = neighborhoods.match_address(address)
+    prof = prof or neighborhoods.get(DEFAULT_ID)
+    member, email, salutation = _council(prof["district"])
+    return Location(address=address or prof["name"], neighborhood=prof["name"], neighborhood_id=prof["id"],
+                    district=prof["district"], council_member=member, council_email=email,
+                    council_salutation=salutation, profile=prof)

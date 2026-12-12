@@ -39,8 +39,8 @@ class BriefResponse(Brief):
 
 
 class BriefRequest(BaseModel):
-    address: str
-    neighborhood: Optional[str] = None
+    neighborhood: Optional[str] = None  # profile id from GET /api/neighborhoods (preferred)
+    address: Optional[str] = None       # optional; used to infer the neighborhood if none is selected
     language: str = "en"
     refresh: bool = False
     use_cache: Optional[bool] = None  # frontend alias: use_cache=false == refresh=true
