@@ -1,8 +1,37 @@
-# BlockWatch Demo Script (90 seconds)
+# BlockWatch demo · 90 seconds
 
-1. **Hook (10s):** "Maria lives near NW Market St in Ballard. City Hall and transit decisions affect her block every week—buried across SDCI portals, SDOT plans, and Sound Transit DEIS notices."
-2. **Check Address (15s):** Enter `2205 NW Market St, Ballard` (or click the **Ballard** chip) → click **Check address** → 4 plain-language local updates appear, starting with the **Ballard Link Light Rail DEIS** comment period (opened Dec 11, 2026 through Feb 9, 2027) and **2401 NW Market St** (`#3039108-LU`).
-3. **Plain-Language Glossary (15s):** Click an underlined term like **DEIS** or **SDCI** (or open **More → Explain city terms**) → an inline plain-language guide opens right inside the card.
-4. **One-Click Comment Drawer (25s):** Click **Draft public comment** → the slide-over drawer opens pre-addressed to the right agency or council rep (`ballardlink@soundtransit.org` or `dan.strauss@seattle.gov`) citing the exact project ID. Show **Customize length & tone** tucked cleanly inside the drawer.
-5. **Accessibility & Multilingual Access (15s):** Toggle **English → Español** in the top bar (translates cards, inline terms, and the drafted email) and open **Options** to show **Large text**, **High-contrast borders**, and **Data source** (`Saved Ballard demo` vs `Live search · Claude + Tavily`).
-6. **Verify Sources (10s):** Click **More → Official sources** on any card (or **Options → View all official sources**) to show verified `soundtransit.org`, `seattle.gov`, and `myballard.com` citations.
+1. **Hook · 0:00–0:10**
+
+   “Maria lives on NW Market Street. She wants to know where Ballard’s light rail station could go and whether she still has time to weigh in.”
+
+2. **Check the address · 0:10–0:25**
+
+   In **Options**, select **Saved Ballard demo**. Enter `2205 NW Market St, Seattle, WA 98107` and click **Check address**. Point to the first of four cards.
+
+   “Sound Transit opened comments on December 11, 2026. Maria has until February 9, 2027.”
+
+3. **Explain a term · 0:25–0:40**
+
+   Click **Draft EIS** in the first card. Leave the guide open.
+
+   “That’s the draft environmental impact statement. It compares routes and station sites. For Maria, that means a station on 14th or 15th Avenue Northwest.”
+
+4. **Draft a comment · 0:40–1:05**
+
+   Click **Draft public comment** → **Ask a question**. Show **Customize length & tone**. Once the draft loads, paste the question below into **Editable message**. Copy just the question and close the drawer without sending.
+
+   > How would I walk from NW Market Street to each proposed station?
+
+   “Maria can put this in her own words. The drawer shows the project team’s contact. For a formal comment, she can paste her question into Sound Transit’s form.”
+
+5. **Show language and display options · 1:05–1:20**
+
+   Switch to **Español**. Point to the Spanish card and glossary. Return to **English** and choose **Options** → **Text size** → **Large**. Close the menu.
+
+   “Maria can read the same choices in Spanish, see the definition and enlarge the text.”
+
+6. **Verify the source · 1:20–1:30**
+
+   On the first card, open **More** → **Official sources** → [Sound Transit — Comment form, email and public hearings](https://ballardlink.participate.online/comment-now/). Point to **Comment now**.
+
+   “Here’s the official form. Maria decides what to submit.”
